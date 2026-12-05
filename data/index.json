@@ -1,0 +1,2504 @@
+{
+  "generatedAt": "2026-12-05T11:59:05.215176+00:00",
+  "program": "GTU MCA Semester 3 (w.e.f. 2025-26)",
+  "totalSubjects": 5,
+  "totalRawQuestions": 153,
+  "totalGroupedQuestions": 108,
+  "subjects": [
+    {
+      "slug": "containerization",
+      "name": "Containerization",
+      "shortName": "Containerization",
+      "courseCode": "MC03094071",
+      "category": "Elective Group-1",
+      "semester": "3",
+      "academicYear": "2025-26",
+      "accentColor": "#0284c7",
+      "papersAnalyzed": [
+        {
+          "filename": "MC03094071.pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "20-11-2025",
+          "totalMarks": 70,
+          "questionCount": 17
+        }
+      ],
+      "totalUnits": 5,
+      "totalRawQuestions": 17,
+      "totalQuestions": 17,
+      "mustDoCount": 4,
+      "importantCount": 12,
+      "goodToKnowCount": 1,
+      "repeatedCount": 0,
+      "questionIds": [
+        "cont-01",
+        "cont-02",
+        "cont-03",
+        "cont-04",
+        "cont-07",
+        "cont-06",
+        "cont-05",
+        "cont-08",
+        "cont-09",
+        "cont-10",
+        "cont-11",
+        "cont-12",
+        "cont-13",
+        "cont-15",
+        "cont-16",
+        "cont-17",
+        "cont-14"
+      ],
+      "searchIndex": [
+        {
+          "id": "cont-01",
+          "rank": 1,
+          "question": "Explain the concept of containerization. Differentiate between virtualization and containerization with examples.",
+          "alternates": [],
+          "unitNumber": 1,
+          "unitTitle": "Introduction to Containerization",
+          "topics": [
+            "Virtualization vs. Containerization"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 1,
+          "importanceScore": 78,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-02",
+          "rank": 2,
+          "question": "Explain the architecture and key components of Docker.",
+          "alternates": [],
+          "unitNumber": 2,
+          "unitTitle": "Docker Basics",
+          "topics": [
+            "Docker Architecture"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 1,
+          "importanceScore": 78,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-03",
+          "rank": 3,
+          "question": "What are Docker images and containers? Write commands to create, run, and manage Docker containers.",
+          "alternates": [],
+          "unitNumber": 2,
+          "unitTitle": "Docker Basics",
+          "topics": [
+            "Docker Images & Containers",
+            "Docker CLI Commands"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 1,
+          "importanceScore": 78,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-04",
+          "rank": 4,
+          "question": "Explain the concept of Kubernetes and describe its architecture.",
+          "alternates": [],
+          "unitNumber": 4,
+          "unitTitle": "Container Orchestration (Kubernetes)",
+          "topics": [
+            "Kubernetes Architecture"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 1,
+          "importanceScore": 78,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-07",
+          "rank": 5,
+          "question": "What is CI/CD? Explain how containers help in CI/CD.",
+          "alternates": [],
+          "unitNumber": 5,
+          "unitTitle": "CI/CD and DevOps Integration",
+          "topics": [
+            "Containers in CI/CD Pipelines"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 74,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-06",
+          "rank": 6,
+          "question": "Write a Docker Compose file for deploying a web application with a database.",
+          "alternates": [],
+          "unitNumber": 3,
+          "unitTitle": "Docker Compose",
+          "topics": [
+            "docker-compose.yml Structure",
+            "Linking Services"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 72,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-05",
+          "rank": 7,
+          "question": "What is Kubernetes? Explain Pod, Service, and Deployment in brief.",
+          "alternates": [],
+          "unitNumber": 4,
+          "unitTitle": "Container Orchestration (Kubernetes)",
+          "topics": [
+            "Pods, Services & Deployments"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 72,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-08",
+          "rank": 8,
+          "question": "Describe the container lifecycle. What are the benefits of containerization?",
+          "alternates": [],
+          "unitNumber": 1,
+          "unitTitle": "Introduction to Containerization",
+          "topics": [
+            "Container Lifecycle",
+            "Benefits of Containers",
+            "Real-World Use Cases"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 69,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-09",
+          "rank": 9,
+          "question": "Explain Docker volumes and networks, and demonstrate their usage with examples.",
+          "alternates": [],
+          "unitNumber": 2,
+          "unitTitle": "Docker Basics",
+          "topics": [
+            "Docker Volumes",
+            "Docker Networks"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 67,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-10",
+          "rank": 10,
+          "question": "Define Docker Compose. What is the use of the docker-compose.yml file?",
+          "alternates": [],
+          "unitNumber": 3,
+          "unitTitle": "Docker Compose",
+          "topics": [
+            "docker-compose.yml Structure"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 65,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-11",
+          "rank": 11,
+          "question": "Describe the use of environment variables and networking in Docker Compose.",
+          "alternates": [],
+          "unitNumber": 3,
+          "unitTitle": "Docker Compose",
+          "topics": [
+            "Environment Variables",
+            "Compose Networking & Scaling"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 65,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-12",
+          "rank": 12,
+          "question": "Explain Minikube and ConfigMap with suitable examples.",
+          "alternates": [],
+          "unitNumber": 4,
+          "unitTitle": "Container Orchestration (Kubernetes)",
+          "topics": [
+            "ConfigMaps & Minikube"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 65,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-13",
+          "rank": 13,
+          "question": "Discuss security and monitoring best practices for containerized environments.",
+          "alternates": [],
+          "unitNumber": 5,
+          "unitTitle": "CI/CD and DevOps Integration",
+          "topics": [
+            "Container Security & Image Scanning",
+            "Monitoring & Management Best Practices"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 65,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-15",
+          "rank": 14,
+          "question": "What is Helm? Explain its significance in Kubernetes deployment management.",
+          "alternates": [],
+          "unitNumber": 4,
+          "unitTitle": "Container Orchestration (Kubernetes)",
+          "topics": [
+            "Helm Package Manager"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 58,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-16",
+          "rank": 15,
+          "question": "What are the best practices for managing Docker containers and their monitoring?",
+          "alternates": [],
+          "unitNumber": 5,
+          "unitTitle": "CI/CD and DevOps Integration",
+          "topics": [
+            "Monitoring & Management Best Practices"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 58,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-17",
+          "rank": 16,
+          "question": "How can you secure Docker images and manage vulnerabilities?",
+          "alternates": [],
+          "unitNumber": 5,
+          "unitTitle": "CI/CD and DevOps Integration",
+          "topics": [
+            "Container Security & Image Scanning"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 58,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "cont-14",
+          "rank": 17,
+          "question": "Explain how to scale services using Docker Compose.",
+          "alternates": [],
+          "unitNumber": 3,
+          "unitTitle": "Docker Compose",
+          "topics": [
+            "Compose Networking & Scaling"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 54,
+          "yearsAppeared": [
+            2025
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "daa",
+      "name": "Design and Analysis of Algorithms",
+      "shortName": "DAA",
+      "courseCode": "MC03094011",
+      "category": "Core Courses",
+      "semester": "3",
+      "academicYear": "2025-26",
+      "accentColor": "#2563eb",
+      "papersAnalyzed": [
+        {
+          "filename": "MC03094011 (2).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "13-11-2025",
+          "totalMarks": 70,
+          "questionCount": 17
+        },
+        {
+          "filename": "MC03094011 (1).pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "30/04/2026",
+          "totalMarks": 70,
+          "questionCount": 17
+        }
+      ],
+      "totalUnits": 5,
+      "totalRawQuestions": 34,
+      "totalQuestions": 24,
+      "mustDoCount": 10,
+      "importantCount": 8,
+      "goodToKnowCount": 6,
+      "repeatedCount": 10,
+      "questionIds": [
+        "daa-05",
+        "daa-06",
+        "daa-07",
+        "daa-08",
+        "daa-04",
+        "daa-09",
+        "daa-10",
+        "daa-01",
+        "daa-03",
+        "daa-02",
+        "daa-12",
+        "daa-14",
+        "daa-15",
+        "daa-17",
+        "daa-11",
+        "daa-13",
+        "daa-16",
+        "daa-20",
+        "daa-18",
+        "daa-19",
+        "daa-21",
+        "daa-22",
+        "daa-23",
+        "daa-24"
+      ],
+      "searchIndex": [
+        {
+          "id": "daa-05",
+          "rank": 1,
+          "question": "What is Dynamic Programming? State and explain the elements of dynamic programming and steps to solve a DP problem.",
+          "alternates": [
+            "What is dynamic programming? What are elements of dynamic programming? Write steps to solve a problem using dynamic programming.",
+            "State and explain the elements of dynamic programming with suitable examples."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Dynamic Programming",
+          "topics": [
+            "Elements of Dynamic Programming"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "daa-06",
+          "rank": 2,
+          "question": "Explain the Rod Cutting problem using Dynamic Programming. Find the optimal profit for length n = 4 with lengths Li = {1, 2, 3, 4} and prices Pi = {10, 24, 30, 40}.",
+          "alternates": [
+            "What is rod cutting problem? Write algorithm to find most profitable way of selling a rod. Also find the most profitable way to cut and sell a rod of length 4 with prices for lengths Li={1,2,3,4} are Pi={10,24,30,40}.",
+            "Define Dynamic Programming, Explain Rod cutting problem with example."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Dynamic Programming",
+          "topics": [
+            "Rod Cutting Problem"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "daa-07",
+          "rank": 3,
+          "question": "Define the Longest Common Subsequence (LCS) problem, write its recurrence and DP algorithm, and find the LCS of X = {A, B, C, B} and Y = {B, D, C, A, B}.",
+          "alternates": [
+            "What is LCS problem? Write dynamic algorithm to find LCS. Find LCS of X= {A,B,C,B} and Y={B,D,C,A,B}.",
+            "Define the Longest Common Subsequence(LCS) problem write its recurrence relation."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Dynamic Programming",
+          "topics": [
+            "Longest Common Subsequence (LCS)"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "daa-08",
+          "rank": 4,
+          "question": "Write and explain Prim's Algorithm for finding a Minimum Spanning Tree (MST) with an example.",
+          "alternates": [
+            "Write Prims algorithm. Explain it with example.",
+            "Write and explain the algorithm of Prim’s Algorithm for finding MST."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Greedy Algorithms, MST & Shortest Paths",
+          "topics": [
+            "Kruskal's & Prim's MST Algorithms"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "daa-04",
+          "rank": 5,
+          "question": "What is a recurrence relation? Explain the methods for solving recurrences and solve T(n) = 2T(n/2) + n using the Substitution Method.",
+          "alternates": [
+            "What is recurrence relation? What are the different ways of solving recurrence relation? Explain any one with example.",
+            "Solve the recurrence relation using the Substitution Method T(n)=2T(n/2)+n."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "Divide-and-Conquer & Probabilistic Analysis",
+          "topics": [
+            "Substitution, Recursion-Tree & Master Methods"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 94,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "daa-09",
+          "rank": 6,
+          "question": "What is the Activity-Selection Problem? Explain how the greedy strategy is used to solve it with an example.",
+          "alternates": [
+            "What is activity selection problem? How can we solve it using greedy strategy? Explain with example.",
+            "What is the Activity-Selection Problem? Explain how the greedy strategy is used to solve it."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Greedy Algorithms, MST & Shortest Paths",
+          "topics": [
+            "Activity-Selection Problem"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 94,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "daa-10",
+          "rank": 7,
+          "question": "Explain the Backtracking method and the N-Queens (4-Queens / 8-Queens) problem. Solve 4-Queens and explain the steps for 8-Queens.",
+          "alternates": [
+            "Explain backtracking method of problem solving. What is 8-Queen’s problem? Solve the 4-Queen’s problem using the backtracking method.",
+            "Solve the 8-Queens Problem using the Backtracking approach. Write the steps clearly."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Backtracking & Branch-and-Bound",
+          "topics": [
+            "N-Queens (4-Queens & 8-Queens)"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 94,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "daa-01",
+          "rank": 8,
+          "question": "What is Asymptotic notation? Differentiate between Big-O, Omega (Ω), and Theta (Θ) notations with examples.",
+          "alternates": [
+            "What is asymptotic notation? Explain different asymptotic notations."
+          ],
+          "unitNumber": 1,
+          "unitTitle": "Introduction & Growth of Functions",
+          "topics": [
+            "Asymptotic Notations (Big-O, Ω, Θ)"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 90,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "daa-03",
+          "rank": 9,
+          "question": "Explain the Maximum Subarray Problem. Describe how the Divide-and-Conquer approach is used to solve it with an example.",
+          "alternates": [
+            "What do you mean by Divide and Conquer algorithm? How can we find maximum sub-array of an array using Divide and Conquer? Explain with example.",
+            "Explain the Maximum Sub array Problem. Describe how the Divide-and-Conquer approach is used to solve it."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "Divide-and-Conquer & Probabilistic Analysis",
+          "topics": [
+            "Maximum-Subarray Problem"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 90,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "daa-02",
+          "rank": 10,
+          "question": "What is an Algorithm? Explain the role of algorithms in computing and demonstrate algorithm analysis using Insertion Sort.",
+          "alternates": [
+            "What is algorithm? Explain analysis of algorithm with example of insertion sort.",
+            "What is Algorithm? Explain the role of algorithms in computing with suitable example."
+          ],
+          "unitNumber": 1,
+          "unitTitle": "Introduction & Growth of Functions",
+          "topics": [
+            "Role of Algorithms in Computing",
+            "Insertion Sort & Algorithm Analysis"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 86,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "daa-12",
+          "rank": 11,
+          "question": "What is the Matrix Chain Multiplication problem? Write and explain the dynamic programming algorithm to find the optimal parenthesization.",
+          "alternates": [
+            "What is matrix chain multiplication problem? Write and explain dynamic algorithm to find effective way to multiply matrix chain."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Dynamic Programming",
+          "topics": [
+            "Matrix-Chain Multiplication"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 63,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "daa-14",
+          "rank": 12,
+          "question": "What is a Minimum Spanning Tree (MST)? Write and explain Kruskal's algorithm to find an MST.",
+          "alternates": [
+            "What is MST? Write and explain Kruskal’s algorithm to find MST."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Greedy Algorithms, MST & Shortest Paths",
+          "topics": [
+            "Kruskal's & Prim's MST Algorithms"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 63,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "daa-15",
+          "rank": 13,
+          "question": "Write and explain Dijkstra's Single-Source Shortest Path algorithm.",
+          "alternates": [
+            "Write and explain Dijkshtra’s algorithm."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Greedy Algorithms, MST & Shortest Paths",
+          "topics": [
+            "Bellman-Ford & Dijkstra's Shortest Paths"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 63,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "daa-17",
+          "rank": 14,
+          "question": "Explain the 0/1 Knapsack Problem and show how the greedy method fails to produce an optimal solution in some cases.",
+          "alternates": [],
+          "unitNumber": 4,
+          "unitTitle": "Greedy Algorithms, MST & Shortest Paths",
+          "topics": [
+            "Fractional vs. 0/1 Knapsack"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 63,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "daa-11",
+          "rank": 15,
+          "question": "Write and explain Strassen's algorithm for matrix multiplication.",
+          "alternates": [
+            "Write and explain Strassen’s algorithm for matrix multiplication."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "Divide-and-Conquer & Probabilistic Analysis",
+          "topics": [
+            "Strassen's Matrix Multiplication"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 61,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "daa-13",
+          "rank": 16,
+          "question": "What is an Optimal Binary Search Tree (OBST)? Explain the role of Dynamic Programming in constructing it.",
+          "alternates": [
+            "What is an Optimal Binary Search Tree(OBST)? Explain the role of dynamic programming in construction it."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Dynamic Programming",
+          "topics": [
+            "Optimal Binary Search Trees (OBST)"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 57,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "daa-16",
+          "rank": 17,
+          "question": "Write and explain the Bellman-Ford algorithm for single-source shortest paths.",
+          "alternates": [
+            "Write and explain Bellman Ford algorithm."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Greedy Algorithms, MST & Shortest Paths",
+          "topics": [
+            "Bellman-Ford & Dijkstra's Shortest Paths"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 57,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "daa-20",
+          "rank": 18,
+          "question": "What is Backtracking? Write the differences between Breadth-First Search (BFS) and Depth-First Search (DFS).",
+          "alternates": [
+            "What is Backtracking? write a difference between BFS & DFS."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Backtracking & Branch-and-Bound",
+          "topics": [
+            "BFS vs. DFS Graph Traversals"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 57,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "daa-18",
+          "rank": 19,
+          "question": "Describe the Job Sequencing with Deadlines problem and explain the greedy solution approach.",
+          "alternates": [
+            "Describe the job Sequencing with Deadlines problem. Explain the greedy solution approach"
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Greedy Algorithms, MST & Shortest Paths",
+          "topics": [
+            "Job Sequencing with Deadlines"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 52,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "daa-19",
+          "rank": 20,
+          "question": "What is the Hiring Problem? Explain its analysis using a Probabilistic approach.",
+          "alternates": [],
+          "unitNumber": 2,
+          "unitTitle": "Divide-and-Conquer & Probabilistic Analysis",
+          "topics": [
+            "Hiring Problem & Randomized Algorithms"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 50,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "daa-21",
+          "rank": 21,
+          "question": "Explain the 8-Puzzle problem using the Branch-and-Bound approach.",
+          "alternates": [
+            "Explain 8-Puzzle problem using branch and bound approach."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Backtracking & Branch-and-Bound",
+          "topics": [
+            "8-Puzzle & 0/1 Knapsack (Branch & Bound)"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 50,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "daa-22",
+          "rank": 22,
+          "question": "Explain the Travelling Salesman Problem (TSP) with a proper example.",
+          "alternates": [
+            "Explain travelling salesman problem with proper example."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Backtracking & Branch-and-Bound",
+          "topics": [
+            "Travelling Salesman Problem (TSP)"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 50,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "daa-23",
+          "rank": 23,
+          "question": "What is the Hamiltonian Circuit problem? Explain how backtracking is used to find a solution.",
+          "alternates": [
+            "What is Hamiltonian Circuit problem? Explain how backtracking is used to find solution."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Backtracking & Branch-and-Bound",
+          "topics": [
+            "M-Coloring & Hamiltonian Circuits"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 50,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "daa-24",
+          "rank": 24,
+          "question": "Explain the M-Coloring Problem using backtracking. Illustrate with a small graph.",
+          "alternates": [],
+          "unitNumber": 5,
+          "unitTitle": "Backtracking & Branch-and-Bound",
+          "topics": [
+            "M-Coloring & Hamiltonian Circuits"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 50,
+          "yearsAppeared": [
+            2026
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "devops",
+      "name": "DevOps Engineering",
+      "shortName": "DevOps",
+      "courseCode": "MC03094111",
+      "category": "Elective Group-2",
+      "semester": "3",
+      "academicYear": "2025-26",
+      "accentColor": "#7c3aed",
+      "papersAnalyzed": [
+        {
+          "filename": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "totalMarks": 70,
+          "questionCount": 17
+        },
+        {
+          "filename": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "totalMarks": 70,
+          "questionCount": 17
+        }
+      ],
+      "totalUnits": 15,
+      "totalRawQuestions": 34,
+      "totalQuestions": 23,
+      "mustDoCount": 11,
+      "importantCount": 11,
+      "goodToKnowCount": 1,
+      "repeatedCount": 11,
+      "questionIds": [
+        "devops-09",
+        "devops-10",
+        "devops-03",
+        "devops-01",
+        "devops-06",
+        "devops-07",
+        "devops-08",
+        "devops-04",
+        "devops-02",
+        "devops-05",
+        "devops-11",
+        "devops-15",
+        "devops-21",
+        "devops-22",
+        "devops-19",
+        "devops-12",
+        "devops-20",
+        "devops-16",
+        "devops-13",
+        "devops-18",
+        "devops-14",
+        "devops-17",
+        "devops-23"
+      ],
+      "searchIndex": [
+        {
+          "id": "devops-09",
+          "rank": 1,
+          "question": "What is Continuous Integration (CI)? Explain its importance and how CI/CD pipelines improve software development efficiency.",
+          "alternates": [
+            "What is Continuous Integration? Explain its importance in DevOps.",
+            "Explain how Continuous Integration and Continuous Delivery pipelines improve software development efficiency."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Introduction to Continuous Integration (CI)",
+          "topics": [
+            "CI Concepts & Importance",
+            "CI/CD Pipeline Efficiency"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "devops-10",
+          "rank": 2,
+          "question": "Explain installation and configuration of Jenkins. What are Jenkins plugins and explain any five popular plugins?",
+          "alternates": [
+            "What are Jenkins plugins? Explain any five popular plugins.",
+            "Explain installation and configuration of Jenkins. How are plugins used in Jenkins?"
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Jenkins: Installation, Configuration & Plugins",
+          "topics": [
+            "Jenkins Setup",
+            "Jenkins Plugins Ecosystem"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "devops-03",
+          "rank": 3,
+          "question": "Explain and differentiate between Continuous Delivery and Continuous Deployment in DevOps.",
+          "alternates": [
+            "Differentiate between Continuous Delivery and Continuous Deployment.",
+            "Explain the concepts of Continuous Delivery and Continuous Deployment in a DevOps."
+          ],
+          "unitNumber": 7,
+          "unitTitle": "Continuous Delivery & Continuous Deployment",
+          "topics": [
+            "Continuous Delivery vs Continuous Deployment"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "devops-01",
+          "rank": 4,
+          "question": "Define containerization. Compare Docker containers with traditional Virtual Machines (VMs) in terms of architecture, performance, and resource utilization.",
+          "alternates": [
+            "Explain the concept of containerization. Compare containers with virtual machines.",
+            "Define containerization. Explain how Docker containers differ from traditional virtual machines in terms of performance and resource utilization."
+          ],
+          "unitNumber": 9,
+          "unitTitle": "Containerization: Docker Fundamentals",
+          "topics": [
+            "Containers vs Virtual Machines"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "devops-06",
+          "rank": 5,
+          "question": "What is Kubernetes orchestration? Describe the components of Kubernetes architecture and discuss its advantages.",
+          "alternates": [
+            "What is Kubernetes orchestration? Discuss its advantages.",
+            "Describe the basic components of Kubernetes architecture and explain their roles in application deployment."
+          ],
+          "unitNumber": 11,
+          "unitTitle": "Kubernetes Basics: Pods, Services & ReplicaSets",
+          "topics": [
+            "Kubernetes Architecture & Control Plane",
+            "Orchestration Advantages"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "devops-07",
+          "rank": 6,
+          "question": "Explain how to deploy a containerized application on Kubernetes using a Deployment manifest, and how Kubernetes manages scaling and self-healing.",
+          "alternates": [
+            "Explain the process of application deployment using Kubernetes.",
+            "Write steps to deploy a containerized application on Kubernetes using a deployment manifest. Explain how Kubernetes manages scaling and self-healing in this setup."
+          ],
+          "unitNumber": 12,
+          "unitTitle": "Kubernetes Deployment & Orchestration",
+          "topics": [
+            "Deployment Manifests",
+            "Scaling & Self-Healing"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "devops-08",
+          "rank": 7,
+          "question": "Discuss the importance of Monitoring, Logging, and Continuous Feedback in a DevOps environment.",
+          "alternates": [
+            "Discuss the importance of monitoring and feedback in the DevOps pipeline.",
+            "Explain the importance of Monitoring and Logging in a DevOps environment."
+          ],
+          "unitNumber": 13,
+          "unitTitle": "Monitoring & Logging (ELK, Prometheus, Grafana)",
+          "topics": [
+            "Monitoring & Feedback Importance"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "devops-04",
+          "rank": 8,
+          "question": "What is Configuration Management? Explain Ansible architecture, its working, and its role in DevOps.",
+          "alternates": [
+            "What is Configuration Management? Explain the role of Ansible.",
+            "What is Configuration Management? Explain Ansible architecture and its working."
+          ],
+          "unitNumber": 8,
+          "unitTitle": "Configuration Management: Ansible Basics",
+          "topics": [
+            "Configuration Management",
+            "Ansible Architecture & Playbooks"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 94,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "devops-02",
+          "rank": 9,
+          "question": "Explain GitHub Actions, its workflow stages, triggers, and how it facilitates automation in software development.",
+          "alternates": [
+            "Explain the stages of a GitHub Actions workflow and its triggers.",
+            "Describe GitHub Actions and explain how they facilitate automation in software development workflows."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "GitHub Actions & Collaboration Workflows",
+          "topics": [
+            "GitHub Actions Workflows",
+            "Triggers, Jobs & Steps"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 91,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "devops-05",
+          "rank": 10,
+          "question": "Explain Docker images, containers, and registries. Show how to create and run a Docker container from a pre-built image with commands.",
+          "alternates": [
+            "Explain Docker images, containers, and registries.",
+            "Explain how to create and run a Docker container from a pre-built image. Include the basic commands used in the process."
+          ],
+          "unitNumber": 9,
+          "unitTitle": "Containerization: Docker Fundamentals",
+          "topics": [
+            "Images, Containers & Registries"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 90,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "devops-11",
+          "rank": 11,
+          "question": "Describe key DevOps security best practices (DevSecOps), including compliance and audit automation in CI/CD pipelines.",
+          "alternates": [
+            "Discuss compliance and audit automation in DevOps pipelines.",
+            "Describe key DevOps security best practices that help in securing the CI/CD pipeline and protecting infrastructure from vulnerabilities."
+          ],
+          "unitNumber": 14,
+          "unitTitle": "DevOps Security & Best Practices",
+          "topics": [
+            "DevSecOps Security Best Practices",
+            "Compliance & Audit Automation"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 89,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "devops-15",
+          "rank": 12,
+          "question": "What is Docker? Explain its architecture and key components.",
+          "alternates": [
+            "What is Docker? Explain its architecture."
+          ],
+          "unitNumber": 9,
+          "unitTitle": "Containerization: Docker Fundamentals",
+          "topics": [
+            "Docker Architecture"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 63,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "devops-21",
+          "rank": 13,
+          "question": "Explain the purpose and structure of a Dockerfile. How does it help in automating the image creation process?",
+          "alternates": [],
+          "unitNumber": 10,
+          "unitTitle": "Docker Compose, DockerHub & Dockerfile",
+          "topics": [
+            "Dockerfile Purpose & Instructions"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 63,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "devops-22",
+          "rank": 14,
+          "question": "How do you create a Docker Compose file to define and run a multi-container web application? Explain the key elements used in the file.",
+          "alternates": [
+            "How to create a Docker Compose file to define and run a multi-container web application? Explain the key elements used in the file."
+          ],
+          "unitNumber": 10,
+          "unitTitle": "Docker Compose, DockerHub & Dockerfile",
+          "topics": [
+            "Docker Compose Multi-Container Apps"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 63,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "devops-19",
+          "rank": 15,
+          "question": "Explain the DevOps lifecycle and describe the major stages involved in it.",
+          "alternates": [],
+          "unitNumber": 1,
+          "unitTitle": "Introduction to DevOps, Agile vs DevOps & Lifecycle",
+          "topics": [
+            "DevOps Lifecycle"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 62,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "devops-12",
+          "rank": 16,
+          "question": "Write a detailed note on GitHub. How is it different from Git?",
+          "alternates": [],
+          "unitNumber": 2,
+          "unitTitle": "Source Code Management (Git & GitHub)",
+          "topics": [
+            "Git vs GitHub"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 62,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "devops-20",
+          "rank": 17,
+          "question": "Explain branching, merging, and conflict resolution in Git with examples.",
+          "alternates": [],
+          "unitNumber": 2,
+          "unitTitle": "Source Code Management (Git & GitHub)",
+          "topics": [
+            "Branching, Merging & Conflict Resolution"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 62,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "devops-16",
+          "rank": 18,
+          "question": "Write a step-by-step process to configure a Jenkins job for automated testing.",
+          "alternates": [],
+          "unitNumber": 6,
+          "unitTitle": "Automating Builds & Tests with Jenkins",
+          "topics": [
+            "Automated Testing Jobs",
+            "Jenkins Pipeline Triggers"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 59,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "devops-13",
+          "rank": 19,
+          "question": "Discuss the benefits and challenges of implementing DevOps in an organization.",
+          "alternates": [],
+          "unitNumber": 1,
+          "unitTitle": "Introduction to DevOps, Agile vs DevOps & Lifecycle",
+          "topics": [
+            "Benefits & Challenges"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 58,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "devops-18",
+          "rank": 20,
+          "question": "Define DevOps. What are its key objectives in modern software development?",
+          "alternates": [],
+          "unitNumber": 1,
+          "unitTitle": "Introduction to DevOps, Agile vs DevOps & Lifecycle",
+          "topics": [
+            "DevOps Objectives"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 58,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "devops-14",
+          "rank": 21,
+          "question": "What is Source Code Management (SCM)? Explain its importance in DevOps and software development.",
+          "alternates": [],
+          "unitNumber": 2,
+          "unitTitle": "Source Code Management (Git & GitHub)",
+          "topics": [
+            "SCM Importance"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 58,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "devops-17",
+          "rank": 22,
+          "question": "Discuss the ELK stack architecture for centralized logging and monitoring.",
+          "alternates": [
+            "Discuss the ELK stack architecture."
+          ],
+          "unitNumber": 13,
+          "unitTitle": "Monitoring & Logging (ELK, Prometheus, Grafana)",
+          "topics": [
+            "ELK Stack Architecture"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 57,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "devops-23",
+          "rank": 23,
+          "question": "Design a plan for integrating DevOps security measures into a capstone project pipeline, including authentication, access control, and vulnerability scanning tools.",
+          "alternates": [],
+          "unitNumber": 15,
+          "unitTitle": "DevOps Capstone Discussion & Project Integration",
+          "topics": [
+            "Capstone Pipeline Security Plan",
+            "End-to-End Integration"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 51,
+          "yearsAppeared": [
+            2026
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mad",
+      "name": "Mobile Application Development",
+      "shortName": "MAD",
+      "courseCode": "MC03094031",
+      "category": "Core Courses",
+      "semester": "3",
+      "academicYear": "2025-26",
+      "accentColor": "#059669",
+      "papersAnalyzed": [
+        {
+          "filename": "MC03094031 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "18-11-2025",
+          "totalMarks": 70,
+          "questionCount": 17
+        },
+        {
+          "filename": "MC03094031.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "05/05/2026",
+          "totalMarks": 70,
+          "questionCount": 17
+        }
+      ],
+      "totalUnits": 7,
+      "totalRawQuestions": 34,
+      "totalQuestions": 22,
+      "mustDoCount": 10,
+      "importantCount": 6,
+      "goodToKnowCount": 6,
+      "repeatedCount": 10,
+      "questionIds": [
+        "mad-01",
+        "mad-09",
+        "mad-03",
+        "mad-04",
+        "mad-06",
+        "mad-07",
+        "mad-02",
+        "mad-08",
+        "mad-10",
+        "mad-05",
+        "mad-15",
+        "mad-12",
+        "mad-13",
+        "mad-14",
+        "mad-11",
+        "mad-18",
+        "mad-20",
+        "mad-21",
+        "mad-16",
+        "mad-19",
+        "mad-17",
+        "mad-22"
+      ],
+      "searchIndex": [
+        {
+          "id": "mad-01",
+          "rank": 1,
+          "question": "What is SQLite in Android? Explain SQLiteOpenHelper, ContentValues, and Cursor with sequential steps and code for database creation, insertion, updating, querying, and deletion (e.g., tblemployee).",
+          "alternates": [
+            "What is SqLite Database? Explain methods for creating, updating, deleting and querying database records.",
+            "What is SQLite in Android? Explain steps for database creation, data insertion and retrieval using SQLite in detail with example.",
+            "Explain sequential steps to perform below SQLite database operations in Android.\ni. Create a database helper java class in Android for creating database table “tblemployee” with fields such as employee ID and employee name.\nii. Insert employee details using ContentValues class and its methods.\niii. Retrieve employee details using Cursor class and its methods."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Working with Data & Background Services",
+          "topics": [
+            "SQLite Databases (SQLiteOpenHelper, ContentValues, Cursor)"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 3,
+          "importanceScore": 100,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "mad-09",
+          "rank": 2,
+          "question": "Explain TelephonyManager and SmsManager in Android with their important methods and complete code to send an SMS.",
+          "alternates": [
+            "How to Implement SMS sending functionality using Android code.",
+            "Explain Telephony library in Android.",
+            "Describe the functionality of SmsManager and TelephonyManager classes in Android. Explain at least three important methods of each."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Advanced Android: Media, Camera & Telephony",
+          "topics": [
+            "TelephonyManager & SmsManager"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 3,
+          "importanceScore": 97,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "mad-03",
+          "rank": 3,
+          "question": "What is a Layout in Android? List the supported layout types and explain LinearLayout and RelativeLayout with key properties and XML examples.",
+          "alternates": [
+            "What is Layout? List out the layouts supported by Android. Explain Linear Layout and Relative Layout in detail.",
+            "List types of layouts available in Android. Explain any one type of layout in detail and describe at least four unique properties of that layout with example."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "User Interface, Layouts & Intents",
+          "topics": [
+            "Android Layouts (Linear, Relative, Constraint)"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "mad-04",
+          "rank": 4,
+          "question": "What is an Intent? Explain the types of Intents and how Intents and Broadcast Receivers work together to broadcast and receive events with examples.",
+          "alternates": [
+            "What is intent? How are they used to Broadcast and Receive Events? What are the different types of Intent? Explain each with purpose and example.",
+            "Write a detailed note on Intent and Broadcast Receiver in Android with suitable example."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "User Interface, Layouts & Intents",
+          "topics": [
+            "Intents & Broadcast Receivers"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "mad-06",
+          "rank": 5,
+          "question": "Explain SharedPreferences in Android and when it is more suitable than internal/external storage. Write code to store and retrieve data using SharedPreferences.",
+          "alternates": [
+            "Explain SharedPreferences. Write a code to read and write data using SharedPreferences.",
+            "Write the situation in which shared preferences are more suitable than internal storage and external storage for storing data. Explain how to store and retrieve data from shared preferences with appropriate example."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Working with Data & Background Services",
+          "topics": [
+            "SharedPreferences vs. File Storage"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "mad-07",
+          "rank": 6,
+          "question": "List the types of Menus in Android and explain how to implement and handle menu events (including a scenario such as the DailyDiary app with Create/Edit/Delete options).",
+          "alternates": [
+            "List types of menus available in Android and explain any one type with example. Also explain event handling in menu.",
+            "There is a need of developing an Android application “DailyDiary” that allows users to add, edit, and delete notes in a digital diary. To improve usability, you have to add a menu that provides options like “Create Notes,” “Edit Notes,” and 'Delete Notes”.\ni. Identify the type of menu that would be most appropriate for this scenario and justify your answer.\nii. Explain the steps involved in implementing this menu in an Android application."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Enhancing User Experience",
+          "topics": [
+            "Action Bar & Menus (Options, Context, Popup)"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 92,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "mad-02",
+          "rank": 7,
+          "question": "What is an Activity in Android? Explain the Android Activity lifecycle with a block diagram, callback methods, and an example.",
+          "alternates": [
+            "What is an Activity? Explain Activity life cycle with example.",
+            "Define Activity in Android. Explain the lifecycle of an Android Activity with block diagram and its methods."
+          ],
+          "unitNumber": 1,
+          "unitTitle": "Basics of Android",
+          "topics": [
+            "Application & Activity Lifecycle"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 90,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "mad-08",
+          "rank": 8,
+          "question": "What is the use of Dialogs in Android? Discuss types of dialogs and show how to implement an Account Deletion Confirmation AlertDialog with a Toast message.",
+          "alternates": [
+            "What is the use of Dialog? Discuss various kinds of dialogs supported by Android.",
+            "A developer needs to prompt the user with a dialog to confirm the deletion of their account. If the user clicks “Yes,” a Toast message stating, “Account deleted successfully.” should be displayed. If the user clicks “No,” the dialog should simply be dismissed. i.Identify the type of dialog best suited for this functionality. ii.Explain the steps involved in implementing this dialog in an Android application."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Enhancing User Experience",
+          "topics": [
+            "Dialogs (AlertDialog) & Toasts"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 90,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "mad-10",
+          "rank": 9,
+          "question": "Explain the complete stages of signing, publishing, and distributing an Android application, along with potential challenges at each stage.",
+          "alternates": [
+            "Write the stages for deployment and publishing process of an Android application. And identify potential challenges at each stage.",
+            "Write detailed note on Signing, Publishing and Distributing Android applications."
+          ],
+          "unitNumber": 6,
+          "unitTitle": "Publishing & Monetizing Your App",
+          "topics": [
+            "App Signing, Publishing & Distribution"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 90,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "mad-05",
+          "rank": 10,
+          "question": "What is Android? List Android versions, Android SDK features, and key platform features in detail.",
+          "alternates": [
+            "List and explain android SDK features.",
+            "What is Android? List two Android versions and explain at least four features of Android in detail."
+          ],
+          "unitNumber": 1,
+          "unitTitle": "Basics of Android",
+          "topics": [
+            "Android SDK & Platform Features"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 86,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "mad-15",
+          "rank": 11,
+          "question": "Write two differences between Activity and Service in Android, and explain the Service lifecycle in detail.",
+          "alternates": [
+            "Write any two differences between Activity and Service in Android. Explain service life cycle in detail."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Working with Data & Background Services",
+          "topics": [
+            "Services & Service Lifecycle"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 61,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "mad-12",
+          "rank": 12,
+          "question": "What is a View in Android? Explain any three commonly used Views with their unique properties and XML examples.",
+          "alternates": [
+            "What is a View in Android? Explain any three types of commonly used views with its unique properties and example."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "User Interface, Layouts & Intents",
+          "topics": [
+            "Views, Widgets & XML Form Design"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 59,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "mad-13",
+          "rank": 13,
+          "question": "Design a Profile Edit Form (profile picture, username, email, mobile number, bio): identify the Layout and Views used and write the XML layout code.",
+          "alternates": [
+            "There is a need to develop a Profile Edit Form in Android for editing user’s profile with fields such as profile picture, user name, email address, mobile number and bio- information.\ni. Identify type of Android Layout and Views used to design this form.\nii. Write the XML layout code to implement this Profile Edit form using the identified layout and views."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "User Interface, Layouts & Intents",
+          "topics": [
+            "Views, Widgets & XML Form Design"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 57,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "mad-14",
+          "rank": 14,
+          "question": "What is a Content Provider in Android? List built-in content providers and explain any one in detail with an example.",
+          "alternates": [
+            "What is Content Provider? List Built-in content providers and explain any one in detail with example."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Working with Data & Background Services",
+          "topics": [
+            "Content Providers"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 57,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "mad-11",
+          "rank": 15,
+          "question": "What is AndroidManifest.xml? Explain its structure and all key components declared in it.",
+          "alternates": [
+            "What is AndroidManifest.xml file? Explain in details with all component of it."
+          ],
+          "unitNumber": 1,
+          "unitTitle": "Basics of Android",
+          "topics": [
+            "AndroidManifest.xml & Components"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 55,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "mad-18",
+          "rank": 16,
+          "question": "Give a real-world example of an Android Notification and explain the commonly used classes and methods involved in creating a notification.",
+          "alternates": [
+            "Write any one real-world example of a notification used in an Android application. Explain the commonly used classes and methods involved in creating a notification in Android."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Enhancing User Experience",
+          "topics": [
+            "Notifications (NotificationChannel & Builder)"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 55,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "mad-20",
+          "rank": 17,
+          "question": "Explain how to use the Camera API / Camera Intent to capture an image in an Android application with an example.",
+          "alternates": [
+            "Explain Camera API to capture image in android application with example."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Advanced Android: Media, Camera & Telephony",
+          "topics": [
+            "Camera API & Image Capture"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 53,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "mad-21",
+          "rank": 18,
+          "question": "Explain how to implement audio and video playback in Android using relevant classes and methods.",
+          "alternates": [],
+          "unitNumber": 5,
+          "unitTitle": "Advanced Android: Media, Camera & Telephony",
+          "topics": [
+            "Audio & Video Playback (MediaPlayer / VideoView)"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 53,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "mad-16",
+          "rank": 19,
+          "question": "What is Frame-by-Frame Animation? Explain creating frame-by-frame animation in Android with a suitable example.",
+          "alternates": [
+            "What is Frame-by-Frame Animation? Explain creating frame-by-frame animation taking suitable example."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Enhancing User Experience",
+          "topics": [
+            "Frame-by-Frame & Tween Animations"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 50,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "mad-19",
+          "rank": 20,
+          "question": "Explain how designing layouts for different screen densities and sizes, together with advanced drawable resources, improves the user experience in Android.",
+          "alternates": [],
+          "unitNumber": 4,
+          "unitTitle": "Enhancing User Experience",
+          "topics": [
+            "Screen Sizes, Densities & Drawables"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 50,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "mad-17",
+          "rank": 21,
+          "question": "What are the different Tween Animations in Android? Explain any one with an example.",
+          "alternates": [
+            "What are the different tween animations in android? Explain any one with example."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Enhancing User Experience",
+          "topics": [
+            "Frame-by-Frame & Tween Animations"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 48,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "mad-22",
+          "rank": 22,
+          "question": "Evaluate different monetization strategies for an Android application with pros and cons, and recommend the best approach for a gaming app.",
+          "alternates": [
+            "Evaluate different monetization strategies for an Android application. Discuss their pros and cons, and suggest the best approach for a gaming app."
+          ],
+          "unitNumber": 6,
+          "unitTitle": "Publishing & Monetizing Your App",
+          "topics": [
+            "Monetization Strategies"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 46,
+          "yearsAppeared": [
+            2025
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "se",
+      "name": "Software Engineering",
+      "shortName": "SE",
+      "courseCode": "MC03094021",
+      "category": "Core Courses",
+      "semester": "3",
+      "academicYear": "2025-26",
+      "accentColor": "#d97706",
+      "papersAnalyzed": [
+        {
+          "filename": "MC03094021 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "15-11-2025",
+          "totalMarks": 70,
+          "questionCount": 17
+        },
+        {
+          "filename": "MC03094021.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "02/05/2026",
+          "totalMarks": 70,
+          "questionCount": 17
+        }
+      ],
+      "totalUnits": 5,
+      "totalRawQuestions": 34,
+      "totalQuestions": 22,
+      "mustDoCount": 11,
+      "importantCount": 5,
+      "goodToKnowCount": 6,
+      "repeatedCount": 11,
+      "questionIds": [
+        "se-01",
+        "se-02",
+        "se-03",
+        "se-04",
+        "se-05",
+        "se-09",
+        "se-10",
+        "se-06",
+        "se-07",
+        "se-08",
+        "se-11",
+        "se-12",
+        "se-15",
+        "se-16",
+        "se-18",
+        "se-19",
+        "se-14",
+        "se-13",
+        "se-17",
+        "se-22",
+        "se-20",
+        "se-21"
+      ],
+      "searchIndex": [
+        {
+          "id": "se-01",
+          "rank": 1,
+          "question": "What is Software Testing? Explain its types and compare Development Testing (including Unit Testing), Release Testing, and User Testing in terms of objectives and scope.",
+          "alternates": [
+            "Discuss unit testing.",
+            "What is Software Testing? Explain various types of software testing in brief.",
+            "Compare development testing, release testing, and user testing in terms of objectives and scope."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Software Testing & Reliability Engineering",
+          "topics": [
+            "Development, Release & User Testing",
+            "Unit, Alpha & Beta Testing"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 3,
+          "importanceScore": 100,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "se-02",
+          "rank": 2,
+          "question": "Explain the Waterfall Model and its phases, along with its advantages and disadvantages.",
+          "alternates": [
+            "Explain the Waterfall model.",
+            "Explain different phases of waterfall model with advantages and disadvantages."
+          ],
+          "unitNumber": 1,
+          "unitTitle": "Introduction, Software Processes & Agile Development",
+          "topics": [
+            "Waterfall & Prototyping Process Models"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "se-03",
+          "rank": 3,
+          "question": "What are Agile methods? Write a note on Agile software development and explain the 12 Agile Principles.",
+          "alternates": [
+            "Write short note on Agile methods.",
+            "What are Agile methods? Explain 12 agile principles."
+          ],
+          "unitNumber": 1,
+          "unitTitle": "Introduction, Software Processes & Agile Development",
+          "topics": [
+            "Agile Methods & 12 Agile Principles"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "se-04",
+          "rank": 4,
+          "question": "What is Requirement Engineering? Explain the Requirement Engineering process and its 7 distinct tasks.",
+          "alternates": [
+            "Explain requirement engineering process.",
+            "What is Requirement Engineering? Explain 7 distinct tasks of requirement engineering."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "Requirements Engineering & System Modeling",
+          "topics": [
+            "Requirements Engineering Process (7 Tasks)"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "se-05",
+          "rank": 5,
+          "question": "Explain UML Sequence Diagrams and draw/explain Sequence Diagrams for (a) Microwave Oven Process and (b) Hotel Management System.",
+          "alternates": [
+            "Draw and explain sequence diagram for microwave oven process.",
+            "Draw Sequence diagram for Hotel Management System."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "Requirements Engineering & System Modeling",
+          "topics": [
+            "UML Use Case, Sequence & Activity Diagrams"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "se-09",
+          "rank": 6,
+          "question": "Compare Availability and Reliability in software systems with definitions, metrics, and suitable examples.",
+          "alternates": [
+            "Discuss availability and reliability.",
+            "Compare availability and reliability in software systems with suitable examples."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Software Testing & Reliability Engineering",
+          "topics": [
+            "Availability vs. Reliability"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "se-10",
+          "rank": 7,
+          "question": "What is Risk Management in software projects? Explain the steps involved in risk identification, analysis, planning, and monitoring.",
+          "alternates": [
+            "Write short note on Risk identification.",
+            "What is risk management in software projects? Explain the steps involved in identifying and controlling risks."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Project Management & Quality Management",
+          "topics": [
+            "Risk Identification & Management"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 96,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "se-06",
+          "rank": 8,
+          "question": "Explain UML Class Diagrams with all key components, and draw a Class Diagram for a Logistic Management System.",
+          "alternates": [
+            "Explain Class diagrams with suitable example. Discuss all the components of it.",
+            "Draw Class diagram for Logistic Management System."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Architectural Design, UML & Design Patterns",
+          "topics": [
+            "UML Class Diagrams"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 94,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "se-07",
+          "rank": 9,
+          "question": "What are Design Patterns? Discuss their importance in software engineering and explain any two examples in detail.",
+          "alternates": [
+            "Explain design patterns.",
+            "What are design patterns? Discuss their importance in software engineering and explain any two examples."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Architectural Design, UML & Design Patterns",
+          "topics": [
+            "Design Patterns"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 94,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "se-08",
+          "rank": 10,
+          "question": "Define Architectural Style. Describe various types of architectural styles and explain the Pipe-and-Filter architecture in detail.",
+          "alternates": [
+            "Explain Pipe and filter architecture.",
+            "Define architectural style. Describe its various types and discuss their significance in software design."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Architectural Design, UML & Design Patterns",
+          "topics": [
+            "Architectural Styles & Pipe-and-Filter"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 92,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "se-11",
+          "rank": 11,
+          "question": "Define Software Quality and explain the main attributes of high-quality software.",
+          "alternates": [
+            "Explain software quality.",
+            "Define software quality. Explain the main attributes of high-quality software."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Project Management & Quality Management",
+          "topics": [
+            "Software Quality & Standards"
+          ],
+          "priorityTier": "High",
+          "priorityLabel": "Must Do / High",
+          "repeatCount": 2,
+          "importanceScore": 92,
+          "yearsAppeared": [
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "se-12",
+          "rank": 12,
+          "question": "What is Software Engineering? Explain Software Engineering as a layered approach.",
+          "alternates": [],
+          "unitNumber": 1,
+          "unitTitle": "Introduction, Software Processes & Agile Development",
+          "topics": [
+            "Layered Software Engineering"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 59,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "se-15",
+          "rank": 13,
+          "question": "Draw and explain a UML Use Case Diagram for an Online Train Ticket Booking System.",
+          "alternates": [
+            "Draw Usecase diagram for online train ticket booking."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "Requirements Engineering & System Modeling",
+          "topics": [
+            "UML Use Case, Sequence & Activity Diagrams"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 59,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "se-16",
+          "rank": 14,
+          "question": "Draw and explain a UML Activity Diagram for a Library Management System.",
+          "alternates": [
+            "Draw Activity Diagram for Library Management System."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "Requirements Engineering & System Modeling",
+          "topics": [
+            "UML Use Case, Sequence & Activity Diagrams"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 57,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "se-18",
+          "rank": 15,
+          "question": "Explain Alpha Testing and Beta Testing and highlight the differences between them.",
+          "alternates": [
+            "Explain alpha and beta testing."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Software Testing & Reliability Engineering",
+          "topics": [
+            "Unit, Alpha & Beta Testing"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 57,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "se-19",
+          "rank": 16,
+          "question": "What is Fault-Tolerance? Explain different fault-tolerance techniques with suitable diagrams.",
+          "alternates": [
+            "What is Fault-tolerance? Explain different fault tolerance techniques with suitable diagrams."
+          ],
+          "unitNumber": 4,
+          "unitTitle": "Software Testing & Reliability Engineering",
+          "topics": [
+            "Fault-Tolerant Architectures"
+          ],
+          "priorityTier": "Medium",
+          "priorityLabel": "Important / Medium",
+          "repeatCount": 1,
+          "importanceScore": 57,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "se-14",
+          "rank": 17,
+          "question": "Discuss User Stories and Scenarios in Requirements Engineering with a suitable example.",
+          "alternates": [
+            "Discuss stories and scenarios with a suitable example."
+          ],
+          "unitNumber": 2,
+          "unitTitle": "Requirements Engineering & System Modeling",
+          "topics": [
+            "Stories & Scenarios"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 54,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "se-13",
+          "rank": 18,
+          "question": "Explain the Prototyping Model with its steps, advantages, and disadvantages.",
+          "alternates": [
+            "Explain prototyping model."
+          ],
+          "unitNumber": 1,
+          "unitTitle": "Introduction, Software Processes & Agile Development",
+          "topics": [
+            "Waterfall & Prototyping Process Models"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 52,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "se-17",
+          "rank": 19,
+          "question": "Discuss the key Architectural Design Decisions in software engineering.",
+          "alternates": [
+            "Discuss architectural design decisions."
+          ],
+          "unitNumber": 3,
+          "unitTitle": "Architectural Design, UML & Design Patterns",
+          "topics": [
+            "Architectural Design Decisions"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 52,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "se-22",
+          "rank": 20,
+          "question": "Compare Formal Technical Reviews (FTR) and Software Inspections in software quality management.",
+          "alternates": [
+            "Compare formal technical reviews and inspections in software quality management."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Project Management & Quality Management",
+          "topics": [
+            "Formal Technical Reviews & Inspections"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 52,
+          "yearsAppeared": [
+            2026
+          ]
+        },
+        {
+          "id": "se-20",
+          "rank": 21,
+          "question": "How can you motivate people involved in a software project? Discuss key points.",
+          "alternates": [
+            "How can you motivate people involved in project? Discuss key points."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Project Management & Quality Management",
+          "topics": [
+            "Motivating People & Teamwork"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 50,
+          "yearsAppeared": [
+            2025
+          ]
+        },
+        {
+          "id": "se-21",
+          "rank": 22,
+          "question": "Discuss Software Standards and their role in software quality management.",
+          "alternates": [
+            "Discuss software standards."
+          ],
+          "unitNumber": 5,
+          "unitTitle": "Project Management & Quality Management",
+          "topics": [
+            "Software Quality & Standards"
+          ],
+          "priorityTier": "Low",
+          "priorityLabel": "Good to Know / Low",
+          "repeatCount": 1,
+          "importanceScore": 48,
+          "yearsAppeared": [
+            2025
+          ]
+        }
+      ]
+    }
+  ]
+}

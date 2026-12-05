@@ -1,0 +1,1299 @@
+{
+  "slug": "devops",
+  "name": "DevOps Engineering",
+  "shortName": "DevOps",
+  "courseCode": "MC03094111",
+  "category": "Elective Group-2",
+  "semester": "3",
+  "academicYear": "2025-26",
+  "accentColor": "#7c3aed",
+  "syllabusFile": "DevOps Syllabus.pdf",
+  "courseOutcomes": [
+    {
+      "id": "CO1",
+      "statement": "Describe the fundamentals and need of DevOps and Agile methodologies.",
+      "rbt": "UN"
+    },
+    {
+      "id": "CO2",
+      "statement": "Apply version control using Git and GitHub effectively.",
+      "rbt": "AP"
+    },
+    {
+      "id": "CO3",
+      "statement": "Demonstrate CI/CD pipeline automation using Jenkins.",
+      "rbt": "AP"
+    },
+    {
+      "id": "CO4",
+      "statement": "Use containerization technologies like Docker and orchestration using Kubernetes.",
+      "rbt": "AP"
+    },
+    {
+      "id": "CO5",
+      "statement": "Implement DevOps tools and practices in real-world scenarios.",
+      "rbt": "CR"
+    }
+  ],
+  "referenceBooks": [
+    "\"The DevOps Handbook: How to Create World-Class Agility, Reliability, & Security in",
+    "Accelerate: The Science of Lean Software and DevOps\" by Nicole Forsgren, Jez Humble, and",
+    "\"Site Reliability Engineering: How Google Runs Production Systems\" by Betsy Beyer, Chris",
+    "\"Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment",
+    "\"Learning Continuous Integration with Jenkins\" by Nikhil Pathania – Packt Publishing.",
+    "\"Docker Deep Dive\" by Nigel Poulton – Leanpub.",
+    "\"Kubernetes Up & Running: Dive into the Future of Infrastructure\" by Brendan Burns and Joe",
+    "\"Ansible for DevOps\" by Jeff Geerling – Leanpub."
+  ],
+  "papers": [
+    {
+      "filename": "MC03094111 (1).pdf",
+      "session": "Winter 2025",
+      "year": 2025,
+      "examDate": "24-11-2025",
+      "totalMarks": 70,
+      "questionCount": 17
+    },
+    {
+      "filename": "MC03094111.pdf",
+      "session": "Summer 2026",
+      "year": 2026,
+      "examDate": "11/05/2026",
+      "totalMarks": 70,
+      "questionCount": 17
+    }
+  ],
+  "units": [
+    {
+      "unitNumber": 1,
+      "title": "Introduction to DevOps, Agile vs DevOps & Lifecycle",
+      "topics": [
+        "DevOps Objectives",
+        "Benefits & Challenges",
+        "Agile vs DevOps",
+        "DevOps Lifecycle"
+      ],
+      "hours": 2,
+      "weightage": 6,
+      "labOnly": false,
+      "questionIds": [
+        "devops-19",
+        "devops-13",
+        "devops-18"
+      ]
+    },
+    {
+      "unitNumber": 2,
+      "title": "Source Code Management (Git & GitHub)",
+      "topics": [
+        "SCM Importance",
+        "Git vs GitHub",
+        "Branching, Merging & Conflict Resolution"
+      ],
+      "hours": 2,
+      "weightage": 6,
+      "labOnly": false,
+      "questionIds": [
+        "devops-12",
+        "devops-20",
+        "devops-14"
+      ]
+    },
+    {
+      "unitNumber": 3,
+      "title": "GitHub Actions & Collaboration Workflows",
+      "topics": [
+        "GitHub Actions Workflows",
+        "Triggers, Jobs & Steps"
+      ],
+      "hours": 2,
+      "weightage": 6,
+      "labOnly": false,
+      "questionIds": [
+        "devops-02"
+      ]
+    },
+    {
+      "unitNumber": 4,
+      "title": "Introduction to Continuous Integration (CI)",
+      "topics": [
+        "CI Concepts & Importance",
+        "CI/CD Pipeline Efficiency"
+      ],
+      "hours": 2,
+      "weightage": 7,
+      "labOnly": false,
+      "questionIds": [
+        "devops-09"
+      ]
+    },
+    {
+      "unitNumber": 5,
+      "title": "Jenkins: Installation, Configuration & Plugins",
+      "topics": [
+        "Jenkins Setup",
+        "Jenkins Plugins Ecosystem"
+      ],
+      "hours": 2,
+      "weightage": 7,
+      "labOnly": false,
+      "questionIds": [
+        "devops-10"
+      ]
+    },
+    {
+      "unitNumber": 6,
+      "title": "Automating Builds & Tests with Jenkins",
+      "topics": [
+        "Automated Testing Jobs",
+        "Jenkins Pipeline Triggers"
+      ],
+      "hours": 2,
+      "weightage": 7,
+      "labOnly": false,
+      "questionIds": [
+        "devops-16"
+      ]
+    },
+    {
+      "unitNumber": 7,
+      "title": "Continuous Delivery & Continuous Deployment",
+      "topics": [
+        "Continuous Delivery vs Continuous Deployment"
+      ],
+      "hours": 2,
+      "weightage": 7,
+      "labOnly": false,
+      "questionIds": [
+        "devops-03"
+      ]
+    },
+    {
+      "unitNumber": 8,
+      "title": "Configuration Management: Ansible Basics",
+      "topics": [
+        "Configuration Management",
+        "Ansible Architecture & Playbooks"
+      ],
+      "hours": 2,
+      "weightage": 7,
+      "labOnly": false,
+      "questionIds": [
+        "devops-04"
+      ]
+    },
+    {
+      "unitNumber": 9,
+      "title": "Containerization: Docker Fundamentals",
+      "topics": [
+        "Containers vs Virtual Machines",
+        "Docker Architecture",
+        "Images, Containers & Registries"
+      ],
+      "hours": 2,
+      "weightage": 7,
+      "labOnly": false,
+      "questionIds": [
+        "devops-01",
+        "devops-05",
+        "devops-15"
+      ]
+    },
+    {
+      "unitNumber": 10,
+      "title": "Docker Compose, DockerHub & Dockerfile",
+      "topics": [
+        "Dockerfile Purpose & Instructions",
+        "Docker Compose Multi-Container Apps"
+      ],
+      "hours": 2,
+      "weightage": 7,
+      "labOnly": false,
+      "questionIds": [
+        "devops-21",
+        "devops-22"
+      ]
+    },
+    {
+      "unitNumber": 11,
+      "title": "Kubernetes Basics: Pods, Services & ReplicaSets",
+      "topics": [
+        "Kubernetes Architecture & Control Plane",
+        "Orchestration Advantages"
+      ],
+      "hours": 2,
+      "weightage": 7,
+      "labOnly": false,
+      "questionIds": [
+        "devops-06"
+      ]
+    },
+    {
+      "unitNumber": 12,
+      "title": "Kubernetes Deployment & Orchestration",
+      "topics": [
+        "Deployment Manifests",
+        "Scaling & Self-Healing"
+      ],
+      "hours": 2,
+      "weightage": 7,
+      "labOnly": false,
+      "questionIds": [
+        "devops-07"
+      ]
+    },
+    {
+      "unitNumber": 13,
+      "title": "Monitoring & Logging (ELK, Prometheus, Grafana)",
+      "topics": [
+        "Monitoring & Feedback Importance",
+        "ELK Stack Architecture"
+      ],
+      "hours": 2,
+      "weightage": 7,
+      "labOnly": false,
+      "questionIds": [
+        "devops-08",
+        "devops-17"
+      ]
+    },
+    {
+      "unitNumber": 14,
+      "title": "DevOps Security & Best Practices",
+      "topics": [
+        "DevSecOps Security Best Practices",
+        "Compliance & Audit Automation"
+      ],
+      "hours": 2,
+      "weightage": 6,
+      "labOnly": false,
+      "questionIds": [
+        "devops-11"
+      ]
+    },
+    {
+      "unitNumber": 15,
+      "title": "DevOps Capstone Discussion & Project Integration",
+      "topics": [
+        "Capstone Pipeline Security Plan",
+        "End-to-End Integration"
+      ],
+      "hours": 2,
+      "weightage": 6,
+      "labOnly": false,
+      "questionIds": [
+        "devops-23"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "devops-09",
+      "rank": 1,
+      "primaryQuestion": "What is Continuous Integration (CI)? Explain its importance and how CI/CD pipelines improve software development efficiency.",
+      "alternatePhrasings": [
+        "What is Continuous Integration? Explain its importance in DevOps.",
+        "Explain how Continuous Integration and Continuous Delivery pipelines improve software development efficiency."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.1 (a)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "What is Continuous Integration? Explain its importance in DevOps."
+        },
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.5 (b)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Explain how Continuous Integration and Continuous Delivery pipelines improve software development efficiency."
+        }
+      ],
+      "repeatCount": 2,
+      "yearsAppeared": [
+        2025,
+        2026
+      ],
+      "sessionsAppeared": [
+        "Winter 2025",
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 4,
+      "unitTitle": "Introduction to Continuous Integration (CI)",
+      "topics": [
+        "CI Concepts & Importance",
+        "CI/CD Pipeline Efficiency"
+      ],
+      "importanceScore": 96,
+      "priorityTier": "High",
+      "priorityLabel": "Must Do / High",
+      "solution": "### 1. Introduction / Definition\n**Continuous Integration (CI)** is a foundational DevOps software development practice in which developers integrate code changes into a shared central repository frequently (multiple times per day). Every commit or Pull Request automatically triggers a pipeline that compiles the code, runs automated tests, and performs quality/security checks—detecting integration bugs within minutes. Paired with **Continuous Delivery/Deployment (CD)**, CI/CD pipelines dramatically accelerate delivery speed and software reliability.\n\n### 2. Detailed Explanation: Importance of CI & Efficiency Gains of CI/CD\n\n1. **Eliminates \"Integration Hell\":**\n   - In traditional workflows, developers worked in isolated branches for weeks and merged right before release—causing massive, painful merge conflicts. Frequent small commits keep branches closely synchronized.\n2. **Immediate Bug Detection & Cheaper Fixes:**\n   - When a build breaks 3 minutes after a developer pushes a 30-line commit, the author remembers the exact context and fixes it immediately—catching defects 10x cheaper than in late QA cycles.\n3. **Automated, Repeatable Quality Gates:**\n   - Every commit runs standardized unit tests, linters, code coverage checks, and SAST scans (`SonarQube`) automatically, removing manual QA verification bottlenecks.\n4. **Faster Release Velocity & Time-to-Market:**\n   - Automating build, test, packaging, and deployment steps compresses release cycles from months or weeks down to hours or minutes.\n5. **Higher Developer Productivity & Focus:**\n   - Engineers stop wasting hours manually building JARs/Docker images, FTPing files, or writing deployment checklists and focus directly on product features.\n6. **Reliable, Predictable Deployments:**\n   - Standardized pipeline-as-code (`Jenkinsfile`, `.github/workflows/*.yml`) builds immutable artifacts tested identically across dev, staging, and production—drastically lowering Change Failure Rate.\n\n### 3. Visual CI/CD Pipeline Flow & Before/After Table\n\n```text\n[Developer Commit] -> [SCM Webhook] -> [CI Build & Compile] -> [Automated Tests & SAST]\n                                                                          |\n     [Production Monitor] <-- [CD Deploy Staging/Prod] <-- [Package Docker Image / Artifact]\n```\n\n| Metric / Workflow Aspect | Traditional Manual Releases | Automated CI/CD Pipeline |\n|---|---|---|\n| **Merge Frequency** | Monthly / end of sprint (\"Integration Hell\") | Multiple times daily (small safe commits) |\n| **Bug Discovery Time** | Days or weeks later in manual QA | Within **2–5 minutes** of push |\n| **Build & Packaging** | Manual developer steps (\"works on my laptop\") | Reproducible automated artifact/container builds |\n| **Deployment Speed** | Hours of manual downtime & checklists | Minutes via automated zero-downtime rollout |\n| **Developer Overhead** | High operational toil | Minimal toil; automated PR feedback |\n\n### 4. Practical Working CI/CD Scenario\nSuppose a 6-developer team builds a REST API:\n1. Developer pushes a branch and opens a Pull Request on GitHub.\n2. **CI Stage (Jenkins / GitHub Actions)** checks out the code, compiles dependencies, runs 250 unit tests (`pytest`/`JUnit`), checks style/coverage (`SonarQube`), and blocks merging if any test fails.\n3. Once merged to `main`, **CD Stage** builds a versioned Docker image, scans it with `Trivy`, pushes it to a registry, and rolls it out to staging/production Kubernetes automatically.\n\n### 5. Advantages & Implementation Prerequisites\n- **Advantages:** Higher code quality, rapid customer feedback, smaller blast radius per change, and measurable DORA improvements (higher deployment frequency, shorter lead time, lower failure rate).\n- **Prerequisites for Success:** Disciplined version control, fast reliable automated tests, trunk-based or short-lived branching, and team commitment to *\"never leave `main` broken\"*.\n\n### 6. Exam Memory Hook\n- **CI = Frequent commits + Automated Build + Automated Tests on every push**.\n- **6 Efficiency Wins:** *No Integration Hell, Fast Bug Feedback, Automated Quality Gates, Rapid Time-to-Market, Zero Manual Build Toil, Consistent Deployments*.\n- Anchor answers to **DORA Metrics**: *Deployment Frequency ↑, Lead Time ↓, Change Failure Rate ↓, MTTR ↓*.",
+      "examTip": "Contrast **traditional 'integration hell'** against **CI/CD automated quality gates**, draw the 6-stage pipeline flow, and highlight **DORA metrics**."
+    },
+    {
+      "id": "devops-10",
+      "rank": 2,
+      "primaryQuestion": "Explain installation and configuration of Jenkins. What are Jenkins plugins and explain any five popular plugins?",
+      "alternatePhrasings": [
+        "What are Jenkins plugins? Explain any five popular plugins.",
+        "Explain installation and configuration of Jenkins. How are plugins used in Jenkins?"
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.4 OR (b)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "What are Jenkins plugins? Explain any five popular plugins."
+        },
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.2 (a)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Explain installation and configuration of Jenkins. How are plugins used in Jenkins?"
+        }
+      ],
+      "repeatCount": 2,
+      "yearsAppeared": [
+        2025,
+        2026
+      ],
+      "sessionsAppeared": [
+        "Winter 2025",
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 5,
+      "unitTitle": "Jenkins: Installation, Configuration & Plugins",
+      "topics": [
+        "Jenkins Setup",
+        "Jenkins Plugins Ecosystem"
+      ],
+      "importanceScore": 96,
+      "priorityTier": "High",
+      "priorityLabel": "Must Do / High",
+      "solution": "### 1. Introduction / Definition\n**Jenkins** is a leading open-source, Java-based automation server widely used to orchestrate Continuous Integration and Continuous Delivery (CI/CD) pipelines. Because Jenkins follows a lightweight micro-kernel architecture, **Jenkins Plugins** (`.hpi`/`.jpi` extensions) supply virtually all integrations with source control systems, build tools, containers, cloud platforms, and reporting dashboards.\n\n### 2. Detailed Explanation\n\n#### A. Installation & Initial Configuration of Jenkins\n1. **Verify Prerequisites (Java JDK):** Because Jenkins runs on the JVM, install **OpenJDK 17 or 21** (`java -version`).\n2. **Install Jenkins Package (Linux / Windows / Docker):**\n   - *Ubuntu/Debian:* Add Jenkins' official GPG key and APT repository, then run `sudo apt update && sudo apt install -y jenkins`.\n   - *Docker Alternative:* `docker run -d -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`.\n3. **Start & Enable the Service:** Run `sudo systemctl enable --now jenkins` (defaults to port `8080`).\n4. **Unlock Jenkins Security Wizard:**\n   - Open `http://<server-ip>:8080` in a browser.\n   - Read the one-time initial password via `sudo cat /var/lib/jenkins/secrets/initialAdminPassword` and paste it into the setup screen.\n5. **Install Suggested Plugins & Create Admin Account:**\n   - Select **Install Suggested Plugins** to bootstrap Git, Pipeline, JUnit, and Credentials support, then create your primary Admin user and confirm the Jenkins URL.\n6. **Global Tool & Credential Configuration (`Manage Jenkins`):**\n   - Configure tool installations (**JDK, Git, Maven, NodeJS, Docker**) under *Manage Jenkins → Tools*, and securely store GitHub tokens or SSH keys under *Manage Jenkins → Credentials*.\n\n#### B. Jenkins Plugins & Five Popular Plugins\nPlugins extend Jenkins from a bare task scheduler into a full DevOps orchestrator via *Manage Jenkins → Plugins*:\n\n1. **Git Plugin:** Integrates Jenkins with Git/GitHub/GitLab repositories—cloning branches, polling commits, and receiving instant push webhooks.\n2. **Pipeline (Workflow) Plugin:** Enables **Pipelines-as-Code** via `Jenkinsfile` (both Declarative and Scripted Groovy pipelines) with multi-stage visualization and pause/approval steps.\n3. **Docker Pipeline Plugin:** Allows `Jenkinsfile` stages to execute builds inside isolated Docker containers (`agent { docker { image 'node:20' } }`), build images, and push to registries.\n4. **Blue Ocean Plugin:** Upgrades the classic Jenkins interface into a modern visual pipeline editor showing stage graphs, parallel branch execution, and clean failure logs.\n5. **JUnit / SonarQube Scanner Plugin:** `JUnit` parses XML test outputs into interactive pass/fail trend charts; `SonarQube` automatically runs static code quality and vulnerability analysis gates.\n\n### 3. Visual Architecture & 5-Plugin Reference Table\n\n```text\n[Install JDK 17/21] -> [Install & Start Jenkins :8080] -> [Unlock via initialAdminPassword]\n        -> [Install Suggested Plugins] -> [Create Admin User] -> [Configure Tools & Credentials]\n```\n\n| Popular Jenkins Plugin | Category | Key DevOps Role |\n|---|---|---|\n| **Git Plugin** | Source Control | Clones repos, manages branches, triggers builds on webhooks |\n| **Pipeline (Workflow)** | CI/CD Orchestration | Runs versioned `Jenkinsfile` multi-stage pipelines |\n| **Docker Pipeline** | Containerization | Builds/runs/pushes Docker images inside pipeline stages |\n| **Blue Ocean** | Visualization / UI | Interactive visual pipeline stage graph & editor |\n| **JUnit / SonarQube** | Testing & Quality | Publishes test trend reports & static code quality gates |\n\n### 4. Practical Configuration Example (`Jenkinsfile` Using Plugins)\n```groovy\npipeline {\n    agent any\n    tools { nodejs 'Node20' }\n    stages {\n        stage('Checkout') {\n            steps { git branch: 'main', url: 'https://github.com/org/myapp.git' }\n        }\n        stage('Test') {\n            steps { sh 'npm ci && npm test' }\n            post { always { junit 'reports/junit.xml' } }\n        }\n        stage('Docker Build') {\n            steps { sh 'docker build -t myorg/myapp:${BUILD_NUMBER} .' }\n        }\n    }\n}\n```\n\n### 5. Advantages & Challenges\n- **Advantages:** 1,800+ plugins support nearly every tool on earth, completely free/open-source, works on-prem or cloud, and supports distributed Master–Agent builds.\n- **Challenges:** Plugin version conflicts after upgrades, heavy memory usage on large masters, and manual plugin maintenance compared to SaaS tools like GitHub Actions.\n\n### 6. Exam Memory Hook\n- **6 Install Steps:** JDK → Install Jenkins → Start `:8080` → Unlock (`/var/lib/jenkins/secrets/initialAdminPassword`) → Install Suggested Plugins → Configure Tools & Credentials.\n- **5 Must-Remember Plugins:** **Git, Pipeline (`Jenkinsfile`), Docker Pipeline, Blue Ocean, JUnit / SonarQube**.",
+      "examTip": "Include the exact unlock file path (`/var/lib/jenkins/secrets/initialAdminPassword`), the 6 setup steps, and 5 distinct plugins covering SCM, Pipeline, Docker, UI, and Test/Quality."
+    },
+    {
+      "id": "devops-03",
+      "rank": 3,
+      "primaryQuestion": "Explain and differentiate between Continuous Delivery and Continuous Deployment in DevOps.",
+      "alternatePhrasings": [
+        "Differentiate between Continuous Delivery and Continuous Deployment.",
+        "Explain the concepts of Continuous Delivery and Continuous Deployment in a DevOps."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.3 OR (b)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "Differentiate between Continuous Delivery and Continuous Deployment."
+        },
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.3 (b)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Explain the concepts of Continuous Delivery and Continuous Deployment in a DevOps."
+        }
+      ],
+      "repeatCount": 2,
+      "yearsAppeared": [
+        2025,
+        2026
+      ],
+      "sessionsAppeared": [
+        "Winter 2025",
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 7,
+      "unitTitle": "Continuous Delivery & Continuous Deployment",
+      "topics": [
+        "Continuous Delivery vs Continuous Deployment"
+      ],
+      "importanceScore": 96,
+      "priorityTier": "High",
+      "priorityLabel": "Must Do / High",
+      "solution": "### 1. Introduction / Definition\n**Continuous Delivery** and **Continuous Deployment** are consecutive maturity stages in a DevOps release pipeline following Continuous Integration (CI). **Continuous Delivery** ensures every passing code change is automatically built, tested, and staged so it is always ready to ship—requiring a **manual human approval** before deploying to production. **Continuous Deployment** eliminates that manual gate by **automatically releasing every pipeline-validated build directly to production**.\n\n### 2. Detailed Explanation\n1. **Shared Foundation (Automated CI + Packaging):**\n   - Both practices start identically: developers commit code to Git, triggering automated builds, unit tests, static analysis, and artifact/container creation.\n2. **How Continuous Delivery Works:**\n   - Once CI passes, the pipeline automatically deploys the artifact to a **Staging / UAT environment** and runs integration, load, and security tests.\n   - The pipeline then **pauses at a release gate**, waiting for a Release Manager, QA Lead, or Product Owner to click *\"Approve Deploy\"* based on business timing or compliance windows.\n3. **How Continuous Deployment Works:**\n   - Removes all human sign-off gates after code review/merge. If automated unit, integration, contract, and canary checks pass, the new version rolls out directly to live users multiple times per day.\n4. **Testing & Observability Prerequisites:**\n   - Continuous Deployment demands mature **test automation** (high coverage, reliable E2E tests), **progressive delivery** (canary / blue-green rollouts, feature flags), and **automated monitoring rollbacks** so bad releases auto-revert in seconds.\n5. **Choosing Between Them:**\n   - Regulated industries (banking, healthcare, avionics) or marketing-timed releases prefer **Continuous Delivery**; high-velocity SaaS/web companies (Netflix, Amazon, Meta) thrive with **Continuous Deployment**.\n\n### 3. Visual Pipeline Comparison & Difference Table\n\n```text\nContinuous Integration:  [Code] -> [Build] -> [Unit Tests]\n                                                   |\nContinuous Delivery:     [Code] -> [Build] -> [Unit/Int Tests] -> [Staging] --(MANUAL APPROVAL)--> [Production]\n                                                                                  ^\nContinuous Deployment:   [Code] -> [Build] -> [Unit/Int Tests] -> [Staging] -----(AUTOMATIC)-----> [Production]\n```\n\n| Dimension | Continuous Delivery | Continuous Deployment |\n|---|---|---|\n| **Production Release Trigger** | **Manual human approval** (button click / sign-off) | **Fully automated** upon passing all pipeline checks |\n| **Human Intervention** | Required before final production go-live | None after Pull Request merge |\n| **Deployment Frequency** | Scheduled / business-driven (daily, weekly) | Continuous (dozens/hundreds of times daily) |\n| **Test Suite Dependency** | Strong automated unit & integration tests | **Extremely robust** automated E2E + smoke + canary tests |\n| **Rollback & Monitoring** | Scheduled maintenance / manual or scripted rollback | Mandatory **automated health checks & auto-rollback** |\n| **Risk & Compliance Control** | Easier regulatory audit sign-off & release scheduling | Fastest user feedback; relies on feature flags for release timing |\n| **Best Fit** | FinTech, Enterprise ERP, Healthcare, Hardware-linked apps | SaaS web platforms, E-commerce, Cloud APIs |\n\n### 4. Concrete Pipeline Walkthrough Example (E-Commerce Checkout Service)\n1. **Continuous Delivery Flow:** A developer fixes a tax-calculation bug and merges to `main`. Jenkins builds Docker image `checkout:v2.1`, deploys it automatically to `staging`, runs automated Selenium/API suites, and sends a Slack prompt: *\"v2.1 ready—Approve Production?\"* The tech lead approves after Friday's peak sale ends.\n2. **Continuous Deployment Flow:** The exact same merge passes all CI/staging tests and immediately shifts **5% canary traffic** on Kubernetes to `checkout:v2.1`. Prometheus verifies 0% error spike for 5 minutes and automatically promotes to **100% production** without human clicks.\n\n### 5. Advantages & Challenges\n- **Advantages of Both:** Eliminates stressful \"big bang\" release nights, reduces deployment errors via automation, and keeps software perpetually shippable.\n- **Challenges:** Writing flaky or slow E2E tests stalls Continuous Deployment; cultural fear of releasing automatically without feature flags and real-time observability.\n\n### 6. Exam Memory Hook\n- **Continuous Delivery = Automated up to Staging + Manual Approval to Prod** (*\"Always ready to deploy\"*).\n- **Continuous Deployment = Automated ALL the way to Prod** (*\"Zero human intervention\"*).\n- Draw the 2-line pipeline diagram highlighting the **Manual Gate vs Automatic** arrow between Staging and Production!",
+      "examTip": "Draw the two stacked pipeline diagrams highlighting **Manual Approval vs Automatic Release** between Staging and Production, and include a 7-row comparison table."
+    },
+    {
+      "id": "devops-01",
+      "rank": 4,
+      "primaryQuestion": "Define containerization. Compare Docker containers with traditional Virtual Machines (VMs) in terms of architecture, performance, and resource utilization.",
+      "alternatePhrasings": [
+        "Explain the concept of containerization. Compare containers with virtual machines.",
+        "Define containerization. Explain how Docker containers differ from traditional virtual machines in terms of performance and resource utilization."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.4 OR (a)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "Explain the concept of containerization. Compare containers with virtual machines."
+        },
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.3 (a)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Define containerization. Explain how Docker containers differ from traditional virtual machines in terms of performance and resource utilization."
+        }
+      ],
+      "repeatCount": 2,
+      "yearsAppeared": [
+        2025,
+        2026
+      ],
+      "sessionsAppeared": [
+        "Winter 2025",
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 9,
+      "unitTitle": "Containerization: Docker Fundamentals",
+      "topics": [
+        "Containers vs Virtual Machines"
+      ],
+      "importanceScore": 96,
+      "priorityTier": "High",
+      "priorityLabel": "Must Do / High",
+      "solution": "### 1. Introduction / Definition\n**Containerization** is a lightweight OS-level virtualization technology that packages an application together with all its dependencies (libraries, binaries, runtime, and configuration files) into a standardized, isolated execution unit called a **container**. Unlike traditional Virtual Machines (VMs), containers share the **host operating system's kernel** while remaining isolated in user space, enabling near-native performance and high server density.\n\n### 2. Detailed Explanation\nUnderstanding how Docker containers differ from hypervisor-based Virtual Machines comes down to kernel sharing and hardware abstraction:\n\n1. **Hypervisor Hardware Virtualization (VMs):**\n   - Traditional virtualization uses a **Hypervisor** (Type-1 like VMware ESXi/KVM or Type-2 like VirtualBox) to emulate virtual hardware (CPU, RAM, disk, NIC).\n   - Every VM must install and boot its own complete **Guest OS** (Windows/Linux), consuming gigabytes of disk and RAM before the app even launches.\n2. **OS-Level Process Isolation (Docker Containers):**\n   - Containers eliminate the Guest OS layer entirely. The Docker Engine (`containerd` / `runc`) runs containers directly on the **Host OS kernel**, using Linux **namespaces** (for PID, network, mount, and user isolation) and **cgroups** (for CPU/memory/I/O quotas).\n3. **Startup Performance:**\n   - Because VMs run full BIOS/kernel/OS boot sequences, startup takes **minutes**; containers merely start an isolated process and boot in **milliseconds to seconds**.\n4. **Memory & CPU Resource Utilization:**\n   - VMs pre-reserve static chunks of RAM and duplicate OS kernel memory across every VM. Containers allocate memory dynamically and share common read-only image layers via OverlayFS, cutting memory overhead by 70–90%.\n5. **Disk Footprint & Server Density:**\n   - A VM image typically takes 5–30 GB; a container image takes 15–200 MB. Consequently, a physical server that hosts 10 VMs can comfortably pack 100+ containers.\n6. **Portability Across DevOps Pipelines:**\n   - Immutable Docker images guarantee identical runtime behavior from a developer's laptop to CI runners and cloud Kubernetes nodes.\n\n### 3. Visual Architecture & Detailed Comparison Table\n\n```text\n   VIRTUAL MACHINES (Hypervisor)             DOCKER CONTAINERS (Container Engine)\n+------------------------------------+     +------------------------------------+\n|   App A    |   App B    |   App C  |     |   App A    |   App B    |   App C  |\n|  Bins/Libs |  Bins/Libs | Bins/Libs|     |  Bins/Libs |  Bins/Libs | Bins/Libs|\n|  Guest OS  |  Guest OS  | Guest OS |     +------------------------------------+\n+------------------------------------+     |   Docker Engine / containerd       |\n|   Hypervisor (VMware / KVM / HV)   |     +------------------------------------+\n+------------------------------------+     |           Host OS Kernel           |\n|         Host OS / Hardware         |     +------------------------------------+\n+------------------------------------+     |              Hardware              |\n```\n\n| Evaluation Dimension | Docker Containers | Traditional Virtual Machines (VMs) |\n|---|---|---|\n| **Abstraction Layer** | OS-level virtualization (shared kernel) | Hardware-level virtualization (Hypervisor) |\n| **Operating System** | Shares **Host OS Kernel** | Separate full **Guest OS** per VM |\n| **Startup / Boot Time** | Milliseconds to ~1–2 seconds | 30 seconds to several minutes |\n| **Image Size** | Lightweight (15 MB – 200 MB) | Heavy (several GBs per VM disk) |\n| **Memory & CPU Utilization** | Low overhead; dynamic resource sharing | High overhead; dedicated RAM reserved per OS |\n| **Performance** | Near-native execution speed | Lower due to hypervisor & guest OS overhead |\n| **Server Density** | High (50–100+ containers per host) | Moderate (5–15 VMs per host) |\n| **Isolation Level** | Process-level (namespaces + cgroups) | Strong hardware-level kernel isolation |\n| **Examples** | Docker, Podman, containerd, Kubernetes | VMware ESXi, Hyper-V, VirtualBox, KVM |\n\n### 4. Practical Working Scenario\nSuppose an engineering team runs a **Microservices E-Commerce Platform** (Auth API, Order API, Payment API, Search UI, Redis, PostgreSQL):\n- **Using VMs:** Spinning up 6 separate Linux VMs (2 GB RAM each = 12 GB just for idle OS overhead) takes several minutes on developer laptops and creates slow CI build agents.\n- **Using Docker Containers:** All 6 services boot in **under 3 seconds** using `< 1.5 GB` total RAM, sharing one Linux kernel while keeping dependencies completely isolated.\n\n### 5. Advantages & When VMs Are Still Preferred\n- **Container Advantages:** Rapid CI/CD builds, instant autoscaling, minimal cloud compute waste, and \"build once, run everywhere\" portability.\n- **VM Advantages (Trade-off):** Superior kernel-level multi-tenant isolation and the ability to run mixed OS kernels (e.g., Windows Server + Linux) simultaneously on one bare-metal server. (In cloud production, Docker containers commonly run *inside* cloud VMs for the best of both worlds!)\n\n### 6. Exam Memory Hook\n- **VM = Hardware virtualization (Hypervisor + Guest OS)**; **Container = OS virtualization (Docker + Shared Host Kernel)**.\n- **3 Big Performance Wins:** *Seconds boot time, MBs disk footprint, Near-native CPU/RAM density*.\n- Remember **namespaces** (isolation) + **cgroups** (resource limits).",
+      "examTip": "Draw the side-by-side layered stack diagram and contrast **Shared Kernel, Boot Time, Image Size, Memory Density, and Isolation** in a comparison table."
+    },
+    {
+      "id": "devops-06",
+      "rank": 5,
+      "primaryQuestion": "What is Kubernetes orchestration? Describe the components of Kubernetes architecture and discuss its advantages.",
+      "alternatePhrasings": [
+        "What is Kubernetes orchestration? Discuss its advantages.",
+        "Describe the basic components of Kubernetes architecture and explain their roles in application deployment."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.4 (a)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "What is Kubernetes orchestration? Discuss its advantages."
+        },
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.4 OR (a)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "Describe the basic components of Kubernetes architecture and explain their roles in application deployment."
+        }
+      ],
+      "repeatCount": 2,
+      "yearsAppeared": [
+        2025,
+        2026
+      ],
+      "sessionsAppeared": [
+        "Winter 2025",
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 11,
+      "unitTitle": "Kubernetes Basics: Pods, Services & ReplicaSets",
+      "topics": [
+        "Kubernetes Architecture & Control Plane",
+        "Orchestration Advantages"
+      ],
+      "importanceScore": 96,
+      "priorityTier": "High",
+      "priorityLabel": "Must Do / High",
+      "solution": "### 1. Introduction / Definition\n**Kubernetes (K8s)** is an open-source container orchestration platform (originally developed by Google and now maintained by CNCF) that automates the **deployment, scheduling, scaling, networking, load balancing, and self-healing** of containerized applications across clusters of hosts. It replaces fragile manual container management with a declarative, resilient cluster architecture.\n\n### 2. Detailed Explanation: Kubernetes Architecture\nA Kubernetes cluster is divided into two distinct planes: the **Master Node (Control Plane)** that makes global scheduling/state decisions, and **Worker Nodes** that actually execute application Pods.\n\n#### A. Master Node (Control Plane Components)\n1. **kube-apiserver (API Server):** The central REST front-end gateway for the entire cluster. All `kubectl` commands, dashboard requests, and internal node reports pass through and are validated by the API Server.\n2. **etcd:** A strongly consistent, distributed key–value database storing the complete cluster state, configuration, Secrets, and desired object definitions.\n3. **kube-scheduler:** Monitors newly created Pods that lack an assigned host and selects the optimal Worker Node based on CPU/memory capacity, affinity/anti-affinity rules, and node health.\n4. **kube-controller-manager:** Runs continuous background reconciliation loops (ReplicaSet Controller, Node Controller, Deployment Controller) that compare *actual cluster state* to *desired state* and recover from failures automatically.\n\n#### B. Worker Node Components (Data Plane)\n5. **kubelet:** Primary agent running on every Worker Node; reads `PodSpecs` from the API Server and guarantees those containers stay running and healthy.\n6. **Container Runtime:** Low-level engine executing containers on the node (e.g., `containerd`, `CRI-O`).\n7. **kube-proxy:** Maintains iptables/IPVS networking rules on each Worker Node to route Service traffic and perform internal load balancing across Pod IPs.\n8. **Pods:** The smallest deployable unit on Worker Nodes, wrapping one or more containers sharing storage and a network namespace (`localhost`).\n\n### 3. Visual Architecture Diagram & Advantages Summary\n\n```text\n+-------------------------------------------------------------------+\n|                   MASTER NODE (Control Plane)                     |\n|  +-----------------+   +---------+   +-----------+   +---------+  |\n|  |  kube-apiserver |<->|  etcd   |   |   kube-   |   |  kube-  |  |\n|  | (REST / kubectl)|   | (KV DB) |   | scheduler |   |controllr|  |\n|  +--------+--------+   +---------+   +-----------+   | manager |  |\n+-----------|------------------------------------------+---------+--+\n            |\n   +--------+------------------------+\n   v                                 v\n+-------------------------------+ +-------------------------------+\n|        WORKER NODE 1          | |        WORKER NODE 2          |\n| [kubelet]      [kube-proxy]   | | [kubelet]      [kube-proxy]   |\n| [Container Runtime:containerd]| | [Container Runtime:containerd]|\n|   [Pod 1]         [Pod 2]     | |   [Pod 3]         [Pod 4]     |\n+-------------------------------+ +-------------------------------+\n```\n\n| Advantage of Kubernetes Orchestration | How It Helps DevOps Teams |\n|---|---|\n| **1. Automated Scheduling & Bin-Packing** | Places containers onto nodes with optimal CPU/RAM utilization |\n| **2. Self-Healing & High Availability** | Auto-restarts crashed containers and reschedules Pods off dead nodes |\n| **3. Horizontal Auto-Scaling (HPA)** | Dynamically adds/removes Pod replicas as traffic spikes or drops |\n| **4. Zero-Downtime Rolling Updates & Rollbacks** | Gradually shifts traffic to new versions; instantly rolls back on errors |\n| **5. Service Discovery & Load Balancing** | Stable DNS/VIPs (`Service`) abstract away ephemeral Pod IPs |\n| **6. Declarative Config & Multi-Cloud Portability** | Same YAML runs identically on Minikube, AWS EKS, GCP GKE, and Azure AKS |\n\n### 4. Practical Orchestration Scenario\nConsider an e-commerce app (`React UI`, `Node API`, `Redis`, `MySQL`):\n1. DevOps applies YAML manifests (`kubectl apply -f app.yaml`) to the **API Server**, which persists desired state (`replicas: 3`) in **etcd**.\n2. **Scheduler** spreads the 3 API Pods across Worker Node 1 and Worker Node 2; **Kubelet** + **containerd** start them; **Kube Proxy** configures load-balanced routing.\n3. If Worker Node 2 loses power, **Controller Manager** immediately detects the missing Pod and instructs **Scheduler** + **Kubelet** on healthy nodes to launch a replacement—preserving 100% uptime.\n\n### 5. Advantages vs. Challenges\n- **Advantages:** High availability, fault tolerance, elastic scaling, cost optimization, and declarative GitOps compatibility.\n- **Challenges:** Steep learning curve, YAML configuration overhead, and operational complexity for small single-server projects (where Docker Compose suffices).\n\n### 6. Exam Memory Hook\n- **Control Plane (4):** *API Server, etcd, Scheduler, Controller Manager*.\n- **Worker Node (3 + Pods):** *Kubelet, Kube-Proxy, Container Runtime*.\n- **Top 5 Advantages:** *Self-Healing, Auto-Scaling, Rolling Updates/Rollbacks, Service Load Balancing, Multi-Cloud Portability*.",
+      "examTip": "Draw the **Master Node ↔ Worker Nodes** block diagram clearly, explain all 7 components, and include a structured table of **5–6 DevOps orchestration advantages**."
+    },
+    {
+      "id": "devops-07",
+      "rank": 6,
+      "primaryQuestion": "Explain how to deploy a containerized application on Kubernetes using a Deployment manifest, and how Kubernetes manages scaling and self-healing.",
+      "alternatePhrasings": [
+        "Explain the process of application deployment using Kubernetes.",
+        "Write steps to deploy a containerized application on Kubernetes using a deployment manifest. Explain how Kubernetes manages scaling and self-healing in this setup."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.5 (a)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Explain the process of application deployment using Kubernetes."
+        },
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.4 OR (b)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "Write steps to deploy a containerized application on Kubernetes using a deployment manifest. Explain how Kubernetes manages scaling and self-healing in this setup."
+        }
+      ],
+      "repeatCount": 2,
+      "yearsAppeared": [
+        2025,
+        2026
+      ],
+      "sessionsAppeared": [
+        "Winter 2025",
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 12,
+      "unitTitle": "Kubernetes Deployment & Orchestration",
+      "topics": [
+        "Deployment Manifests",
+        "Scaling & Self-Healing"
+      ],
+      "importanceScore": 96,
+      "priorityTier": "High",
+      "priorityLabel": "Must Do / High",
+      "solution": "### 1. Introduction / Definition\nIn Kubernetes, a **Deployment** is a declarative controller resource (written in YAML) used to define and manage the desired state of stateless containerized applications. Rather than creating ephemeral Pods directly, DevOps engineers submit a **Deployment manifest** (typically paired with a **Service manifest**) so Kubernetes automates Pod rollout, **horizontal scaling**, **rolling updates**, and continuous **self-healing**.\n\n### 2. Detailed Explanation\n\n#### A. Step-by-Step Application Deployment Process\n1. **Containerize & Push Image:** Build the application Docker image (`docker build -t myorg/webapp:1.0 .`) and push it to an accessible container registry (Docker Hub/GHCR).\n2. **Author the Deployment & Service YAML Manifest (`webapp.yaml`):**\n   - `Deployment` specifies `replicas`, `selector.matchLabels`, Pod `template` (container image, ports, CPU/RAM requests/limits), and health probes (`livenessProbe` / `readinessProbe`).\n   - `Service` exposes the Pods stably via `ClusterIP`, `NodePort`, or `LoadBalancer`.\n3. **Apply Manifest to Cluster (`kubectl apply -f webapp.yaml`):**\n   - `kube-apiserver` persists the spec in `etcd`; the **Deployment Controller** creates a **ReplicaSet**; `kube-scheduler` assigns Pods to Worker Nodes; `kubelet` launches containers.\n4. **Verify Rollout & Connectivity:** Inspect status with `kubectl get deployments,pods,svc` and `kubectl rollout status`.\n\n#### B. How Kubernetes Manages Scaling\n5. **Manual & Declarative Scaling:** Changing `replicas: 3` to `replicas: 6` in YAML (or running `kubectl scale deployment webapp --replicas=6`) causes the ReplicaSet controller to immediately provision 3 extra Pods across available nodes.\n6. **Horizontal Pod Autoscaler (HPA):** `kubectl autoscale` monitors CPU/memory metrics via `metrics-server` and automatically scales Pod counts between `--min` and `--max` bounds as traffic fluctuates.\n\n#### C. How Kubernetes Manages Self-Healing\n7. **Continuous Reconciliation Loop:** The Controller Manager constantly runs a control loop comparing **Actual State** vs. **Desired State (`replicas: 3`)**:\n   - **Container Crash / Probe Failure:** If the app deadlocks or fails its `livenessProbe`, `kubelet` restarts the container in-place automatically.\n   - **Pod Deletion or Node Failure:** If a Pod is deleted or a Worker Node goes offline, the ReplicaSet controller detects `actual (2) < desired (3)` and immediately schedules a fresh replacement Pod onto a healthy Worker Node.\n\n### 3. Visual Reconciliation Diagram & Manifest Example\n\n```text\n+----------------------------------+\n| Deployment (Desired Replicas: 3) |\n+----------------+-----------------+\n                 | manages\n                 v\n+----------------------------------+     [Self-Healing Loop]\n|     ReplicaSet Controller        | <--- Monitors actual vs desired count\n+-------+----------------+---------+      (Node fails or Pod crashes -> spawns Pod 3!)\n        |                |\n        v                v\n    [Pod 1]          [Pod 2]       [Pod 3 (Auto-recreated!)]\n```\n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: webapp-deploy\nspec:\n  replicas: 3\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxUnavailable: 1\n      maxSurge: 1\n  selector:\n    matchLabels:\n      app: webapp\n  template:\n    metadata:\n      labels:\n        app: webapp\n    spec:\n      containers:\n        - name: webapp\n          image: myorg/webapp:1.0\n          ports:\n            - containerPort: 8080\n          resources:\n            requests: { cpu: \"100m\", memory: \"128Mi\" }\n            limits:   { cpu: \"500m\", memory: \"256Mi\" }\n          readinessProbe:\n            httpGet: { path: /ready, port: 8080 }\n            initialDelaySeconds: 5\n          livenessProbe:\n            httpGet: { path: /health, port: 8080 }\n            initialDelaySeconds: 15\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: webapp-svc\nspec:\n  type: LoadBalancer\n  selector:\n    app: webapp\n  ports:\n    - port: 80\n      targetPort: 8080\n```\n\n### 4. Practical CLI Execution & Self-Healing Demo\n```bash\n# 1. Deploy application and Service\nkubectl apply -f webapp.yaml\n\n# 2. Verify Deployment, ReplicaSet, Pods & LoadBalancer IP\nkubectl get deployments,rs,pods,svc\n\n# 3. Scale dynamically (Manual & Autoscaling)\nkubectl scale deployment webapp-deploy --replicas=5\nkubectl autoscale deployment webapp-deploy --min=2 --max=10 --cpu-percent=75\n\n# 4. Simulate failure -> Watch Kubernetes self-heal!\nkubectl delete pod <pod-name>\nkubectl get pods     # Immediately shows a new Pod creating to restore 5/5 replicas!\n\n# 5. Zero-downtime update & instant rollback if needed\nkubectl set image deployment/webapp-deploy webapp=myorg/webapp:2.0\nkubectl rollout undo deployment/webapp-deploy\n```\n\n### 5. Advantages & Considerations\n- **Advantages:** Eliminates single points of failure, handles elastic traffic surges automatically, enables zero-downtime rolling upgrades, and maintains strict declarative auditability via Git.\n- **Consideration:** Stateful workloads (like MySQL/MongoDB) require **`StatefulSet`** + `PersistentVolumeClaim` rather than standard stateless `Deployment` objects.\n\n### 6. Exam Memory Hook\n- **Deploy Steps:** Build & Push Image → Write `Deployment` + `Service` YAML → `kubectl apply -f` → Verify via `kubectl get pods,svc`.\n- **Scaling:** Manual (`kubectl scale`) or Automatic (**HPA** via CPU/RAM thresholds).\n- **Self-Healing:** **`kubelet` + `livenessProbe`** restarts broken containers; **ReplicaSet Controller** replaces deleted/node-failed Pods to match `spec.replicas`.",
+      "examTip": "Include a complete YAML with `Deployment` (`replicas`, `livenessProbe`, `readinessProbe`) + `Service`, `kubectl apply/scale/rollout` commands, and explain the **desired vs actual state loop**."
+    },
+    {
+      "id": "devops-08",
+      "rank": 7,
+      "primaryQuestion": "Discuss the importance of Monitoring, Logging, and Continuous Feedback in a DevOps environment.",
+      "alternatePhrasings": [
+        "Discuss the importance of monitoring and feedback in the DevOps pipeline.",
+        "Explain the importance of Monitoring and Logging in a DevOps environment."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.5 (b)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Discuss the importance of monitoring and feedback in the DevOps pipeline."
+        },
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.5 (a)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Explain the importance of Monitoring and Logging in a DevOps environment."
+        }
+      ],
+      "repeatCount": 2,
+      "yearsAppeared": [
+        2025,
+        2026
+      ],
+      "sessionsAppeared": [
+        "Winter 2025",
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 13,
+      "unitTitle": "Monitoring & Logging (ELK, Prometheus, Grafana)",
+      "topics": [
+        "Monitoring & Feedback Importance"
+      ],
+      "importanceScore": 96,
+      "priorityTier": "High",
+      "priorityLabel": "Must Do / High",
+      "solution": "### 1. Introduction / Definition\n**Continuous Monitoring, Logging, and Feedback** form the right-hand operational loop of the DevOps infinity lifecycle. **Monitoring** collects real-time quantitative system metrics (CPU, memory, latency, error rates), **Logging** records detailed timestamped event traces across services, and **Continuous Feedback** converts that production telemetry into proactive alerts, automated rollbacks, and developer backlog improvements.\n\n### 2. Detailed Explanation: Why They Are Critical in DevOps\n\n1. **Rapid Incident Detection & Lower MTTR (Mean Time to Recovery):**\n   - High-frequency CI/CD releases increase the pace of change. Automated alerting rules (Prometheus Alertmanager, PagerDuty) detect memory leaks, latency spikes, or HTTP 5xx surges within seconds—long before customers flood support desks.\n2. **Root Cause Analysis (RCA) Across Distributed Microservices:**\n   - In containerized environments where ephemeral Pods vanish after crashing, centralized logging (**ELK Stack**, **Grafana Loki**) preserves full stack traces, request IDs, and system events for fast post-incident debugging.\n3. **Validating Automated Deployments (Canary & Rollbacks):**\n   - Monitoring golden signals (**Latency, Traffic, Errors, Saturation**) right after a CI/CD release verifies deployment health and can trigger automatic rollbacks if error budgets degrade.\n4. **Proactive Capacity Planning & Cloud Cost Optimization:**\n   - Historical Grafana dashboards reveal underutilized VMs/containers (saving cloud bills) as well as creeping disk or traffic trends requiring proactive scaling.\n5. **Security Monitoring & Regulatory Audit Compliance:**\n   - Immutable audit logs detect brute-force login attempts, unauthorized Kubernetes API calls, or anomalous container outbound traffic (e.g., via Falco + SIEM).\n6. **Closing the DevOps Continuous Feedback Loop:**\n   - Production telemetry and real-user performance data feed directly back to developers and product managers in **Plan**, driving data-informed bug fixes and UX improvements.\n\n### 3. Observability Pillars & Tooling Matrix\n\n```text\n[Production Apps / Containers / K8s]\n   |--- Metrics (CPU, Latency, 5xx) ---> [Prometheus] ------> [Grafana Dashboards & Alerts]\n   |--- Logs (stdout, app errors) -----> [Logstash/Fluentd]-> [Elasticsearch + Kibana (ELK)]\n   |--- Feedback & Actions ------------> [Auto-Rollback / Slack Alerts / Next Sprint Plan]\n```\n\n| Telemetry Pillar | What It Answers | Standard DevOps Tools |\n|---|---|---|\n| **Metrics (Monitoring)** | *\"Is the system healthy right now? How fast/loaded?\"* | **Prometheus, Grafana, Datadog, CloudWatch** |\n| **Logs (Centralized Logging)** | *\"What exact error occurred and why at 14:03:22?\"* | **ELK Stack (Elasticsearch, Logstash, Kibana), Loki** |\n| **Distributed Tracing** | *\"Which microservice caused this slow request?\"* | **Jaeger, OpenTelemetry, Zipkin** |\n| **Alerting & Feedback** | *\"Who needs to respond or auto-remediate?\"* | **Alertmanager, PagerDuty, Slack Webhooks** |\n\n### 4. Practical Working Example (Automated Release Feedback Loop)\n1. A DevOps team deploys `payment-service:v3.2` via Jenkins to Kubernetes.\n2. **Prometheus** scrapes `/metrics` every 15 seconds and detects `http_requests_total{status=\"500\"}` jumping from `0.1%` to `6.5%`.\n3. **Alertmanager** fires a critical Slack/PagerDuty alert and triggers an automated rollback to `v3.1`.\n4. Developers open **Kibana** (`service:payment-service AND level:ERROR`) to read the persisted container log stack trace (`NullPointerException` on currency header), fix it, add a regression unit test, and ship `v3.3` safely.\n\n### 5. Advantages & Challenges\n- **Advantages:** Maximizes uptime/SLAs, shrinks MTTR from hours to minutes, fosters data-driven engineering decisions, and builds confidence in Continuous Deployment.\n- **Challenges:** Alert fatigue from noisy thresholds, high log storage costs if verbose debug logs aren't filtered/rotated, and instrumentation effort across polyglot services.\n\n### 6. Exam Memory Hook\n- **3 Pillars of Observability:** **Metrics** (Prometheus/Grafana), **Logs** (ELK/Loki), **Traces** (OpenTelemetry/Jaeger).\n- **6 Core Benefits:** *Lower MTTR, Fast Root Cause Analysis, Automated Deployment Validation/Rollback, Capacity/Cost Planning, Security Auditing, Continuous Feedback to Plan*.\n- Connect directly to the **Four Golden Signals**: *Latency, Traffic, Errors, Saturation*.",
+      "examTip": "Cover **all 3 observability pillars (Metrics, Logs, Traces)**, name **Prometheus + Grafana + ELK Stack**, and emphasize **MTTR reduction + Automated Feedback Loop**."
+    },
+    {
+      "id": "devops-04",
+      "rank": 8,
+      "primaryQuestion": "What is Configuration Management? Explain Ansible architecture, its working, and its role in DevOps.",
+      "alternatePhrasings": [
+        "What is Configuration Management? Explain the role of Ansible.",
+        "What is Configuration Management? Explain Ansible architecture and its working."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.3 OR (a)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "What is Configuration Management? Explain the role of Ansible."
+        },
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.3 OR (a)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "What is Configuration Management? Explain Ansible architecture and its working."
+        }
+      ],
+      "repeatCount": 2,
+      "yearsAppeared": [
+        2025,
+        2026
+      ],
+      "sessionsAppeared": [
+        "Winter 2025",
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 8,
+      "unitTitle": "Configuration Management: Ansible Basics",
+      "topics": [
+        "Configuration Management",
+        "Ansible Architecture & Playbooks"
+      ],
+      "importanceScore": 94,
+      "priorityTier": "High",
+      "priorityLabel": "Must Do / High",
+      "solution": "### 1. Introduction / Definition\n**Configuration Management (CM)** is the automated engineering practice of establishing, tracking, and maintaining servers, software packages, OS configurations, and application files in a **consistent, desired, and version-controlled state** across all environments. **Ansible** is an open-source, **agentless** configuration management and IT automation engine that uses human-readable YAML **Playbooks** over standard SSH/WinRM to provision and configure infrastructure reliably.\n\n### 2. Detailed Explanation\n\n#### A. Why Configuration Management Matters in DevOps\n1. **Eliminates Configuration Drift:** Manual SSH edits cause \"snowflake servers\" where QA and Production behave differently. CM enforces identical configuration from Git across 1 or 1,000 servers.\n2. **Idempotency & Repeatability:** Running an Ansible playbook once or ten times safely converges the system to the exact desired state without duplicating lines or breaking running services.\n\n#### B. Key Components of Ansible Architecture\n3. **Control Node:** Any Linux/macOS machine (or WSL) with Python and Ansible installed where `ansible` / `ansible-playbook` commands are executed.\n4. **Managed Nodes (Target Hosts):** Remote servers (bare-metal, VMs, cloud instances) controlled by Ansible. Because Ansible is **agentless**, no special background daemon needs to be installed on Managed Nodes—only SSH + Python.\n5. **Inventory (`hosts.ini` / `inventory.yml`):** Lists target host IP addresses/hostnames organized into logical groups (`[webservers]`, `[dbservers]`) along with group variables.\n6. **Playbooks (`*.yml`):** Declarative YAML files containing one or more **Plays**, mapping target host groups to ordered **Tasks** and optional **Handlers** (triggered on change, e.g., restarting Nginx).\n7. **Modules & Plugins:** Modules (`apt`, `yum`, `copy`, `template`, `service`, `user`, `docker_container`) are tiny Python units pushed temporarily over SSH to execute tasks idempotently on Managed Nodes, then removed after execution.\n\n### 3. Visual Architecture & Push-Based Working Flow\n\n```text\n+-------------------------------------------------------+\n|                ANSIBLE CONTROL NODE                   |\n|  +---------------+  +------------+  +--------------+  |\n|  | Playbooks.yml |  | Inventory  |  |   Modules    |  |\n|  | (Desired YAML)|  | (hosts.ini)|  | (apt/service)|  |\n|  +-------+-------+  +-----+------+  +------+-------+  |\n+----------|----------------|----------------|----------+\n           |    Pushes Python Modules over SSH / WinRM (Agentless)\n     +-----+----------------+----------------+\n     v                                       v\n+-----------------------+       +-----------------------+\n|   Managed Node 1      |       |   Managed Node 2      |\n|   (web1.example.com)  |       |   (db1.example.com)   |\n|   Python + SSH        |       |   Python + SSH        |\n+-----------------------+       +-----------------------+\n```\n\n| CM Aspect | Traditional Manual / Agent CM (Chef/Puppet) | Ansible (Push & Agentless) |\n|---|---|---|\n| **Architecture** | Requires Master + Agent daemon on every node | **Agentless** (uses built-in SSH / WinRM) |\n| **Execution Model** | Pull-based polling | **Push-based** from Control Node |\n| **Language** | Custom Ruby DSL | Clean **YAML** Playbooks |\n| **Setup Effort** | Complex certificate & agent installation | Zero agent setup; runs immediately over SSH |\n\n### 4. Practical Working Example (`inventory.ini` + `deploy_nginx.yml`)\n1. **Define Inventory (`hosts.ini`):**\n   ```ini\n   [webservers]\n   192.168.1.10 ansible_user=ubuntu\n   192.168.1.11 ansible_user=ubuntu\n   ```\n2. **Write Playbook (`deploy_nginx.yml`):**\n   ```yaml\n   - name: Configure and Start NGINX Web Servers\n     hosts: webservers\n     become: true\n     tasks:\n       - name: Ensure nginx package is installed\n         ansible.builtin.apt:\n           name: nginx\n           state: present\n           update_cache: true\n\n       - name: Copy custom index.html\n         ansible.builtin.copy:\n           src: ./index.html\n           dest: /var/www/html/index.html\n         notify: Restart nginx\n\n     handlers:\n       - name: Restart nginx\n         ansible.builtin.service:\n           name: nginx\n           state: restarted\n   ```\n3. **Execute:** Run `ansible-playbook -i hosts.ini deploy_nginx.yml`. Ansible connects over SSH, installs `nginx` only if absent, updates `index.html` only if changed, and fires the handler to restart NGINX cleanly.\n\n### 5. Advantages, Disadvantages & Role in DevOps\n- **Advantages:** Agentless simplicity, fast onboarding via YAML, idempotent execution, vast Ansible Galaxy role ecosystem, and seamless integration into Jenkins/GitHub Actions CD pipelines.\n- **Disadvantages:** Slower than compiled agent tools when managing tens of thousands of nodes simultaneously; weaker stateful drift-tracking than Terraform for cloud infra provisioning.\n\n### 6. Exam Memory Hook\n- **Configuration Management** eliminates **configuration drift** via versioned automation.\n- **3 Golden Keywords for Ansible:** **Agentless (SSH/WinRM)**, **Push-based**, **Idempotent YAML Playbooks**.\n- **5 Architecture Pieces:** *Control Node, Managed Nodes, Inventory, Playbooks, Modules (+ Handlers)*.\n- Role in DevOps: Automates server provisioning, OS patching, middleware setup, and multi-node deployments.",
+      "examTip": "Draw the **Control Node (Playbook + Inventory + Modules) —[SSH]→ Managed Nodes** diagram, emphasize **Agentless & Idempotent**, and write a short working YAML playbook."
+    },
+    {
+      "id": "devops-02",
+      "rank": 9,
+      "primaryQuestion": "Explain GitHub Actions, its workflow stages, triggers, and how it facilitates automation in software development.",
+      "alternatePhrasings": [
+        "Explain the stages of a GitHub Actions workflow and its triggers.",
+        "Describe GitHub Actions and explain how they facilitate automation in software development workflows."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.2 (b)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Explain the stages of a GitHub Actions workflow and its triggers."
+        },
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.2 OR (b)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "Describe GitHub Actions and explain how they facilitate automation in software development workflows."
+        }
+      ],
+      "repeatCount": 2,
+      "yearsAppeared": [
+        2025,
+        2026
+      ],
+      "sessionsAppeared": [
+        "Winter 2025",
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 3,
+      "unitTitle": "GitHub Actions & Collaboration Workflows",
+      "topics": [
+        "GitHub Actions Workflows",
+        "Triggers, Jobs & Steps"
+      ],
+      "importanceScore": 91,
+      "priorityTier": "High",
+      "priorityLabel": "Must Do / High",
+      "solution": "### 1. Introduction / Definition\n**GitHub Actions** is an event-driven CI/CD and workflow automation platform natively integrated into GitHub repositories. Defined via declarative YAML files inside `.github/workflows/`, it enables development teams to automatically build, test, lint, security-scan, containerize, and deploy applications whenever repository events occur—without maintaining external CI servers.\n\n### 2. Detailed Explanation\n\n#### A. Core Components & Stages of a GitHub Actions Workflow\n1. **Events / Triggers (`on:`):** Rules that automatically initiate a workflow run—such as `push`, `pull_request`, `schedule` (cron jobs), `release`, or manual `workflow_dispatch`.\n2. **Workflows (`.github/workflows/*.yml`):** Automated pipelines triggered by events, orchestrating one or more jobs.\n3. **Jobs (`jobs:`):** Distinct execution stages (e.g., `lint`, `test`, `build-docker`, `deploy`) running inside isolated runner VMs (`runs-on: ubuntu-latest`). Jobs execute in **parallel** by default unless ordered sequentially with `needs:`.\n4. **Steps & Actions (`steps:`):** Ordered individual tasks inside a job. Each step either invokes a reusable community Action (`uses: actions/checkout@v4`) or executes shell commands (`run: pytest`).\n5. **Runners:** Ephemeral cloud-hosted VMs (Ubuntu, Windows, macOS) or self-hosted servers that execute job steps cleanly from scratch.\n6. **Secrets & Artifacts:** Encrypted repository secrets (`${{ secrets.DOCKER_TOKEN }}`) protect credentials, while `actions/upload-artifact` passes build binaries or test reports between stages.\n\n#### B. How GitHub Actions Facilitates Automation\n7. **Automated PR Quality Gates:** Runs unit tests, linters, and coverage checks on every Pull Request before reviewers even inspect code.\n8. **Cross-Platform Test Matrices (`strategy.matrix`):** Automatically tests an app across multiple Node/Python versions and OSes in parallel.\n9. **Automated Releases & Deployments:** Builds Docker images, pushes to Docker Hub/GHCR, and deploys to Kubernetes or GitHub Pages on merge to `main`.\n\n### 3. Visual Workflow Architecture & Trigger Reference\n\n```text\n[GitHub Event: push / pull_request / cron]\n                |\n                v\n+-------------------------------------------------------------------+\n|               Workflow (.github/workflows/ci-cd.yml)              |\n|  +-------------------------+       +---------------------------+  |\n|  | Job 1: test             |       | Job 2: build-and-deploy   |  |\n|  | (ubuntu-latest runner)  | ----> | (needs: test)             |  |\n|  | 1. actions/checkout@v4  |       | 1. Build Docker Image     |  |\n|  | 2. Setup Python / Node  |       | 2. Trivy CVE Scan         |  |\n|  | 3. Run Unit Tests       |       | 3. Push & Deploy to Cloud |  |\n|  +-------------------------+       +---------------------------+  |\n+-------------------------------------------------------------------+\n```\n\n| Trigger (`on:`) | When It Fires | Common Automation Use Case |\n|---|---|---|\n| **`push`** | Code pushed to specified branches (`main`) | Run CI builds & deploy to staging/prod |\n| **`pull_request`** | PR opened or updated | Automated code lint + unit test validation |\n| **`schedule`** | Cron interval (`0 2 * * *`) | Nightly security scans & integration tests |\n| **`workflow_dispatch`** | Manual button click in GitHub UI | On-demand production release / rollback |\n\n### 4. Practical Working Workflow Example (`.github/workflows/ci-cd.yml`)\n```yaml\nname: DevOps CI-CD Pipeline\n\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n  workflow_dispatch:\n\njobs:\n  build-and-test:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout Source Code\n        uses: actions/checkout@v4\n\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: \"20\"\n\n      - name: Install & Run Tests\n        run: |\n          npm ci\n          npm test\n\n  docker-release:\n    needs: build-and-test\n    if: github.ref == 'refs/heads/main' && github.event_name == 'push'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Log in to Docker Hub\n        uses: docker/login-action@v3\n        with:\n          username: ${{ secrets.DOCKER_USER }}\n          password: ${{ secrets.DOCKER_PASS }}\n      - name: Build and Push Image\n        run: |\n          docker build -t myorg/webapp:${{ github.sha }} .\n          docker push myorg/webapp:${{ github.sha }}\n```\n\n### 5. Advantages & Limitations\n- **Advantages:** Zero server maintenance (SaaS runners), tight native integration with GitHub PRs/Issues/Secrets, massive reusable Marketplace ecosystem, and clean YAML pipelines-as-code.\n- **Limitations:** Vendor lock-in to GitHub, usage minute limits on free private repos, and debugging complex workflows requires inspecting remote logs (or tools like `act`).\n\n### 6. Exam Memory Hook\n- **Hierarchy:** **Event (`on`) → Workflow (`.github/workflows/*.yml`) → Jobs (`runs-on`, `needs`) → Steps (`uses` / `run`)**.\n- **4 Key Triggers:** `push`, `pull_request`, `schedule` (cron), `workflow_dispatch`.\n- **Execution Rule:** Jobs run in **parallel** by default unless chained with **`needs:`**.",
+      "examTip": "Show the **Event → Workflow → Jobs (`needs:`) → Steps (`uses`/`run`)** architecture and write a complete `.github/workflows/ci-cd.yml` snippet with `secrets`."
+    },
+    {
+      "id": "devops-05",
+      "rank": 10,
+      "primaryQuestion": "Explain Docker images, containers, and registries. Show how to create and run a Docker container from a pre-built image with commands.",
+      "alternatePhrasings": [
+        "Explain Docker images, containers, and registries.",
+        "Explain how to create and run a Docker container from a pre-built image. Include the basic commands used in the process."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.2 OR (b)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "Explain Docker images, containers, and registries."
+        },
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.3 OR (b)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "Explain how to create and run a Docker container from a pre-built image. Include the basic commands used in the process."
+        }
+      ],
+      "repeatCount": 2,
+      "yearsAppeared": [
+        2025,
+        2026
+      ],
+      "sessionsAppeared": [
+        "Winter 2025",
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 9,
+      "unitTitle": "Containerization: Docker Fundamentals",
+      "topics": [
+        "Images, Containers & Registries"
+      ],
+      "importanceScore": 90,
+      "priorityTier": "High",
+      "priorityLabel": "Must Do / High",
+      "solution": "### 1. Introduction / Definition\n**Docker** packages software into portable units using three interconnected building blocks: a **Docker Image** (immutable read-only software blueprint), a **Docker Container** (live isolated runtime instance of an image), and a **Docker Registry** (centralized repository for storing and sharing images). Mastering how images are pulled from registries and executed as containers is fundamental to DevOps workflows.\n\n### 2. Detailed Explanation\n\n1. **Docker Image (Read-Only Layered Template):**\n   - Contains the complete filesystem snapshot required to execute an application: base OS libraries (`alpine`/`ubuntu`), language runtime, application code, environment defaults, and startup metadata (`CMD`/`ENTRYPOINT`).\n   - Images are stacked in **immutable UnionFS layers**, meaning multiple containers share common layers on disk without duplicating storage.\n2. **Docker Container (Runnable Writable Instance):**\n   - A live, isolated process launched from a Docker image. Docker attaches a thin **read–write top layer** over the image's read-only layers and isolates it via Linux **namespaces** and **cgroups**.\n   - Containers are **ephemeral**—multiple containers can be instantiated from one image (`web-1`, `web-2`), paused, stopped, or deleted without altering the underlying image.\n3. **Docker Registry (Image Distribution Hub):**\n   - Server-side storage and distribution platform hosting versioned image repositories (e.g., **Docker Hub**, GitHub Container Registry `ghcr.io`, Amazon ECR, Google Artifact Registry).\n   - Supports public and private repositories via `docker push` (publish) and `docker pull` (download).\n4. **Creating vs. Running from a Pre-Built Image:**\n   - Users can either split setup into `docker pull` → `docker create` → `docker start`, or invoke **`docker run`**, which automates pulling (if absent), creating the container layer, wiring ports/networks, and starting the container process in a single step.\n\n### 3. Visual Relationship Diagram & Lifecycle Commands\n\n```text\n[Docker Registry (Docker Hub)]\n        |  (1. docker pull nginx:latest)\n        v\n[Local Docker Image (Read-Only Layers)]\n        |  (2. docker create / docker run -d -p 8080:80)\n        v\n[Running Docker Container (+ Writable Layer, Isolated Process)]\n```\n\n| Object | Role | Key Docker CLI Commands |\n|---|---|---|\n| **Docker Registry** | Stores & distributes tagged images remotely | `docker login`, `docker search`, `docker push`, `docker pull` |\n| **Docker Image** | Immutable, layered app blueprint | `docker images`, `docker build -t app:1.0 .`, `docker rmi` |\n| **Docker Container** | Live running instance of an image | `docker create`, `docker run`, `docker start/stop`, `docker ps`, `docker exec`, `docker logs`, `docker rm` |\n\n### 4. Step-by-Step: Creating & Running a Container from a Pre-Built Image\nSuppose we want to run an **NGINX web server** (or **MongoDB**) from Docker Hub:\n\n```bash\n# Step 1: Search and download the pre-built image from Docker Hub\ndocker search nginx\ndocker pull nginx:latest\ndocker images                          # Confirm image appears locally\n\n# Step 2 (Method A - Two-Step Create & Start):\ndocker create --name web-demo -p 8080:80 nginx:latest\ndocker start web-demo\n\n# Step 2 (Method B - Recommended Single Command):\n# -d: detached background mode | -p 8080:80: host:container port | --name: custom name\ndocker run -d --name web-server -p 8080:80 nginx:latest\n\n# Step 3: Verify, monitor logs, and interact with the running container\ndocker ps                              # Lists running containers & port mappings\ndocker logs -f web-server              # Streams container stdout/stderr HTTP logs\ndocker exec -it web-server bash        # Opens interactive shell inside container\n\n# Step 4: Stop and clean up when done\ndocker stop web-server                 # Sends SIGTERM to gracefully halt container\ndocker rm web-server                   # Removes stopped container cleanly\n```\n*(Opening `http://localhost:8080` serves the live containerized NGINX site immediately.)*\n\n### 5. Advantages & DevOps Applications\n- **Advantages:** Eliminates manual server package installation, saves storage via shared image layers, guarantees exact environment consistency across Dev/QA/Prod, and enables instant version rollbacks.\n- **Applications:** Running standardized middleware (NGINX, Redis, PostgreSQL) in seconds, isolating microservice deployments, and executing ephemeral CI test environments.\n\n### 6. Exam Memory Hook\n- **Registry (Store)** $\\xrightarrow{\\text{pull}}$ **Image (Read-Only Blueprint)** $\\xrightarrow{\\text{create / run}}$ **Container (Writable Running Instance)**.\n- **Key `docker run` Flags:** `-d` (detached), `-p host:cont` (ports), `-e KEY=VAL` (env vars), `-v vol:path` (volume), `--name` (custom name).\n- Remember both the **2-step (`create` + `start`)** and **1-step (`run`)** lifecycle commands.",
+      "examTip": "Define all 3 concepts cleanly, draw the **Registry → Image → Container** flow, and list exact `pull`, `create`, `start`, `run -d -p`, `ps`, `exec`, `logs`, `stop`, and `rm` commands."
+    },
+    {
+      "id": "devops-11",
+      "rank": 11,
+      "primaryQuestion": "Describe key DevOps security best practices (DevSecOps), including compliance and audit automation in CI/CD pipelines.",
+      "alternatePhrasings": [
+        "Discuss compliance and audit automation in DevOps pipelines.",
+        "Describe key DevOps security best practices that help in securing the CI/CD pipeline and protecting infrastructure from vulnerabilities."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.5 OR (a)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "Discuss compliance and audit automation in DevOps pipelines."
+        },
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.5 OR (a)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "Describe key DevOps security best practices that help in securing the CI/CD pipeline and protecting infrastructure from vulnerabilities."
+        }
+      ],
+      "repeatCount": 2,
+      "yearsAppeared": [
+        2025,
+        2026
+      ],
+      "sessionsAppeared": [
+        "Winter 2025",
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 14,
+      "unitTitle": "DevOps Security & Best Practices",
+      "topics": [
+        "DevSecOps Security Best Practices",
+        "Compliance & Audit Automation"
+      ],
+      "importanceScore": 89,
+      "priorityTier": "High",
+      "priorityLabel": "Must Do / High",
+      "solution": "### 1. Introduction / Definition\n**DevSecOps** (Development + Security + Operations) embeds security practices, vulnerability scanning, compliance enforcement, and auditability directly into every phase of the DevOps CI/CD pipeline rather than treating security as a manual bottleneck at the end. By **\"shifting security left\"**, teams catch flaws, misconfigurations, and compliance drift automatically before code reaches production.\n\n### 2. Detailed Explanation\n\n#### A. Key DevOps Security Best Practices\n1. **Secrets Management & Zero Hardcoded Credentials:**\n   - Never commit passwords, tokens, or `.env` files to Git or Dockerfiles. Use **HashiCorp Vault**, **AWS Secrets Manager**, or encrypted CI/CD secrets injected only at runtime, paired with **Gitleaks / TruffleHog** pre-commit secret scanners.\n2. **Shift-Left Automated Code & Dependency Scanning (SAST + SCA):**\n   - Run **Static Application Security Testing (SAST)** (`SonarQube`, `Semgrep`) on source code and **Software Composition Analysis (SCA)** (`Snyk`, `Dependabot`, `OWASP Dependency-Check`) on third-party packages on every Pull Request.\n3. **Container & Infrastructure-as-Code (IaC) Scanning:**\n   - Build minimal non-root Docker images (`distroless`/`alpine`, `USER nonroot`) and scan images with **Trivy** or **Docker Scout** plus Terraform/Kubernetes YAML checks (`Checkov`, `tfsec`) before pushing artifacts.\n4. **Dynamic Testing (DAST) in Staging:**\n   - Run automated black-box penetration checks (**OWASP ZAP**) against live staging endpoints to detect XSS, SQL injection, and broken authentication headers.\n5. **Least Privilege, RBAC & Branch Protection:**\n   - Enforce MFA/SSO, signed commits, mandatory Pull Request reviews on `main`, and strict **Role-Based Access Control (RBAC)** across Jenkins, registries, and Kubernetes service accounts.\n\n#### B. Compliance & Audit Automation in Pipelines\n6. **Policy-as-Code Guardrails:**\n   - Express security/compliance rules declaratively in **Open Policy Agent (OPA)** or **Kyverno** (e.g., *\"block any Kubernetes Pod running as `root` or pulling untrusted registries\"*). Pipelines fail automatically on policy violations.\n7. **Immutable Audit Trails & Evidence Collection:**\n   - CI/CD platforms automatically log immutable metadata for every release—who committed (`git sha`), who approved the PR, SAST/CVE scan reports, cryptographic image signatures (**Sigstore Cosign**), and exact deployment timestamps—simplifying **SOC 2, ISO 27001, and HIPAA** audits.\n8. **Continuous Infrastructure Compliance:**\n   - Tools like **Chef InSpec**, **AWS Config**, and **CIS Benchmarks** continuously audit running cloud servers for open ports, unencrypted storage, or drifted permissions.\n\n### 3. Visual DevSecOps Pipeline & Compliance Matrix\n\n```text\n[Code + Pre-Commit] --> [CI Build & SAST/SCA] --> [Image Build & Scan] --> [OPA Policy Gate] --> [Prod + Audit]\n  (Gitleaks, MFA,         (SonarQube, Snyk,        (Trivy CVE Scan,        (OPA / Kyverno,       (Vault Secrets,\n   Branch Protection)      OWASP Dep-Check)         Cosign Signature)       DAST OWASP ZAP)       InSpec, Logs)\n```\n\n| Security / Compliance Layer | Practice | Automated Tooling |\n|---|---|---|\n| **Secret Prevention** | Block committed keys & rotate runtime secrets | **Gitleaks**, **HashiCorp Vault** |\n| **Code & Libraries** | SAST source checks + SCA CVE checks | **SonarQube**, **Snyk**, **Dependabot** |\n| **Containers & IaC** | Non-root minimal images + CVE & YAML checks | **Trivy**, **Docker Scout**, **Checkov** |\n| **Policy & Compliance** | Policy-as-Code enforcement & compliance auditing | **OPA**, **Kyverno**, **Chef InSpec** |\n| **Audit Traceability** | Signed artifacts & immutable deployment logs | **Sigstore Cosign**, **ELK / CloudTrail** |\n\n### 4. Practical Policy & Pipeline Gate Example\n```yaml\n# GitHub Actions DevSecOps Gate Example\n- name: Secret Scan\n  uses: gitleaks/gitleaks-action@v2\n\n- name: Container Vulnerability Gate (Fail on CRITICAL CVEs)\n  run: trivy image --exit-code 1 --severity CRITICAL myorg/api:${{ github.sha }}\n\n- name: Sign Approved Image\n  run: cosign sign --yes myorg/api:${{ github.sha }}\n```\n\n### 5. Advantages & Operational Balance\n- **Advantages:** Cuts remediation cost dramatically by catching CVEs pre-merge, eliminates manual compliance spreadsheet prep, enforces consistent security standards across all teams, and protects customer data.\n- **Challenge:** Must tune scan thresholds carefully so false positives don't stall urgent hotfixes.\n\n### 6. Exam Memory Hook\n- **Core Philosophy:** **\"Shift Security Left\"** (automate security at every CI/CD step).\n- **5 Technical Gates:** *Secrets (Vault/Gitleaks), SAST (SonarQube), SCA (Snyk), Container Scan (Trivy), DAST (OWASP ZAP)*.\n- **Compliance Automation:** **Policy-as-Code (OPA/Kyverno)** + **Signed Artifacts (Cosign)** + **Immutable CI/CD Audit Logs**.",
+      "examTip": "Explain **Shift-Left DevSecOps**, draw the pipeline with concrete tools at each gate (`Gitleaks`, `SonarQube`, `Snyk`, `Trivy`, `OWASP ZAP`, `OPA`), and explain **automated audit trails**."
+    },
+    {
+      "id": "devops-15",
+      "rank": 12,
+      "primaryQuestion": "What is Docker? Explain its architecture and key components.",
+      "alternatePhrasings": [
+        "What is Docker? Explain its architecture."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.3 (b)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "What is Docker? Explain its architecture."
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2025
+      ],
+      "sessionsAppeared": [
+        "Winter 2025"
+      ],
+      "marks": 7,
+      "unitNumber": 9,
+      "unitTitle": "Containerization: Docker Fundamentals",
+      "topics": [
+        "Docker Architecture"
+      ],
+      "importanceScore": 63,
+      "priorityTier": "Medium",
+      "priorityLabel": "Important / Medium",
+      "solution": "### 1. Introduction / Definition\n**Docker** is an open-source containerization platform that automates building, packaging, shipping, and running applications inside lightweight, portable **containers**. It implements a decoupled **client–server architecture** in which the **Docker Client (`docker` CLI)** sends REST API commands to a persistent background **Docker Daemon (`dockerd`)** that manages images, containers, networks, and storage volumes.\n\n### 2. Detailed Explanation of Key Architectural Components\n1. **Docker Client (`docker` CLI):**\n   - The primary command-line (or desktop UI) tool users type commands into (`docker build`, `docker pull`, `docker run`).\n   - Sends user requests over a UNIX socket or TCP REST API to either a local or remote Docker Daemon.\n2. **Docker Daemon (`dockerd`):**\n   - Persistent background service running on the Docker Host. Acts as Docker's control engine—listening for REST API calls, building images from `Dockerfile`s, pulling/pushing images, and orchestrating container networks and volumes.\n3. **containerd & runc (Runtime Layer):**\n   - `dockerd` delegates container lifecycle management to **`containerd`**, which invokes **`runc`** (the low-level OCI runtime) to configure Linux kernel **namespaces** and **cgroups** and launch each container process.\n4. **Docker Host:**\n   - The physical or virtual machine hosting the Docker Daemon, cached local Docker Images, and running Docker Containers.\n5. **Docker Objects (Images, Containers, Volumes, Networks):**\n   - **Images:** Read-only layered software templates.\n   - **Containers:** Runnable isolated instances with a thin writable top layer.\n   - **Volumes:** Persistent storage persisting beyond container restarts.\n   - **Networks:** Virtual `bridge`, `host`, or `overlay` communication fabrics.\n6. **Docker Registry:**\n   - Remote storage repository storing versioned images (e.g., **Docker Hub**, AWS ECR, GHCR) accessed via `docker push` and `docker pull`.\n\n### 3. Visual Architecture Diagram & Workflow Summary\n\n```text\n+--------------------+      REST API       +-------------------------------------------+\n|   Docker Client    | ==================> |               Docker Host                 |\n|   (docker CLI)     |                     |  +-------------------------------------+  |\n| - docker build     |                     |  |       Docker Daemon (dockerd)       |  |\n| - docker pull      |                     |  +-------------------------------------+  |\n| - docker run       |                     |  |         containerd  /  runc         |  |\n+--------------------+                     |  +------------------+------------------+  |\n                                           |  | Images           | Containers       |  |\n                                           |  | [ubuntu][nginx]  | [c1] [c2] [c3]   |  |\n                                           |  | Networks / Volumes                  |  |\n                                           |  +------------------|------------------+  |\n                                           +---------------------|---------------------+\n                                                                 | push / pull\n                                                                 v\n                                           +-------------------------------------------+\n                                           |      Docker Registry (Docker Hub)         |\n                                           +-------------------------------------------+\n```\n\n| Architecture Component | Responsibility |\n|---|---|\n| **Docker Client** | Parses CLI commands and sends REST API calls to `dockerd` |\n| **Docker Daemon (`dockerd`)** | Manages images, containers, networks, volumes, and API requests |\n| **`containerd` / `runc`** | Supervises container lifecycle and spawns OCI Linux namespaces/cgroups |\n| **Docker Registry** | Stores and distributes public/private container images |\n\n### 4. Step-by-Step Execution Flow (`Build → Pull → Run`)\n1. **`docker build -t web:1.0 .`:** Client sends build context + `Dockerfile` to `dockerd`, which executes instructions top-to-bottom into layered image `web:1.0`.\n2. **`docker pull redis:alpine`:** Client asks `dockerd` for `redis:alpine`; `dockerd` fetches missing layers from Docker Hub into local storage.\n3. **`docker run -d -p 6379:6379 redis:alpine`:** `dockerd` instructs `containerd`/`runc` to create a writable container layer, attach virtual bridge networking, and start the Redis server process.\n\n### 5. Advantages & DevOps Role\n- **Advantages:** Consistent environment across laptops and cloud servers, sub-second startup, efficient layered disk sharing, and seamless integration into Jenkins/GitHub Actions/Kubernetes pipelines.\n\n### 6. Exam Memory Hook\n- **Architecture Pattern:** **Client–Server** (`Docker CLI` → REST API → `dockerd` → `containerd/runc` ↔ `Registry`).\n- **4 Core Objects:** *Images, Containers, Volumes, Networks*.\n- **3 Workflows:** `docker build`, `docker pull`, `docker run`.",
+      "examTip": "Draw the complete **Client → Host (`dockerd` + `containerd/runc` + Images/Containers) ↔ Registry** diagram and walk through `build`, `pull`, and `run`."
+    },
+    {
+      "id": "devops-21",
+      "rank": 13,
+      "primaryQuestion": "Explain the purpose and structure of a Dockerfile. How does it help in automating the image creation process?",
+      "alternatePhrasings": [],
+      "occurrences": [
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.4 (a)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Explain the purpose and structure of a Dockerfile. How does it help in automating the image creation process?"
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2026
+      ],
+      "sessionsAppeared": [
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 10,
+      "unitTitle": "Docker Compose, DockerHub & Dockerfile",
+      "topics": [
+        "Dockerfile Purpose & Instructions"
+      ],
+      "importanceScore": 63,
+      "priorityTier": "Medium",
+      "priorityLabel": "Important / Medium",
+      "solution": "### 1. Introduction / Definition\nA **`Dockerfile`** is a plain-text, declarative script written using a simple Domain-Specific Language (DSL) containing ordered instructions that the **Docker Daemon (`dockerd`)** executes top-to-bottom to automatically assemble a reproducible **Docker Image**. In essence, a `Dockerfile` is the human-readable **\"source code\"** of a Docker image.\n\n### 2. Detailed Explanation\n\n#### A. Purpose & Structure of a `Dockerfile`\n1. **Top-to-Bottom Layered Execution:** Every instruction (`FROM`, `RUN`, `COPY`) creates a new immutable filesystem layer stacked over the previous one.\n2. **Essential `Dockerfile` Instructions:**\n   - **`FROM`:** Must be the first non-comment instruction; selects the base OS or language runtime image (`python:3.12-alpine`, `node:20-slim`).\n   - **`WORKDIR`:** Sets the active directory inside the container for subsequent `COPY`, `RUN`, and `CMD` instructions.\n   - **`COPY` / `ADD`:** Copies application source files and dependency manifests from the host build context into the image (`COPY` is preferred for plain files; `ADD` also handles archives/URLs).\n   - **`RUN`:** Executes shell commands during **build time** (installing OS packages, `pip install`, `npm ci`) and commits the result into an image layer.\n   - **`ENV` & `EXPOSE`:** Sets default environment variables and documents the container's listening network port.\n   - **`CMD` vs. `ENTRYPOINT`:** Defines the executable command run at **container startup** (`CMD` provides default arguments that `docker run` can override; `ENTRYPOINT` sets the fixed main binary).\n\n#### B. How `Dockerfile` Automates Image Creation\n3. **Single-Command Reproducible Builds (`docker build`):** Replaces error-prone manual VM setup docs with one deterministic build command that generates identical images on laptops, Jenkins, and GitHub Actions.\n4. **Smart Layer Caching:** Docker caches unmodified layers. Ordering `COPY requirements.txt` + `RUN pip install` *before* `COPY . .` ensures dependencies aren't re-downloaded when only source code edits occur—making CI builds dramatically faster.\n5. **Version Control & Code Review:** Stored in Git alongside application code, every environment dependency change is tracked, diffed, and peer-reviewed.\n\n### 3. Dockerfile Instruction Reference & Layer Diagram\n\n```text\n+-----------------------------------+\n| Layer 4: CMD [\"python\", \"app.py\"] |  <- Runtime startup command\n+-----------------------------------+\n| Layer 3: COPY . .                 |  <- Application source code (changes often)\n+-----------------------------------+\n| Layer 2: RUN pip install -r reqs  |  <- Dependencies (cached unless reqs change!)\n+-----------------------------------+\n| Layer 1: FROM python:3.12-alpine  |  <- Minimal read-only base image\n+-----------------------------------+\n```\n\n| Instruction | Runs At | Purpose | Example |\n|---|---|---|---|\n| **`FROM`** | Build time | Sets base image | `FROM node:20-alpine` |\n| **`WORKDIR`** | Build/Runtime | Sets working directory | `WORKDIR /app` |\n| **`COPY`** | Build time | Copies local files into image | `COPY package*.json ./` |\n| **`RUN`** | Build time | Executes install/compile step | `RUN npm ci --only=production` |\n| **`ENV` / `EXPOSE`** | Runtime | Sets env defaults / documents port | `ENV PORT=3000` / `EXPOSE 3000` |\n| **`USER`** | Runtime | Switches away from root for security | `USER appuser` |\n| **`CMD` / `ENTRYPOINT`** | Runtime | Launches app when container starts | `CMD [\"node\", \"server.js\"]` |\n\n### 4. Practical Working Example (Python Flask App)\n```dockerfile\n# 1. Base runtime image\nFROM python:3.12-alpine\n\n# 2. Working directory inside container\nWORKDIR /app\n\n# 3. Copy and install dependencies first (maximizes Docker build cache!)\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\n# 4. Copy application source code & create non-root user\nCOPY . .\nRUN adduser -D appuser\nUSER appuser\n\n# 5. Document port & define runtime command\nENV FLASK_ENV=production\nEXPOSE 5000\nCMD [\"python\", \"app.py\"]\n```\n**Automated Build & Run Commands:**\n```bash\ndocker build -t flask-api:1.0 .          # Builds image automatically from Dockerfile\ndocker run -d -p 5000:5000 flask-api:1.0 # Launches containerized app\n```\n\n### 5. Advantages & Best Practices\n- **Advantages:** Deterministic builds, rapid CI/CD integration, version-controlled dependencies, and effortless image sharing via Docker Hub.\n- **Best Practices:** Always include a `.dockerignore` file (excluding `.git`, `node_modules`, `__pycache__`), copy dependency manifests before source code for layer caching, and use **multi-stage builds** + non-root `USER` for small secure images.\n\n### 6. Exam Memory Hook\n- **`Dockerfile` = Declarative script (\"source code\" of a Docker image) executed top-to-bottom**.\n- **Must-know 7 Instructions:** `FROM`, `WORKDIR`, `COPY`, `RUN`, `ENV`, `EXPOSE`, `CMD` (plus `USER` for security).\n- **Build-Time vs Runtime:** **`RUN`** executes while *building* the image; **`CMD`/`ENTRYPOINT`** execute when *starting* the container.",
+      "examTip": "Include a clean, well-ordered `Dockerfile` (showing `COPY requirements.txt` before `COPY . .` for layer caching) and contrast build-time `RUN` vs startup `CMD`."
+    },
+    {
+      "id": "devops-22",
+      "rank": 14,
+      "primaryQuestion": "How do you create a Docker Compose file to define and run a multi-container web application? Explain the key elements used in the file.",
+      "alternatePhrasings": [
+        "How to create a Docker Compose file to define and run a multi-container web application? Explain the key elements used in the file."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.4 (b)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "How to create a Docker Compose file to define and run a multi-container web application? Explain the key elements used in the file."
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2026
+      ],
+      "sessionsAppeared": [
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 10,
+      "unitTitle": "Docker Compose, DockerHub & Dockerfile",
+      "topics": [
+        "Docker Compose Multi-Container Apps"
+      ],
+      "importanceScore": 63,
+      "priorityTier": "Medium",
+      "priorityLabel": "Important / Medium",
+      "solution": "### 1. Introduction / Definition\n**Docker Compose** is a declarative orchestration tool for defining, linking, and running **multi-container Docker applications** on a host using a single YAML configuration file (`docker-compose.yml`). Instead of issuing separate `docker run`, `docker network`, and `docker volume` commands for every tier (web app, API, cache, database), Compose manages the entire stack as one cohesive application with one command (`docker compose up -d`).\n\n### 2. Detailed Explanation of Creating & Running a Multi-Container Stack\n\n#### Key Elements Inside `docker-compose.yml`\n1. **`services:` (Core Containers):** Top-level block declaring each container service (e.g., `web`, `db`, `redis`).\n2. **`build:` / `image:`:** Tells Compose either to build a custom local service from a `Dockerfile` (`build: ./web`) or pull a pre-built registry image (`image: postgres:16-alpine`).\n3. **`ports:`:** Publishes container ports to the host machine using `\"hostPort:containerPort\"` syntax (e.g., `\"8000:8000\"`).\n4. **`environment:` / `env_file:`:** Injects runtime configuration (DB credentials, `DB_HOST=db`, `NODE_ENV=production`) cleanly without hardcoding inside images.\n5. **`depends_on:`:** Controls startup order so backend databases start before web/API containers attempt connections (can be combined with `healthcheck` conditions).\n6. **`volumes:`:** Mounts persistent **named volumes** (`pg_data:/var/lib/postgresql/data`) so database state survives container restarts, or bind mounts for live code development.\n7. **`networks:`:** Attaches services to an isolated virtual bridge network where Compose's built-in DNS lets containers communicate directly using **service names as hostnames** (`http://web`, `postgres://db:5432`).\n\n### 3. Visual Architecture & Complete Multi-Container `docker-compose.yml`\n\n```text\n+-------------------------------------------------------------------+\n|                   Compose Network: app-network                    |\n|                                                                   |\n|  [Host :8000] --> [web (Django/Node)] --hostname:\"db\"--> [db]     |\n|                                                            |      |\n|                                               [Volume: pg_data]   |\n+-------------------------------------------------------------------+\n```\n\n```yaml\nversion: \"3.8\"\n\nservices:\n  web:\n    build:\n      context: ./web\n      dockerfile: Dockerfile\n    container_name: portal-web\n    ports:\n      - \"8000:8000\"\n    environment:\n      APP_ENV: production\n      DB_HOST: db\n      DB_PORT: \"5432\"\n      DB_NAME: portaldb\n    depends_on:\n      - db\n    networks:\n      - app-network\n    restart: unless-stopped\n\n  db:\n    image: postgres:16-alpine\n    container_name: portal-postgres\n    environment:\n      POSTGRES_DB: portaldb\n      POSTGRES_USER: admin\n      POSTGRES_PASSWORD: secret\n    volumes:\n      - pg_data:/var/lib/postgresql/data\n    networks:\n      - app-network\n\nvolumes:\n  pg_data:\n\nnetworks:\n  app-network:\n    driver: bridge\n```\n\n### 4. Step-by-Step Lifecycle Commands\n```bash\n# 1. Build images, create network/volumes, and start all containers detached\ndocker compose up -d --build\n\n# 2. Verify running containers and check live logs\ndocker compose ps\ndocker compose logs -f web\n\n# 3. Execute maintenance command inside a running service\ndocker compose exec web python manage.py migrate\n\n# 4. Stop and remove containers + network cleanly (preserves pg_data volume!)\ndocker compose down\n```\n\n### 5. Advantages & Use Cases\n- **Advantages:** Single-file declarative configuration, instant team onboarding (`docker compose up`), automatic DNS service discovery, environment isolation, and trivial horizontal scaling (`--scale`).\n- **Use Cases:** Local full-stack development (Frontend + API + DB + Redis), automated CI integration testing, and single-server staging deployments.\n\n### 6. Exam Memory Hook\n- **7 Essential YAML Elements:** `services`, `build`/`image`, `ports`, `environment`, `depends_on`, `volumes`, `networks`.\n- **Service Linking:** Containers talk via **service names** (`DB_HOST=db`) over Compose's private bridge network.\n- **Commands:** `docker compose up -d --build`, `ps`, `logs`, `exec`, `down`.",
+      "examTip": "Include a clean multi-service `docker-compose.yml` using **every major key** (`build`, `image`, `ports`, `environment`, `depends_on`, named `volumes`, `networks`) plus lifecycle commands."
+    },
+    {
+      "id": "devops-19",
+      "rank": 15,
+      "primaryQuestion": "Explain the DevOps lifecycle and describe the major stages involved in it.",
+      "alternatePhrasings": [],
+      "occurrences": [
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.1 (b)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Explain the DevOps lifecycle and describe the major stages involved in it."
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2026
+      ],
+      "sessionsAppeared": [
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 1,
+      "unitTitle": "Introduction to DevOps, Agile vs DevOps & Lifecycle",
+      "topics": [
+        "DevOps Lifecycle"
+      ],
+      "importanceScore": 62,
+      "priorityTier": "Medium",
+      "priorityLabel": "Important / Medium",
+      "solution": "### 1. Introduction / Definition\nThe **DevOps Lifecycle** is a continuous, iterative workflow—commonly depicted as an **infinity loop**—consisting of **8 interconnected stages** spanning software creation (**Plan, Code, Build, Test**) and operational delivery (**Release, Deploy, Operate, Monitor**). Instead of ending when software ships, live operational telemetry continuously feeds insights back into planning the next iteration.\n\n### 2. Detailed Explanation of the 8 DevOps Lifecycle Stages\n\n1. **Stage 1 — Plan:**\n   - Product owners, developers, and ops collaborate to define requirements, user stories, sprint backlogs, and release goals.\n   - *Tools:* Jira, GitHub Projects, Trello, Confluence.\n2. **Stage 2 — Code:**\n   - Developers write application source code, unit tests, and Infrastructure-as-Code (`Dockerfile`, Terraform) collaboratively using version control and peer Pull Requests.\n   - *Tools:* Git, GitHub, GitLab, Bitbucket, VS Code.\n3. **Stage 3 — Build:**\n   - Every commit automatically compiles code, resolves dependencies, and packages deployable artifacts or immutable container images.\n   - *Tools:* Maven, Gradle, npm, Docker, GitHub Actions.\n4. **Stage 4 — Test (Continuous Testing):**\n   - Automated unit, integration, API, UI, performance, and security scans verify code quality without manual bottlenecks.\n   - *Tools:* JUnit, PyTest, Selenium, SonarQube, Trivy.\n5. **Stage 5 — Release:**\n   - Verified artifacts/images are version-tagged, approved (if Continuous Delivery), and stored in artifact/container registries ready for deployment.\n   - *Tools:* Jenkins, GitHub Actions, Docker Hub, JFrog Artifactory.\n6. **Stage 6 — Deploy (Continuous Deployment):**\n   - Infrastructure is provisioned and releases roll out seamlessly to staging/production using zero-downtime strategies (Rolling, Blue-Green, Canary).\n   - *Tools:* Kubernetes, Ansible, Terraform, Helm, ArgoCD.\n7. **Stage 7 — Operate:**\n   - Manages live production availability, auto-scaling, load balancing, backups, and runtime security across server clusters.\n   - *Tools:* Kubernetes, AWS/Azure/GCP, NGINX.\n8. **Stage 8 — Monitor (Continuous Monitoring & Feedback):**\n   - Aggregates logs, metrics, and user behavior analytics to detect anomalies, trigger instant alerts/rollbacks, and guide the next **Plan** cycle.\n   - *Tools:* Prometheus, Grafana, ELK Stack (Elasticsearch, Logstash, Kibana).\n\n### 3. Visual Infinity Loop Diagram & Stage-Tool Matrix\n\n```text\n         +--- [1. PLAN] ---> [2. CODE] ---> [3. BUILD] ---+\n         |                                                v\n  [8. MONITOR]                                        [4. TEST]\n         ^                                                |\n         |                                                v\n         +--- [7. OPERATE] <-- [6. DEPLOY] <-- [5. RELEASE]\n    (Continuous Feedback Loop connects Monitor right back into Plan)\n```\n\n| Lifecycle Phase | Loop Half | Primary Goal | Representative Tools |\n|---|---|---|---|\n| **1. Plan** | Dev (Left) | Define user stories & backlog | Jira, GitHub Issues |\n| **2. Code** | Dev (Left) | Versioned coding & PR reviews | Git, GitHub, GitLab |\n| **3. Build** | Dev (Left) | Compile & build container images | Maven, Docker |\n| **4. Test** | Dev (Left) | Automated unit, E2E & security tests | JUnit, PyTest, Selenium, SonarQube |\n| **5. Release** | Ops (Right) | Stage, tag & store verified artifacts | Jenkins, Docker Hub, Nexus |\n| **6. Deploy** | Ops (Right) | Automated IaC & zero-downtime rollout | Kubernetes, Ansible, Terraform |\n| **7. Operate** | Ops (Right) | Manage runtime scale & uptime | Kubernetes, AWS/Azure |\n| **8. Monitor** | Ops (Right) | Observe logs/metrics & feed back | Prometheus, Grafana, ELK Stack |\n\n### 4. End-to-End Lifecycle Walkthrough Example\n1. Team logs a *\"UPI Wallet Checkout\"* story in **Jira (Plan)**.\n2. Developer implements the feature on a Git branch and opens a PR (**Code**).\n3. **Jenkins** builds the Docker image (**Build**) and runs PyTest + Trivy scans (**Test**).\n4. Passing image `checkout:v2.4` is tagged and pushed to Docker Hub (**Release**).\n5. **Kubernetes** performs a rolling update (**Deploy**) and autoscales under load (**Operate**).\n6. **Prometheus + Grafana** track latency and alert or feed performance insights into next sprint (**Monitor → Plan**).\n\n### 5. Benefits of the Continuous Loop\n- **Benefits:** Eliminates handoff delays, enforces consistent quality checks at every stage, and connects live user feedback directly back to engineering planning.\n\n### 6. Exam Memory Hook\n- **8 Stages in Exact Order:** **Plan → Code → Build → Test → Release → Deploy → Operate → Monitor**.\n- **Left Loop (Dev):** Plan, Code, Build, Test | **Right Loop (Ops):** Release, Deploy, Operate, Monitor.\n- Always draw the **Infinity Loop** showing **Monitor feeding back into Plan** and list 1–2 tools per stage.",
+      "examTip": "Draw the **8-stage Infinity Loop** (`Plan → Code → Build → Test → Release → Deploy → Operate → Monitor`) and populate a clean table mapping 1–2 real tools per stage."
+    },
+    {
+      "id": "devops-12",
+      "rank": 16,
+      "primaryQuestion": "Write a detailed note on GitHub. How is it different from Git?",
+      "alternatePhrasings": [],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.1 (b)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Write a detailed note on GitHub. How is it different from Git?"
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2025
+      ],
+      "sessionsAppeared": [
+        "Winter 2025"
+      ],
+      "marks": 7,
+      "unitNumber": 2,
+      "unitTitle": "Source Code Management (Git & GitHub)",
+      "topics": [
+        "Git vs GitHub"
+      ],
+      "importanceScore": 62,
+      "priorityTier": "Medium",
+      "priorityLabel": "Important / Medium",
+      "solution": "### 1. Introduction / Definition\n**GitHub** is a cloud-based Git repository hosting and collaborative software development platform (founded in 2008 and acquired by Microsoft in 2018). Built on top of the **Git** distributed version control system, GitHub adds web-based repository management, **Pull Requests**, code reviews, issue tracking, and integrated CI/CD automation (**GitHub Actions**) so distributed teams can build software together.\n\n### 2. Detailed Explanation of GitHub & Its Core Features\n1. **Cloud Remote Repository Hosting:** Provides secure public and private cloud storage for Git repositories, serving as a team's central \"single source of truth.\"\n2. **Pull Requests (PRs) & Code Reviews:** Developers propose branch merges via Pull Requests where teammates review inline code diffs, leave review comments, and approve or request changes before merging into `main`.\n3. **Forking & Open-Source Collaboration:** Anyone can *fork* a public repository into their own account, implement fixes independently, and submit a PR back upstream—powering the global open-source ecosystem.\n4. **Project Planning (Issues, Milestones, GitHub Projects):** Tracks bugs, feature requests, Kanban boards, and sprint assignments linked directly to commits (`Fixes #42`).\n5. **DevOps Automation (GitHub Actions & GitHub Pages):** Runs automated CI/CD workflows inside `.github/workflows/` and hosts static documentation or web apps directly from repositories via GitHub Pages.\n6. **Built-In Supply Chain Security:** Features **Dependabot** (automated vulnerable dependency PRs), secret scanning, and branch protection rules.\n\n### 3. Visual Architecture & Git vs. GitHub Comparison Table\n\n```text\n  [Developer Laptop (Local)]                     [GitHub Cloud Platform]\n+---------------------------+                  +---------------------------+\n| Local Working Code        |                  | Remote Origin Repo        |\n| Local Git (.git history)  | === git push ==> | Pull Requests & Reviews   |\n| (commit, branch, merge)   | <== git pull === | Issues & GitHub Actions   |\n+---------------------------+                  +---------------------------+\n```\n\n| Comparison Point | Git | GitHub |\n|---|---|---|\n| **What It Is** | **Distributed Version Control System (DVCS)** software | **Cloud hosting & collaboration service** built around Git |\n| **Where It Runs** | Installed **locally** on a developer's machine (CLI / GUI) | Hosted **online in the cloud** (SaaS / GitHub Enterprise) |\n| **Primary Purpose** | Tracks file snapshots, commit history, branches & merges | Hosts remote repos + adds team collaboration, PRs & CI/CD |\n| **Offline Usage** | Works **100% offline** (commits, branches, logs all local) | Requires **internet access** for Web UI, PRs, Issues, Actions |\n| **Key Features** | `git init`, `add`, `commit`, `branch`, `merge`, `rebase` | Pull Requests, Code Reviews, Issues, Forks, GitHub Actions, Dependabot |\n| **Creator / Licensing** | Created by **Linus Torvalds (2005)**; free open-source GPL | Commercial platform owned by **Microsoft** (free & paid plans) |\n| **Competitors / Alternatives** | Subversion (SVN), Mercurial | GitLab, Bitbucket, Azure Repos |\n\n### 4. Practical Working Collaboration Flow (Git + GitHub Together)\n```bash\n# 1. Local Git commands on developer machine (works offline)\ngit clone https://github.com/team/portal.git\ngit checkout -b feat/login-validation\n# ... edit code ...\ngit add .\ngit commit -m \"Add email validation on login form\"\n\n# 2. Push local Git branch to GitHub cloud for team review & CI\ngit push -u origin feat/login-validation\n# -> On GitHub Web UI: Open Pull Request -> GitHub Actions runs tests -> Peer approves -> Merge!\n```\n\n### 5. Advantages & Limitations of GitHub\n- **Advantages:** Streamlines team reviews via PRs, eliminates manual CI/CD server setup via GitHub Actions, provides strong community/open-source visibility, and automates security dependency updates.\n- **Limitations:** Requires internet connectivity for collaboration features; proprietary cloud platform (though self-hosted GitHub Enterprise Server exists for strict on-prem compliance).\n\n### 6. Exam Memory Hook\n- **One-Line Distinction:** **Git** = local version-control tool/engine; **GitHub** = cloud platform hosting Git repos with **PRs, Issues, Forks, and GitHub Actions**.\n- **Creator:** Git by **Linus Torvalds (2005)**; GitHub owned by **Microsoft**.\n- Remember **Git works offline**, while **GitHub requires internet** for web collaboration.",
+      "examTip": "Define GitHub's 5 key collaboration/DevOps features (PRs, Forks, Issues, Actions, Dependabot) and present a clear **7-row Git vs GitHub comparison table**."
+    },
+    {
+      "id": "devops-20",
+      "rank": 17,
+      "primaryQuestion": "Explain branching, merging, and conflict resolution in Git with examples.",
+      "alternatePhrasings": [],
+      "occurrences": [
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.2 (b)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Explain branching, merging, and conflict resolution in Git with examples."
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2026
+      ],
+      "sessionsAppeared": [
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 2,
+      "unitTitle": "Source Code Management (Git & GitHub)",
+      "topics": [
+        "Branching, Merging & Conflict Resolution"
+      ],
+      "importanceScore": 62,
+      "priorityTier": "Medium",
+      "priorityLabel": "Important / Medium",
+      "solution": "### 1. Introduction / Definition\nIn **Git**, **branching** creates an independent, lightweight pointer to a line of development so engineers can build features or fix bugs in isolation without breaking the stable `main` branch. **Merging** integrates commits from one branch back into another, while **conflict resolution** reconciles competing edits whenever two branches modify the exact same lines of the same file.\n\n### 2. Detailed Explanation\n\n#### A. Branching in Git\n1. **How Branches Work Internally:** Unlike older VCSs that copy entire directories, a Git branch is simply a tiny 41-byte file storing the SHA-1 hash of a commit—making creating and switching branches nearly instantaneous.\n2. **DevOps Branching Strategies:** Common workflows include **GitHub Flow** (`main` + short-lived feature branches merged via PRs) and **GitFlow** (`main`, `develop`, `feature/*`, `release/*`, `hotfix/*`).\n\n#### B. Merging Strategies in Git\n3. **Fast-Forward Merge:** Occurs when the target branch (`main`) has **not** received any new commits since the feature branch split off. Git simply moves the `main` pointer forward cleanly without creating an extra merge commit.\n4. **Three-Way Merge:** Occurs when both `main` and `feature` have diverged with independent commits. Git finds their common ancestor commit, combines changes from both tips, and records a new **Merge Commit** with two parents.\n\n#### C. Merge Conflict Resolution\n5. **When Conflicts Occur:** Git automatically merges edits to different files or different lines—but pauses and raises a **merge conflict** if two branches altered the **same line(s)** of a file or one branch deleted a file that another modified.\n6. **Conflict Markers & Resolution Steps:** Git inserts `<<<<<<<`, `=======`, and `>>>>>>>` markers inside the conflicted file. The developer edits the file to keep the desired final code, deletes the marker lines, stages (`git add`), and commits (`git commit`) to finalize the merge.\n\n### 3. Visual Branch/Merge Diagram & Conflict Anatomy\n\n```text\nFast-Forward Merge:               Three-Way Merge (Diverged Histories):\nC0 --- C1 --- C2 (main)           C0 --- C1 --- C3 (main)\n              \\                           \\          \\\n               C3 --- C4 (feat)            C2 --- C4 (feat) ---> [M: Merge Commit]\n(main pointer moves to C4)\n```\n\n| Operation | Git Command | Effect |\n|---|---|---|\n| **List / Create Branch** | `git branch` / `git switch -c feat-x` | Creates and switches to isolated branch |\n| **Merge Branch** | `git switch main && git merge feat-x` | Integrates `feat-x` commits into `main` |\n| **Abort Bad Merge** | `git merge --abort` | Restores pre-merge state cleanly |\n| **Complete Conflict Fix** | `git add <file> && git commit` | Stages resolved file & writes merge commit |\n\n### 4. Step-by-Step Working Example (Branch → Merge → Resolve Conflict)\n\n1. **Create a branch & make changes:**\n   ```bash\n   git switch -c feature-port          # Create & switch to new branch\n   # Edit config.js: const PORT = 9000;\n   git commit -am \"Update app port to 9000\"\n   ```\n2. **Meanwhile, another commit updates `main` (`const PORT = 8080;`):**\n   ```bash\n   git switch main\n   # Commit on main changed the exact same line -> const PORT = 8080;\n   git merge feature-port\n   # Output: CONFLICT (content): Merge conflict in config.js\n   ```\n3. **Inspect & Edit Conflict Markers inside `config.js`:**\n   ```javascript\n   <<<<<<< HEAD\n   const PORT = 8080;\n   =======\n   const PORT = 9000;\n   >>>>>>> feature-port\n   ```\n   Edit `config.js` to keep the agreed value (`const PORT = 9000;`) and **remove all `<<<<<<<`, `=======`, `>>>>>>>` lines**.\n4. **Finalize Merge & Clean Up:**\n   ```bash\n   git status                         # Verify conflict is resolved\n   git add config.js\n   git commit -m \"Merge feature-port: standardize PORT to 9000\"\n   git branch -d feature-port         # Delete merged feature branch\n   ```\n\n### 5. Advantages & Best Practices\n- **Advantages:** Enables risk-free parallel development, protects production `main`, and cleanly preserves project history.\n- **Best Practices:** Keep feature branches small and short-lived, pull/rebase `main` frequently to spot conflicts early, and protect `main` with mandatory CI checks before merging.\n\n### 6. Exam Memory Hook\n- **2 Merge Types:** **Fast-Forward** (linear history, no merge commit) vs **Three-Way Merge** (diverged branches, creates merge commit).\n- **Conflict Markers:** `<<<<<<< HEAD` | `=======` | `>>>>>>> branch-name`.\n- **Resolution Flow:** `git merge` (conflict) $\\to$ edit file & delete markers $\\to$ `git add` $\\to$ `git commit`.",
+      "examTip": "Draw both **Fast-Forward vs Three-Way Merge** commit graphs, show the exact `<<<<<<< HEAD` / `=======` / `>>>>>>>` conflict block, and write the `git add` + `git commit` resolution steps."
+    },
+    {
+      "id": "devops-16",
+      "rank": 18,
+      "primaryQuestion": "Write a step-by-step process to configure a Jenkins job for automated testing.",
+      "alternatePhrasings": [],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.4 (b)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Write a step-by-step process to configure a Jenkins job for automated testing."
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2025
+      ],
+      "sessionsAppeared": [
+        "Winter 2025"
+      ],
+      "marks": 7,
+      "unitNumber": 6,
+      "unitTitle": "Automating Builds & Tests with Jenkins",
+      "topics": [
+        "Automated Testing Jobs",
+        "Jenkins Pipeline Triggers"
+      ],
+      "importanceScore": 59,
+      "priorityTier": "Medium",
+      "priorityLabel": "Important / Medium",
+      "solution": "### 1. Introduction / Definition\nAutomating builds and tests in **Jenkins** ensures that every code commit pushed to version control is compiled and verified against an automated test suite (**JUnit, PyTest, Jest, or Selenium**) without manual intervention. Configuring an automated testing job in Jenkins connects **Source Code Management (Git)**, **Build Triggers**, **Test Execution Steps**, and **Post-Build Test Reporting** into a repeatable quality gate.\n\n### 2. Detailed Step-by-Step Configuration Process\n\n1. **Step 1 — Verify Required Plugins & Tools:**\n   - Open **Manage Jenkins → Plugins** and ensure **Git Plugin**, **JUnit Plugin** (for test reports), and language build plugins (Maven/NodeJS) are installed.\n   - Under **Manage Jenkins → Tools**, register tool paths (e.g., `JDK 17`, `Maven`, `Git`).\n2. **Step 2 — Create a New Jenkins Job:**\n   - From the Jenkins Dashboard, click **+ New Item**, enter a descriptive name (e.g., `ecommerce-auto-test`), select **Freestyle project** (or **Pipeline** for a `Jenkinsfile`), and click **OK**.\n3. **Step 3 — Configure Source Code Management (SCM):**\n   - Under **Source Code Management**, choose **Git**, paste the Repository URL (`https://github.com/org/app.git`), select stored credentials if private, and specify the branch (`*/main`).\n4. **Step 4 — Configure Automated Build Triggers:**\n   - Select **GitHub hook trigger for GITScm polling** (instant trigger on push via webhook) or **Poll SCM** with a cron expression like `H/5 * * * *` (checks Git every 5 minutes).\n5. **Step 5 — Define Build Environment & Test Execution Steps:**\n   - Scroll to **Build Steps → Add build step → Execute shell** (Linux) or **Execute Windows batch command** (or *Invoke top-level Maven targets*):\n     ```bash\n     # Example for Python / PyTest\n     pip install -r requirements.txt\n     pytest --junitxml=test-reports/results.xml\n     ```\n     *(For Java/Maven: `mvn clean test`; for Node.js: `npm ci && npm test -- --ci --reporters=default --reporters=jest-junit`.)*\n6. **Step 6 — Configure Post-Build Test Reports & Notifications:**\n   - Under **Post-build Actions**, add **Publish JUnit test result report** and enter the XML report path (`test-reports/*.xml`).\n   - Optionally add **E-mail Notification** or **Slack Notification** to alert developers immediately if any test fails.\n7. **Step 7 — Save, Trigger & Inspect Results:**\n   - Click **Save**, test manually via **Build Now**, inspect live execution in **Console Output**, and review the **Test Result Trend** graph across builds.\n\n### 3. Visual Jenkins Job Flow & Declarative Alternative\n\n```text\n[Git Push / Webhook] -> [Jenkins Job Triggered] -> [Git Checkout]\n   -> [Install Deps & Run Tests] -> [Generate JUnit XML] -> [Publish Trend Graph & Notify Team]\n```\n\n| Jenkins Section | Setting Configured | Purpose |\n|---|---|---|\n| **Source Code Management** | Git URL + Branch (`*/main`) + Credentials | Pulls latest code cleanly into workspace |\n| **Build Triggers** | GitHub Webhook or `Poll SCM (H/5 * * * *)` | Automates test run on new commits |\n| **Build Steps** | `mvn test` / `pytest --junitxml=...` | Compiles project and executes test suite |\n| **Post-build Actions** | `Publish JUnit test result report` + Slack/Email | Visualizes pass/fail history & notifies devs |\n\n### 4. Pipeline-as-Code (`Jenkinsfile`) Equivalent Example\n```groovy\npipeline {\n    agent any\n    triggers {\n        pollSCM('H/5 * * * *')\n    }\n    stages {\n        stage('Checkout') {\n            steps { git branch: 'main', url: 'https://github.com/org/python-api.git' }\n        }\n        stage('Install & Automated Tests') {\n            steps {\n                sh 'python -m pip install -r requirements.txt'\n                sh 'pytest --junitxml=reports/junit.xml'\n            }\n        }\n    }\n    post {\n        always {\n            junit 'reports/*.xml'\n        }\n        failure {\n            echo 'Build failed! Sending alert to developers.'\n        }\n    }\n}\n```\n\n### 5. Advantages & Best Practices\n- **Advantages:** Blocks broken commits immediately, preserves historical pass/fail test trends, removes manual QA testing delays, and enforces uniform test environments.\n- **Best Practice:** Prefer **GitHub Webhooks** over frequent SCM polling to avoid wasted server checks, and keep test suites fast (< 10 mins) so developers get near-instant feedback.\n\n### 6. Exam Memory Hook\n- **7 UI Steps:** Plugins/Tools → New Item → SCM (Git) → Triggers (Webhook/Poll SCM) → Build Step (Shell/Maven/PyTest) → Post-Build (`Publish JUnit report` + Notifications) → Save & Build Now.\n- Always generate **XML test reports** (`--junitxml`) so Jenkins renders the **Test Result Trend** chart.",
+      "examTip": "Walk sequentially through the exact Jenkins sections (**New Item → SCM → Build Triggers → Build Steps → Post-Build JUnit Report**) and include a brief `Jenkinsfile` example."
+    },
+    {
+      "id": "devops-13",
+      "rank": 19,
+      "primaryQuestion": "Discuss the benefits and challenges of implementing DevOps in an organization.",
+      "alternatePhrasings": [],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.2 (a)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Discuss the benefits and challenges of implementing DevOps in an organization."
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2025
+      ],
+      "sessionsAppeared": [
+        "Winter 2025"
+      ],
+      "marks": 7,
+      "unitNumber": 1,
+      "unitTitle": "Introduction to DevOps, Agile vs DevOps & Lifecycle",
+      "topics": [
+        "Benefits & Challenges"
+      ],
+      "importanceScore": 58,
+      "priorityTier": "Medium",
+      "priorityLabel": "Important / Medium",
+      "solution": "### 1. Introduction / Definition\nImplementing **DevOps** transforms how an organization plans, builds, tests, deploys, and operates software by uniting Development and IT Operations under shared ownership and automated CI/CD pipelines. While DevOps delivers dramatic gains in release speed and system reliability, transitioning away from traditional siloed workflows introduces significant cultural, architectural, and operational challenges.\n\n### 2. Detailed Explanation\n\n#### A. Key Benefits of Implementing DevOps\n1. **Faster Time-to-Market & Deployment Frequency:** Automated CI/CD pipelines replace slow manual handoffs, enabling organizations to ship features and bug fixes in hours instead of quarterly release cycles.\n2. **Higher Quality & Reduced Change Failure Rate:** Small, frequent commits tested automatically in CI catch defects early before reaching customers.\n3. **Rapid Recovery (Lower MTTR):** Infrastructure as Code (`Terraform`/`Ansible`), versioned Docker images, and real-time observability allow teams to diagnose outages and roll back broken releases in minutes.\n4. **Elimination of Dev vs. Ops Silos:** Shared accountability (\"you build it, you run it\") replaces finger-pointing between developers wanting speed and ops teams protecting stability.\n5. **Consistent, Scalable Infrastructure:** Containers and declarative configs guarantee identical Dev, QA, Staging, and Production environments while supporting elastic cloud autoscaling.\n\n#### B. Major Challenges of Implementing DevOps\n1. **Cultural Resistance & Organizational Silos (Biggest Hurdle):** Legacy teams accustomed to rigid functional boundaries often resist cross-functional ownership, blameless postmortems, and agile collaboration.\n2. **Legacy Monolithic Applications:** Tightly coupled legacy systems without automated tests or modular APIs are difficult to containerize or deploy continuously without costly re-architecting.\n3. **Tool Sprawl & Steep Learning Curve:** Integrating Git, Jenkins/GitHub Actions, Docker, Kubernetes, Ansible, Terraform, and Prometheus creates high cognitive load and skill gaps across existing staff.\n4. **Security & Compliance Balancing Act:** Accelerating release velocity without embedding automated DevSecOps controls can expose vulnerabilities or break strict enterprise audit rules.\n5. **Upfront Investment & Test Automation Maintenance:** Building reliable CI test suites and cloud automation requires significant initial time, budget, and leadership backing before ROI appears.\n\n### 3. Visual Summary: Benefits vs. Challenges Matrix\n\n```text\n[Siloed Traditional Model]                  [Unified DevOps Transformation]\nDev (\"Throw code over wall\") --X--> Ops      Dev <== Shared Automation, CI/CD, Observability ==> Ops\n(Slow releases, blame games)                 (Fast velocity, shared reliability, lower MTTR)\n```\n\n| Dimension | DevOps Benefit | Implementation Challenge | Mitigation Strategy |\n|---|---|---|---|\n| **People & Culture** | Unified collaboration & shared ownership | Resistance to change & silo mindset | Executive sponsorship & blameless postmortems |\n| **Architecture** | Microservices & portable containers | Legacy monoliths hard to split/automate | Gradual \"Strangler Fig\" modernization |\n| **Tooling & Skills** | Automated end-to-end CI/CD & IaC | Tool overload & DevOps skill shortage | Standardize a core toolchain + upskill teams |\n| **Security & Risk** | Fast rollbacks & automated CVE checks | Fear of unapproved rapid releases | Shift-left DevSecOps + Policy-as-Code |\n\n### 4. Practical Organizational Adoption Example\nConsider a mid-sized banking firm transitioning from bi-annual waterfall releases to DevOps:\n- **Challenge Faced:** Developers feared production breakages while Ops rejected unvetted scripts, and legacy tests took 3 days manually.\n- **Phased Solution:** The firm started with a single pilot microservice, standardized on Git + Jenkins + Docker, automated core API tests, and formed one cross-functional Dev+Ops squad. Release lead time dropped from 6 weeks to 2 days, proving ROI before scaling org-wide.\n\n### 5. Strategic Guidelines for Successful Adoption\n- Focus on **CALMS** (**Culture, Automation, Lean, Measurement, Sharing**) rather than blindly buying tools; prioritize cultural buy-in and automated testing first.\n\n### 6. Exam Memory Hook\n- **5 Benefits:** *Faster Time-to-Market, Fewer Failures, Lower MTTR, Shared Dev+Ops Ownership, Environment Consistency*.\n- **5 Challenges:** *Cultural Resistance (#1!), Legacy Monoliths, Tool Complexity/Skill Gap, Security/Compliance Concerns, Upfront Cost*.\n- Remember the **CALMS** framework (*Culture, Automation, Lean, Measurement, Sharing*).",
+      "examTip": "Explicitly emphasize that **cultural resistance**—not tooling—is the #1 DevOps adoption hurdle, and pair every challenge with a practical mitigation."
+    },
+    {
+      "id": "devops-18",
+      "rank": 20,
+      "primaryQuestion": "Define DevOps. What are its key objectives in modern software development?",
+      "alternatePhrasings": [],
+      "occurrences": [
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.1 (a)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "Define DevOps. What are its key objectives in modern software development?"
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2026
+      ],
+      "sessionsAppeared": [
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 1,
+      "unitTitle": "Introduction to DevOps, Agile vs DevOps & Lifecycle",
+      "topics": [
+        "DevOps Objectives"
+      ],
+      "importanceScore": 58,
+      "priorityTier": "Medium",
+      "priorityLabel": "Important / Medium",
+      "solution": "### 1. Introduction / Definition\n**DevOps** (a portmanteau of **Development** and **Operations**) is a collaborative software engineering **culture, set of practices, and automated toolchain** that integrates software development (Dev), quality assurance (QA), and IT operations (Ops) across the entire software delivery lifecycle. Its overarching goal is to shorten the systems development lifecycle while delivering features, fixes, and updates frequently, reliably, and securely in close alignment with business objectives.\n\n### 2. Detailed Explanation: Six Key Objectives of DevOps\n\n1. **Accelerate Deployment Frequency & Time-to-Market:**\n   - Replace slow manual release gates with automated CI/CD pipelines so organizations deliver new features and security patches rapidly to users.\n2. **Shorten Lead Time for Changes:**\n   - Streamline the journey from code commit (`git push`) to live production execution through automated testing, container packaging, and declarative deployments.\n3. **Improve Software Quality & Lower Change Failure Rate:**\n   - Embed automated unit/integration tests and static code/security analysis (**DevSecOps**) directly into CI pipelines so defects are blocked before production.\n4. **Minimize Mean Time to Recovery (MTTR):**\n   - Achieve rapid resilience via immutable container rollbacks, Infrastructure as Code (IaC), self-healing orchestrators (Kubernetes), and centralized monitoring/alerting (Prometheus, ELK).\n5. **Break Down Organizational Silos & Foster Shared Ownership:**\n   - Unite traditionally conflicting Dev (*\"ship features fast\"*) and Ops (*\"keep servers unchanged\"*) teams around shared SLAs, blameless postmortems, and cross-functional collaboration.\n6. **Ensure Environment Consistency & Elastic Scalability:**\n   - Eliminate *\"it works on my machine\"* failures using Docker containers, Ansible/Terraform IaC, and Kubernetes autoscaling across dev, staging, and cloud environments.\n\n### 3. Visual: Agile vs. DevOps & DORA Objectives Table\n\n```text\nTraditional Silos:  [Dev] --(Manual Handoff)--> [QA] --(Ticket Queue)--> [Ops]\nDevOps Culture:     [Unified Cross-Functional Team: Plan -> Code -> CI/CD -> Operate -> Monitor]\n```\n\n| DORA Performance Objective | What DevOps Targets | Practices / Tools Enabling It |\n|---|---|---|\n| **Deployment Frequency** | Ship smaller updates more often | GitHub Actions, Jenkins, Continuous Deployment |\n| **Lead Time for Changes** | Minutes/hours from commit to production | Automated testing, Docker, Kubernetes |\n| **Change Failure Rate** | Fewer broken production releases | Automated CI tests, SAST/Trivy, Canary releases |\n| **Mean Time to Recovery (MTTR)** | Fast recovery from outages | Prometheus/ELK monitoring, `kubectl rollout undo` |\n\n### 4. Practical Industry Contrast Example\n- **Before DevOps:** A retail web company deploys once every 3 months over a weekend downtime window; merging 90 days of developer code causes 48 hours of bug firefighting.\n- **With DevOps Objectives Applied:** Small daily commits flow through automated Jenkins tests, Docker builds, and rolling Kubernetes deployments with zero downtime—cutting deployment time to 8 minutes and slashing production incidents by over 70%.\n\n### 5. Strategic Value & Caveats\n- **Value:** Drives higher customer satisfaction, lower operational toil, better cloud cost efficiency, and faster innovation.\n- **Caveat:** DevOps is **not** simply installing Docker or Jenkins—buying tools without cultural collaboration, automated tests, and blameless feedback yields limited improvement.\n\n### 6. Exam Memory Hook\n- **Definition:** Uniting **Dev + Ops** via culture + automation across the entire lifecycle.\n- **6 Key Objectives:** *Faster Delivery, Shorter Lead Time, Higher Quality/Lower Failures, Rapid Recovery (MTTR), Cross-Team Collaboration, Consistent/Scalable Infrastructure*.\n- Remember the **4 DORA Metrics**: *Deployment Frequency, Lead Time, Change Failure Rate, MTTR*.",
+      "examTip": "Define DevOps as **Culture + Practices + Automation** (not just tools), and structure the 6 objectives cleanly around the **4 DORA Metrics** and **Dev+Ops collaboration**."
+    },
+    {
+      "id": "devops-14",
+      "rank": 21,
+      "primaryQuestion": "What is Source Code Management (SCM)? Explain its importance in DevOps and software development.",
+      "alternatePhrasings": [],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.3 (a)",
+          "marks": 7,
+          "isOr": false,
+          "rawText": "What is Source Code Management (SCM)? Explain its importance in DevOps and software development."
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2025
+      ],
+      "sessionsAppeared": [
+        "Winter 2025"
+      ],
+      "marks": 7,
+      "unitNumber": 2,
+      "unitTitle": "Source Code Management (Git & GitHub)",
+      "topics": [
+        "SCM Importance"
+      ],
+      "importanceScore": 58,
+      "priorityTier": "Medium",
+      "priorityLabel": "Important / Medium",
+      "solution": "### 1. Introduction / Definition\n**Source Code Management (SCM)**—commonly known as **Version Control** (e.g., **Git**, Mercurial, Subversion)—is the systematic practice of tracking, storing, versioning, branching, and coordinating changes to source code, configuration files, and documentation over time. In modern DevOps, SCM acts as the foundational **\"single source of truth\"** that initiates every automated CI/CD pipeline.\n\n### 2. Detailed Explanation: Why SCM Is Essential in DevOps & Software Development\n\n1. **Single Source of Truth for Code, Pipelines & Infrastructure:**\n   - In DevOps, SCM stores not only application source code, but also **Pipelines-as-Code** (`Jenkinsfile`, `.github/workflows/*.yml`), **Container Definitions** (`Dockerfile`, `docker-compose.yml`), and **Infrastructure-as-Code** (`Terraform`, `Ansible` playbooks).\n2. **Safe Parallel Collaboration via Branching & Merging:**\n   - Multiple developers work concurrently on isolated feature, bugfix, and release branches without overwriting one another's work, merging cleanly via peer-reviewed Pull Requests.\n3. **Automated Trigger for CI/CD Pipelines:**\n   - Every `git push`, tag, or Pull Request triggers webhooks to Jenkins or GitHub Actions, starting automated compilation, unit tests, security scans, and deployments seamlessly.\n4. **Complete Traceability & Audit Compliance:**\n   - Every commit logs an immutable record answering **Who** changed **What**, **When**, and **Why** (commit message & linked ticket)—critical for debugging regressions and passing SOC 2/ISO audits.\n5. **Instant Disaster Recovery & Rollbacks:**\n   - If a new feature breaks production, developers can immediately inspect diffs (`git diff`, `git blame`) and cleanly revert back to a verified prior commit or release tag (`git revert` / `git checkout`).\n6. **Code Review & Knowledge Sharing:**\n   - Pull Request reviews inside SCM platforms catch architectural flaws and security bugs early while spreading codebase familiarity across the team.\n\n### 3. Visual SCM-to-DevOps Pipeline Integration & Tool Types\n\n```text\n[Dev A: feat/auth] ---\\\n                       +--> [Central SCM (Git/GitHub)] --(Webhook)--> [CI/CD Build & Test] --> [Deploy]\n[Dev B: fix/cart]  ---/     (History, Diffs, Audit, IaC)\n```\n\n| SCM Model | How It Works | Examples | Fit for DevOps |\n|---|---|---|---|\n| **Centralized VCS (CVCS)** | Single central server stores version history; clients check out files | Subversion (SVN), Perforce | Limited offline support; single point of failure |\n| **Distributed VCS (DVCS)** | Every developer clones full repository history locally + syncs remotes | **Git**, Mercurial | **Industry standard**; ultra-fast local branching & offline commits |\n\n### 4. Practical DevOps SCM Workflow Example\n1. A developer creates a short-lived feature branch from `main` (`git switch -c feat/discount-api`).\n2. Commits both API code changes and updated `Dockerfile` / unit tests to Git.\n3. Pushes to GitHub (`git push`) and opens a Pull Request; branch protection rules require **1 peer review approval + passing CI checks** before merging.\n4. Upon merge to `main`, GitHub tags `v1.8.0` and triggers automated deployment—providing full end-to-end traceability from code commit to production container.\n\n### 5. Advantages & Best Practices\n- **Advantages:** Eliminates manual file-copy backups (`final_v2_REAL.zip`), prevents conflicting edits, accelerates onboarding, and enables **GitOps** (using Git as the declarative controller for Kubernetes state).\n- **Best Practices:** Keep commits atomic with clear messages, never commit secrets or large binaries, and enforce protected `main` branches.\n\n### 6. Exam Memory Hook\n- **SCM = Version Control (e.g., Git)** tracking code, config, and IaC history.\n- **6 Key Roles in DevOps:** *Single Source of Truth (Code+IaC), Parallel Branching, CI/CD Webhook Trigger, Full Audit Trail, Instant Rollbacks, Peer Code Reviews*.\n- Know **CVCS (SVN)** vs **DVCS (Git)**.",
+      "examTip": "Highlight that in DevOps, SCM stores **Code + Pipelines-as-Code + Infrastructure-as-Code**, and acts as the **automated webhook trigger** for CI/CD."
+    },
+    {
+      "id": "devops-17",
+      "rank": 22,
+      "primaryQuestion": "Discuss the ELK stack architecture for centralized logging and monitoring.",
+      "alternatePhrasings": [
+        "Discuss the ELK stack architecture."
+      ],
+      "occurrences": [
+        {
+          "paper": "MC03094111 (1).pdf",
+          "session": "Winter 2025",
+          "year": 2025,
+          "examDate": "24-11-2025",
+          "questionNumber": "Q.5 OR (b)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "Discuss the ELK stack architecture."
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2025
+      ],
+      "sessionsAppeared": [
+        "Winter 2025"
+      ],
+      "marks": 7,
+      "unitNumber": 13,
+      "unitTitle": "Monitoring & Logging (ELK, Prometheus, Grafana)",
+      "topics": [
+        "ELK Stack Architecture"
+      ],
+      "importanceScore": 57,
+      "priorityTier": "Medium",
+      "priorityLabel": "Important / Medium",
+      "solution": "### 1. Introduction / Definition\nThe **ELK Stack** (now evolved into the **Elastic Stack** with **Beats**) is the most widely adopted open-source platform for **centralized log aggregation, parsing, full-text search, and real-time operational monitoring**. It combines **Elasticsearch** (distributed search & analytics engine), **Logstash** (data ingestion & transformation pipeline), **Kibana** (web visualization dashboard), and lightweight **Beats** shippers.\n\n### 2. Detailed Explanation of ELK Architecture Components\n\n1. **Beats (Data Shippers — e.g., Filebeat, Metricbeat):**\n   - Lightweight, low-footprint agents installed on servers, VMs, or Kubernetes nodes.\n   - `Filebeat` tails application/Docker log files (`stdout`), while `Metricbeat` collects host/container CPU & memory metrics, forwarding them reliably to Logstash or Elasticsearch.\n2. **Logstash (Collect, Parse & Transform Pipeline):**\n   - Server-side ETL data-processing pipeline organized into three stages:\n     - **Input:** Receives logs from Filebeat, Kafka, syslog, or HTTP webhooks.\n     - **Filter:** Parses messy unstructured raw log lines into structured JSON fields using **Grok patterns**, enriches GeoIP metadata, or drops noisy lines.\n     - **Output:** Forwards clean structured JSON events into Elasticsearch.\n3. **Elasticsearch (Store, Index & Search Engine):**\n   - Distributed, RESTful NoSQL search and analytics engine built on **Apache Lucene**.\n   - Stores logs as JSON documents inside partitioned **shards** with replicas for high availability, enabling sub-second full-text search and metric aggregations across terabytes of logs.\n4. **Kibana (Visualize, Query & Alert):**\n   - Interactive web UI sitting on top of Elasticsearch.\n   - Allows DevOps engineers to query logs with **Kibana Query Language (KQL)**, build live error-rate and traffic dashboards, track anomaly spikes, and trigger Slack/email alerts.\n\n### 3. Visual Architecture Diagram & Component Table\n\n```text\n+--------------------+     +-----------------------+     +-------------------+     +------------------+\n| App / Containers / | --> | Logstash (ETL)        | --> |   Elasticsearch   | --> |     Kibana       |\n| Filebeat / Beats   |     | [Input->Filter->Out]  |     | (Distributed JSON |     | (Dashboards, KQL |\n| (Shippers)         |     | (Grok JSON Parsing)   |     |  Index & Search)  |     |  Search & Alerts)|\n+--------------------+     +-----------------------+     +-------------------+     +------------------+\n```\n\n| ELK Component | Core Role | Input / Output |\n|---|---|---|\n| **Beats (`Filebeat`)** | Lightweight edge log/metric shipper | Reads host/container logs $\\to$ sends to Logstash |\n| **Logstash** | Parsing, Grok regex structuring, enrichment | Raw text logs $\\to$ structured JSON documents |\n| **Elasticsearch** | Distributed indexing, storage & search engine | Stores JSON docs across shards; serves REST queries |\n| **Kibana** | Web analytics, dashboards & alerting UI | Queries Elasticsearch; renders live graphs & logs |\n\n### 4. Practical Working Pipeline Example (Logstash `logstash.conf`)\nSuppose an NGINX container emits raw access logs. Filebeat ships them to Logstash, which parses them cleanly before indexing into Elasticsearch:\n```text\ninput {\n  beats { port => 5044 }\n}\nfilter {\n  grok {\n    match => { \"message\" => \"%{COMBINEDAPACHELOG}\" }\n  }\n  date {\n    match => [ \"timestamp\", \"dd/MMM/yyyy:HH:mm:ss Z\" ]\n  }\n}\noutput {\n  elasticsearch {\n    hosts => [\"http://elasticsearch:9200\"]\n    index => \"nginx-logs-%{+YYYY.MM.dd}\"\n  }\n}\n```\nEngineers then open **Kibana (`http://localhost:5601`)** and search `response >= 500` to pinpoint failing endpoints across 50 containers in seconds!\n\n### 5. Advantages & Challenges\n- **Advantages:** Centralizes ephemeral container/microservice logs in one searchable portal, provides millisecond search via inverted indexes, scales horizontally, and supports rich real-time dashboards.\n- **Challenges:** Elasticsearch and Logstash consume significant JVM heap RAM at scale; requires Index Lifecycle Management (ILM) to archive or delete old logs before disks fill up.\n\n### 6. Exam Memory Hook\n- **ELK = Elasticsearch + Logstash + Kibana** (+ **Beats** = Elastic Stack).\n- **Flow:** `Filebeat (Ship)` $\\to$ `Logstash (Input / Filter-Grok / Output)` $\\to$ `Elasticsearch (Index & Search)` $\\to$ `Kibana (Visualize & Alert)`.\n- Remember Logstash's **3 pipeline stages**: *Input → Filter → Output*.",
+      "examTip": "Draw the 4-stage pipeline (`Filebeat → Logstash [Input/Filter/Output] → Elasticsearch → Kibana`) and explain **Grok parsing** in Logstash."
+    },
+    {
+      "id": "devops-23",
+      "rank": 23,
+      "primaryQuestion": "Design a plan for integrating DevOps security measures into a capstone project pipeline, including authentication, access control, and vulnerability scanning tools.",
+      "alternatePhrasings": [],
+      "occurrences": [
+        {
+          "paper": "MC03094111.pdf",
+          "session": "Summer 2026",
+          "year": 2026,
+          "examDate": "11/05/2026",
+          "questionNumber": "Q.5 OR (b)",
+          "marks": 7,
+          "isOr": true,
+          "rawText": "Design a plan for integrating DevOps security measures into a capstone project pipeline, including authentication, access control, and vulnerability scanning tools."
+        }
+      ],
+      "repeatCount": 1,
+      "yearsAppeared": [
+        2026
+      ],
+      "sessionsAppeared": [
+        "Summer 2026"
+      ],
+      "marks": 7,
+      "unitNumber": 15,
+      "unitTitle": "DevOps Capstone Discussion & Project Integration",
+      "topics": [
+        "Capstone Pipeline Security Plan",
+        "End-to-End Integration"
+      ],
+      "importanceScore": 51,
+      "priorityTier": "Low",
+      "priorityLabel": "Good to Know / Low",
+      "solution": "### 1. Introduction / Definition\nIntegrating **DevOps security measures (DevSecOps)** into a **capstone project CI/CD pipeline** ensures that code, third-party dependencies, container images, secrets, and runtime Kubernetes deployments are automatically authenticated, authorized, and scanned for vulnerabilities at every stage—delivering rapid feature releases without sacrificing production security.\n\n### 2. Detailed Security Integration Plan (Across 4 Pipeline Phases)\n\n#### Phase 1: Authentication, Identity & Access Control (SCM & CI/CD)\n1. **Multi-Factor Authentication (MFA) & Short-Lived Tokens:** Enforce mandatory MFA/2FA for all developers on GitHub, Jenkins, Docker Hub, and cloud consoles. Replace static long-lived API keys with **SSH keys** and **OIDC short-lived tokens** for CI-to-cloud deployments.\n2. **Branch Protection & Least-Privilege RBAC:** Lock the `main` branch (require signed commits, >=1 peer Pull Request review, and passing CI security gates). Configure **Role-Based Access Control (RBAC)** so CI runners and Kubernetes service accounts receive *only* minimum permissions required for their namespace.\n\n#### Phase 2: Pre-Commit & CI Code/Secret Scanning\n3. **Secret Leakage Prevention (`Gitleaks` / `TruffleHog`):** Run automated secret scanning as a pre-commit hook and CI step to block accidental commits of `.env` files, database passwords, or AWS credentials.\n4. **Static Analysis (SAST) & Dependency Auditing (SCA):** Run **SonarQube / Semgrep** (SAST) for code flaws (SQL injection, XSS) alongside **`npm audit` / `pip-audit` / Snyk / Dependabot** (SCA) to detect vulnerable third-party libraries.\n\n#### Phase 3: Container Hardening, Vulnerability Scanning & Signing\n5. **Minimal Non-Root Container Images:** Write multi-stage `Dockerfile`s based on `alpine`/`distroless` switching to a non-root `USER appuser`.\n6. **Container CVE Gate (`Trivy` / `Docker Scout`) & Image Signing (`Cosign`):** Automatically fail the pipeline if any `HIGH` or `CRITICAL` CVE is detected, then cryptographically sign passing images with **Sigstore Cosign** before pushing to a private registry.\n\n#### Phase 4: Secure Deployment, Runtime Secrets & Audit Monitoring\n7. **Externalized Runtime Secrets & K8s Hardening:** Inject runtime credentials securely via **HashiCorp Vault** or encrypted **Kubernetes Secrets**, enforce **OPA / Kyverno Policy-as-Code** admission checks, isolate database pods with **NetworkPolicies**, and stream audit/runtime alerts to **Prometheus + ELK**.\n\n### 3. Visual End-to-End Secure Capstone Architecture & Tool Matrix\n\n```text\n[1. SCM & Auth] --------> [2. CI Code & Secrets] -----> [3. Container Security] -----> [4. Runtime & Audit]\n• MFA + Branch Protect    • Gitleaks Secret Scan        • Non-root Multi-Stage       • HashiCorp Vault Secrets\n• OIDC + K8s RBAC         • SonarQube (SAST)            • Trivy CVE Scan Gate        • NetworkPolicies + OPA\n                          • Snyk / Dependabot (SCA)     • Sigstore Cosign Sign       • Prometheus + ELK Alerts\n```\n\n| Security Area | Specific Control Implemented | Tool / Mechanism |\n|---|---|---|\n| **Authentication** | Enforce 2FA/MFA + passwordless OIDC | GitHub MFA, OIDC Tokens, SSH Keys |\n| **Access Control** | Protected `main` + Least-privilege namespace roles | GitHub Branch Protection, **Kubernetes RBAC** |\n| **Secret Security** | Pre-commit leak block + dynamic runtime injection | **Gitleaks**, **HashiCorp Vault** |\n| **Code & Dependency Scan** | Automated SAST & SCA checks on every PR | **SonarQube**, **Semgrep**, **Snyk / Dependabot** |\n| **Container & Runtime** | CVE build gate + image signing + policy guardrails | **Trivy**, **Sigstore Cosign**, **OPA / Kyverno** |\n\n### 4. Practical Capstone Pipeline Implementation (`GitHub Actions` Snippet)\n```yaml\nname: Secure Capstone CI-CD\non: [pull_request, push]\n\njobs:\n  security-and-build:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      id-token: write       # Short-lived OIDC authentication\n    steps:\n      - uses: actions/checkout@v4\n      - name: Scan for Hardcoded Secrets\n        uses: gitleaks/gitleaks-action@v2\n      - name: Run SAST & Dependency Audit\n        run: npx snyk test --severity-threshold=high\n      - name: Build Non-Root Container Image\n        run: docker build -t ghcr.io/capstone/api:${{ github.sha }} .\n      - name: Trivy Container CVE Gate\n        run: trivy image --exit-code 1 --severity CRITICAL ghcr.io/capstone/api:${{ github.sha }}\n```\n\n### 5. Operational Benefits & Trade-offs\n- **Benefits:** Prevents credential leaks, stops vulnerable libraries and containers from reaching users, enforces consistent compliance policies automatically, and builds production-grade DevSecOps readiness.\n- **Trade-off:** Requires calibrating scan severity gates (`CRITICAL`/`HIGH`) initially so urgent bug fixes aren't stalled by low-risk informational warnings.\n\n### 6. Exam Memory Hook\n- Structure your plan into **4 sequential phases**: **Auth/RBAC → Code/Secrets Scan → Container Scan/Sign → Runtime Secrets/Monitoring**.\n- Memorize exact tool pairings: **Auth/RBAC** (`MFA`, `OIDC`, `K8s RBAC`), **Secrets** (`Gitleaks`, `Vault`), **Code/Deps** (`SonarQube`, `Snyk`), **Containers** (`Trivy`, `Cosign`), **Policy/Logs** (`OPA`, `Prometheus+ELK`).",
+      "examTip": "Present a clear **4-phase blueprint** explicitly naming tools for **Authentication/RBAC**, **Secret/Code Scanning**, **Container Scanning/Signing**, and **Runtime/Audit Monitoring**."
+    }
+  ]
+}

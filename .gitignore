@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+scripts/parsed_raw.json
+scripts/extracted_material/
+.DS_Store
+Thumbs.db
