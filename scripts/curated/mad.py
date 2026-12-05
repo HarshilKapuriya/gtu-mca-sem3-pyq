@@ -80,61 +80,58 @@ QUESTIONS = [
             ("Summer 2026", "Q.3 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**SQLite** is an embedded, open-source, lightweight, zero-configuration relational database engine built directly into the Android OS (`android.database.sqlite`). Unlike client–server databases (MySQL or PostgreSQL), SQLite runs serverless inside the application process and stores structured tabular data in a single private `.db` file located at `/data/data/<package_name>/databases/`, supporting ACID transactions and standard SQL.
+**SQLite** is a small, fast, built-in relational database included directly inside every Android phone (`android.database.sqlite`). Unlike big databases like MySQL that need a separate server running on the internet, SQLite saves your app's tables right inside one private `.db` file on the phone (`/data/data/<package>/databases/`) and supports standard SQL commands (`CREATE`, `INSERT`, `SELECT`, `UPDATE`, `DELETE`) offline.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Core Classes in the Android SQLite Stack
+#### 4 Main Classes Used in Android SQLite
 1. **`SQLiteOpenHelper` (`android.database.sqlite.SQLiteOpenHelper`):**
-   - Abstract helper class responsible for **creating** the database on first launch and **upgrading** its schema across app versions.
-   - `onCreate(SQLiteDatabase db)`: Invoked automatically once when the database does not yet exist; runs `CREATE TABLE` DDL statements.
-   - `onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion)`: Invoked when `DATABASE_VERSION` increases to migrate or alter schema tables safely.
-   - Provides thread-safe handles via `getWritableDatabase()` (for inserts/updates/deletes) and `getReadableDatabase()` (for read-only queries).
+   - A helper class you extend to **create** the database the first time the app runs and **upgrade** tables when your app version increases.
+   - `onCreate(SQLiteDatabase db)`: Runs once automatically when the `.db` file does not exist yet—used to run `CREATE TABLE`.
+   - `onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion)`: Runs automatically whenever you increase `DATABASE_VERSION`, updating old tables safely.
+   - Gives you database access via `getWritableDatabase()` (to add/edit/delete rows) and `getReadableDatabase()` (to read rows).
 2. **`SQLiteDatabase`:**
-   - Exposes high-level CRUD methods (`insert()`, `update()`, `delete()`, `query()`) as well as raw SQL execution (`execSQL()` for DDL statements and `rawQuery()` for parameterized `SELECT` queries).
+   - The main class that actually runs queries using clean helper methods (`insert()`, `update()`, `delete()`, `query()`) or raw SQL (`execSQL()`, `rawQuery()`).
 3. **`ContentValues` (`android.content.ContentValues`):**
-   - A strongly typed **key–value map** (`Map`-like container) where keys match exact database column names and values hold primitive types (`String`, `Integer`, `Double`, `Boolean`).
-   - Used in `insert()` and `update()` so the database binds parameters safely, preventing **SQL injection** and type mismatches.
+   - A simple **key–value box** (like a map) holding `"column_name" -> value` pairs.
+   - Passed safely into `insert()` and `update()` instead of gluing raw SQL strings—stopping SQL injection bugs and quote errors!
 4. **`Cursor` (`android.database.Cursor`):**
-   - An interface acting as a **scrollable read-only pointer** over rows returned by `query()` or `rawQuery()`.
-   - Initially positioned *before* the first row (`position = -1`). Navigation methods include `moveToFirst()`, `moveToNext()`, `moveToPrevious()`, and `getCount()`.
-   - Column extractors include `getColumnIndexOrThrow("col_name")`, `getInt()`, `getString()`, and `getDouble()`. Must always be closed with `cursor.close()` to prevent memory leaks.
+   - A **moving row pointer** returned whenever you read rows with `query()` or `rawQuery()`.
+   - Starts right before row 0 (`-1`). Use `moveToFirst()` and `moveToNext()` to step through every matching row, extract column data with `getInt()` / `getString()` / `getColumnIndexOrThrow()`, and always call **`cursor.close()`** when finished!
 
-#### Comparison of SQLite vs. Other Android Storage Options
-| Criteria | SQLite Database | SharedPreferences | Internal File Storage |
-| :--- | :--- | :--- | :--- |
-| **Data Structure** | Relational tables, rows & columns | Small XML key–value pairs | Unstructured text or binary blobs |
-| **Query Capability** | Full SQL (`WHERE`, `JOIN`, `ORDER BY`) | Key lookup only | Sequential file stream reading |
-| **Ideal Dataset Size** | Medium to large structured datasets | Tiny config flags, session state | Documents, cached images, JSON files |
-| **Location** | `/data/data/<pkg>/databases/` | `/data/data/<pkg>/shared_prefs/` | `/data/data/<pkg>/files/` |
+#### Comparison: SQLite vs. Other Storage Options
+| Point | SQLite Database | SharedPreferences | Internal File Storage |
+|---|---|---|---|
+| **Best Used For** | Structured tables with many rows & columns | Tiny settings (`darkMode = true`) | Full text files, PDFs, or images |
+| **Search Power** | Full SQL (`WHERE`, `ORDER BY`, `JOIN`) | Only lookup by exact key | Read file line by line |
+| **Phone Folder** | `/data/data/<pkg>/databases/` | `/data/data/<pkg>/shared_prefs/` | `/data/data/<pkg>/files/` |
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Data Flow Architecture
 
-#### SQLite Data Flow Architecture
 ```text
-+-------------------+      ContentValues       +------------------------+
-| Activity / UI     | -----------------------> | SQLiteOpenHelper       |
-| (Java / Kotlin)   |                          | (onCreate / onUpgrade) |
-+-------------------+                          +-----------+------------+
-         ^                                                 |
-         | Cursor rows                         getWritableDatabase() /
-         | (moveToNext, getString)             getReadableDatabase()
-         |                                                 v
-+--------+----------+      query / insert      +------------------------+
-| Data Model List   | <----------------------- | SQLiteDatabase         |
-+-------------------+      update / delete     | (/databases/company.db)|
-                                               +------------------------+
++-------------------+     ContentValues      +-------------------------+
+| Your Activity UI  | ---------------------> | EmployeeDBHelper        |
+| (Java / Kotlin)   |                        | (extends SQLiteOpenHelper)
++-------------------+                        +------------+------------+
+         ^                                                |
+         | Cursor rows                       getWritableDatabase() /
+         | (moveToNext, getString)           getReadableDatabase()
+         |                                                v
++--------+----------+    insert / query      +-------------------------+
+| Display List/Text | <--------------------- | SQLiteDatabase          |
++-------------------+    update / delete     | (/databases/company.db) |
+                                             +-------------------------+
 ```
 
 ---
 
 ### 4. Step-by-Step Worked Example (`tblemployee` CRUD)
 
-Below are the sequential steps to create table `tblemployee(emp_id, emp_name)` and perform **Insert, Retrieve, Update, and Delete** operations.
+Below are the exact steps to create table `tblemployee(emp_id, emp_name)` and run **Insert, Query (Retrieve), Update, and Delete**:
 
 #### Step 1: Create `EmployeeDBHelper` extending `SQLiteOpenHelper`
 ```java
@@ -161,7 +158,7 @@ public class EmployeeDBHelper extends SQLiteOpenHelper {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
-    // Step 1a: Create tblemployee table
+    // Step 1a: Create tblemployee table on first run
     @Override
     public void onCreate(SQLiteDatabase db) {
         String createTableSQL = "CREATE TABLE " + TABLE_EMPLOYEE + " ("
@@ -170,14 +167,14 @@ public class EmployeeDBHelper extends SQLiteOpenHelper {
         db.execSQL(createTableSQL);
     }
 
-    // Step 1b: Handle schema upgrades safely
+    // Step 1b: Handle version upgrades cleanly
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_EMPLOYEE);
         onCreate(db);
     }
 
-    // Step 2: Insert employee details using ContentValues
+    // Step 2: Insert employee using ContentValues
     public long insertEmployee(String empName) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -185,10 +182,10 @@ public class EmployeeDBHelper extends SQLiteOpenHelper {
 
         long newRowId = db.insert(TABLE_EMPLOYEE, null, values);
         db.close();
-        return newRowId; // returns -1 if insertion failed
+        return newRowId; // returns -1 if failed
     }
 
-    // Step 3: Retrieve all employee records using Cursor
+    // Step 3: Read all employee records using Cursor
     public List<String> getAllEmployees() {
         List<String> employeeList = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
@@ -230,7 +227,7 @@ public class EmployeeDBHelper extends SQLiteOpenHelper {
         return rowsAffected;
     }
 
-    // Step 5: Delete an employee record by ID
+    // Step 5: Delete an employee by ID
     public int deleteEmployee(int empId) {
         SQLiteDatabase db = this.getWritableDatabase();
         int rowsDeleted = db.delete(
@@ -244,11 +241,11 @@ public class EmployeeDBHelper extends SQLiteOpenHelper {
 }
 ```
 
-#### Step 6: Invoke CRUD Operations inside `MainActivity`
+#### Step 6: Call These Methods Inside `MainActivity`
 ```java
 EmployeeDBHelper dbHelper = new EmployeeDBHelper(this);
 long rowId = dbHelper.insertEmployee("Aarav Patel");     // Insert
-List<String> list = dbHelper.getAllEmployees();          // Query via Cursor
+List<String> list = dbHelper.getAllEmployees();          // Read via Cursor
 dbHelper.updateEmployee((int) rowId, "Aarav K. Patel");  // Update
 dbHelper.deleteEmployee((int) rowId);                    // Delete
 ```
@@ -256,24 +253,16 @@ dbHelper.deleteEmployee((int) rowId);                    // Delete
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Zero Administration:** No external database server, installation, or DBA setup required.
-  - **ACID Compliant & Reliable:** Supports atomic commits and rollbacks even during unexpected power loss.
-  - **Private & Secure by Default:** Stored inside the app sandbox, preventing unauthorized external access.
-- **Disadvantages:**
-  - **Main Thread Blocking (ANR Risk):** Large bulk writes or complex joins on the UI thread freeze the app; must be run on background threads or via Jetpack **Room**.
-  - **Boilerplate Code:** Raw `Cursor` mapping requires manual column indexing and resource cleanup.
-- **Applications:** Offline-first apps (notes, expense trackers, fitness logs, WhatsApp local message cache, contact directories).
+- **Advantages:** Built into Android (zero setup), fast offline SQL queries, safe atomic saves (won't corrupt mid-save), and keeps app data private.
+- **Disadvantages:** Running giant queries on the main UI screen thread freezes the app (ANR); writing manual `Cursor` loops takes more code unless using Jetpack **Room**.
+- **Applications:** Offline notes, student attendance apps, local expense trackers, WhatsApp local message storage.
 
 ---
 
 ### 6. Exam Memory Hook
-- **4 Core Pillars:** `SQLiteOpenHelper` (schema lifecycle) -> `SQLiteDatabase` (engine) -> `ContentValues` (write key–value bag) -> `Cursor` (read pointer).
-- **Cursor Loop Pattern:** Always check `if (cursor.moveToFirst())` followed by a `do { ... } while (cursor.moveToNext());` loop, then call `cursor.close()`.
-- **Safe Queries:** Always pass `?` selection placeholders (`COL_EMP_ID + " = ?"`, `new String[]{id}`) instead of concatenating strings to avoid SQL injection.
-- **Database Upgrade Rule:** Increment `DATABASE_VERSION` whenever table columns change so Android invokes `onUpgrade()`.
-""",
+- **4 Core Classes:** `SQLiteOpenHelper` (create/upgrade) -> `SQLiteDatabase` (run queries) -> `ContentValues` (save values safely) -> `Cursor` (read rows back).
+- **Cursor Loop Pattern:** `if (cursor.moveToFirst()) { do { ... } while (cursor.moveToNext()); cursor.close(); }`.
+- **Safe Condition Rule:** Always pass `COL_EMP_ID + " = ?"` with `new String[]{id}` to prevent SQL errors/injection!""",
         "examTip": "SQLite appeared 3 times across just 2 papers! Memorize `SQLiteOpenHelper` (`onCreate`, `onUpgrade`), `ContentValues.put()`, and the `Cursor` `moveToFirst()` / `moveToNext()` loop.",
     },
     {
@@ -287,52 +276,47 @@ dbHelper.deleteEmployee((int) rowId);                    // Delete
             ("Summer 2026", "Q.1 (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-An **Activity** (`android.app.Activity`) is a fundamental Android application component that provides a **single, focused interactive screen** with a user interface (such as a Login screen, Inbox list, or Payment checkout page). In real-life terms, if an Android app is a college building, each Activity is a dedicated room—and as the user navigates across screens (e.g., `HomeActivity -> ProductActivity -> PaymentActivity`), Android manages Activity transitions using a **back stack** and **7 lifecycle callback methods**.
+An **Activity** (`android.app.Activity`) is **one single visible screen** in an Android app where the user sees buttons, text, and interacts (for example, a Login screen, Home feed, or Payment page). Just like separate rooms in a college building, an app usually has many Activities (`HomeActivity -> ProductActivity -> PaymentActivity`), and Android controls opening, pausing, hiding, and closing them using **7 lifecycle callback methods**.
 
 ---
 
 ### 2. Detailed Explanation
 
-As users open, switch away from, rotate, or close screens, Android invokes specific **lifecycle callback hooks** so the app can initialize UI, pause heavy tasks, save unsaved edits, and release system resources cleanly.
+Whenever a user opens an app, gets a phone call, switches to WhatsApp, or rotates the screen, Android runs specific **lifecycle methods** automatically so your app doesn't lose data or waste battery:
 
-#### The 7 Core Lifecycle Callback Methods
+#### The 7 Lifecycle Methods in Order
 1. **`onCreate(Bundle savedInstanceState)`:**
-   - Called once when the Activity is first instantiated by the OS.
-   - Used for one-time initialization: binding XML UI via `setContentView(R.layout.activity_main)`, finding views, setting click listeners, and restoring transient state from `savedInstanceState`.
+   - Runs once when the screen is first created. Used to load the XML design (`setContentView()`), link buttons (`findViewById`), and restore saved form text.
 2. **`onStart()`:**
-   - Invoked right after `onCreate()` (or after `onRestart()`). Makes the Activity **visible** to the user on screen, though not yet interactive.
-   - Ideal for registering UI-linked BroadcastReceivers or preparing animations.
+   - Runs right after `onCreate()` (or after `onRestart()`). Makes the screen **visible** on the display, though the user cannot tap buttons just yet.
 3. **`onResume()`:**
-   - Places the Activity at the top of the foreground stack so it gains **focus and user interactivity**.
-   - Remains in the **Resumed (Running)** state until another window (incoming call, notification dialog, or new Activity) takes focus.
-   - Start camera previews, sensors, or media playback here.
+   - Brings the screen to the **very front** so it is fully active and ready for user taps! Stays here until another popup or app takes focus. Start cameras, sensors, or music here.
 4. **`onPause()`:**
-   - First signal that the user is leaving the Activity (e.g., a transparent permission dialog pops up, leaving the Activity **partially visible**).
-   - **Lightweight & fast work only:** pause video/animations, commit quick edits, release camera/GPS sensors so the incoming screen opens smoothly.
+   - First warning that the user is leaving (for instance, a small permission popup covers half the screen, leaving your screen **partly visible**).
+   - **Must stay super fast:** pause animations/video and release sensors so the new popup opens smoothly.
 5. **`onStop()`:**
-   - Called when the Activity becomes **completely invisible** (e.g., user opened another full-screen Activity or pressed the Home button).
-   - Release heavy resources (network connections, database cursors) and persist unsaved drafts permanently.
+   - Runs when your screen is **completely hidden** (e.g., user pressed Home or opened another full-screen app).
+   - Good place for heavier cleanup: save drafts to the database and release network handles.
 6. **`onRestart()`:**
-   - Triggered ONLY when an Activity that was stopped in the background (`onStop`) is brought back to the foreground (`onRestart() -> onStart() -> onResume()`).
+   - Runs **only** when a hidden (`onStop`) screen comes back to the front (`onRestart() -> onStart() -> onResume()`).
 7. **`onDestroy()`:**
-   - Final callback before the Activity is removed from memory—either because the user pressed **Back** (`finish()`) or because Android changed configuration (e.g., screen rotation) or reclaimed RAM. Clean up threads and listeners here.
+   - Final cleanup method before Android throws the screen out of RAM (either user pressed **Back**, `finish()` ran, or screen rotated).
 
-#### Callback Comparison Summary
-| Callback | Visibility State | User Interactive? | Primary Purpose |
-| :--- | :--- | :--- | :--- |
-| `onCreate()` | Not yet visible | No | Inflate layout XML, initialize variables, restore `Bundle` |
-| `onStart()` | Becoming visible | No | Register lightweight UI observers |
-| `onResume()` | Fully visible (Foreground) | **Yes** | Start sensors, camera preview, live updates |
-| `onPause()` | Partially visible | No | Pause animations/audio, save fast transient edits |
-| `onStop()` | Hidden (Background) | No | Release heavy memory/DB/network objects |
-| `onRestart()` | Hidden -> Visible | No | Refresh stale data before re-entering `onStart()` |
-| `onDestroy()` | Destroyed / Terminated | No | Final thread shutdown and memory cleanup |
+#### Quick Lifecycle Table
+| Method | Can User See Screen? | Can User Tap It? | What Should Code Do Here? |
+|---|---|---|---|
+| `onCreate()` | Not yet | No | Load XML layout, find views, restore `Bundle` |
+| `onStart()` | Becoming visible | No | Get UI ready before user interacts |
+| `onResume()` | **Yes (Full Front)** | **Yes** | Start music, animations, camera preview |
+| `onPause()` | Partly visible | No | Pause video/timers quickly |
+| `onStop()` | **Hidden (Background)** | No | Save permanent data & close heavy connections |
+| `onRestart()` | Hidden -> Coming back | No | Refresh data before returning to `onStart()` |
+| `onDestroy()` | Closing / Removed | No | Final cleanup of threads & listeners |
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Lifecycle Block Diagram
 
-#### Complete Android Activity Lifecycle Flowchart
 ```text
                         [ Activity Launched ]
                                   |
@@ -353,35 +337,35 @@ As users open, switch away from, rotate, or close screens, Android invokes speci
        |                          |                            ^
        |                          v                            |
        |               [ Activity Running ]                    |
-       |              (Foreground & Interactive)               |
+       |              (Visible & User Tapping)                 |
        |                          |                            |
-       |         Another Activity / Dialog takes focus         |
+       |         Another popup/screen takes focus              |
        |                          v                            |
        |                   +-------------+                     |
-       |   User returns    |  onPause()  |                     |
+       |   User comes back |  onPause()  |                     |
        +-------------------+------+------+                     |
-     (if still partially          |                            |
-      visible)       Activity no longer visible                |
+     (if still partly             |                            |
+      visible)       Screen completely hidden                  |
                                   v                            |
-                           +-------------+  User navigates     |
-                           |  onStop()   |  back to Activity --+
+                           +-------------+  User returns to    |
+                           |  onStop()   |  this screen -------+
                            +------+------+
                                   |
-             Activity finished or OS reclaims memory
+             Back button pressed or OS frees RAM
                                   v
                            +-------------+
                            | onDestroy() |
                            +------+------+
                                   |
                                   v
-                       [ Activity Shut Down ]
+                       [ Activity Closed ]
 ```
 
 ---
 
 ### 4. Step-by-Step Worked Example (`MainActivity.java`)
 
-Consider an exam-note editor Activity that logs each lifecycle transition and safely preserves unsaved notes when minimized or rotated:
+A note-writing screen logging every step and saving the typed note safely if the phone rotates:
 
 ```java
 package com.example.lifecycle;
@@ -404,42 +388,41 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         etNote = findViewById(R.id.etNote);
 
-        // Restore text if Activity was recreated (e.g., screen rotation)
+        // Bring back typed note if screen rotated
         if (savedInstanceState != null) {
             etNote.setText(savedInstanceState.getString(KEY_DRAFT, ""));
         }
-        Log.d(TAG, "onCreate invoked");
+        Log.d(TAG, "onCreate ran");
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        Log.d(TAG, "onStart invoked — UI becoming visible");
+        Log.d(TAG, "onStart ran — Screen visible");
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        Log.d(TAG, "onResume invoked — Activity interactive");
+        Log.d(TAG, "onResume ran — User can tap now");
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        Log.d(TAG, "onPause invoked — Pause timers/animations");
+        Log.d(TAG, "onPause ran — Pause timers/music");
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        // Save permanent data to SharedPreferences / DB here
-        Log.d(TAG, "onStop invoked — Activity hidden in background");
+        Log.d(TAG, "onStop ran — Screen hidden, save heavy work");
     }
 
     @Override
     protected void onRestart() {
         super.onRestart();
-        Log.d(TAG, "onRestart invoked — Returning from stopped state");
+        Log.d(TAG, "onRestart ran — Coming back from background");
     }
 
     @Override
@@ -451,38 +434,31 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        Log.d(TAG, "onDestroy invoked — Cleanup complete");
+        Log.d(TAG, "onDestroy ran — Screen removed");
     }
 }
 ```
 
-**Observed Log Sequence when Opening -> Pressing Home -> Reopening -> Pressing Back:**
-1. Open App: `onCreate() -> onStart() -> onResume()`
-2. Press Home: `onPause() -> onStop()`
-3. Reopen from Recents: `onRestart() -> onStart() -> onResume()`
-4. Press Back Button: `onPause() -> onStop() -> onDestroy()`
+**What Prints in Logcat:**
+1. Open App: `onCreate -> onStart -> onResume`
+2. Press Home: `onPause -> onStop`
+3. Reopen App: `onRestart -> onStart -> onResume`
+4. Press Back: `onPause -> onStop -> onDestroy`
 
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Predictable Memory Management:** Allows Android OS to reclaim RAM cleanly from background screens without corrupting user data.
-  - **Seamless Multitasking:** Users can jump from WhatsApp to a Phone Call and return smoothly without losing scroll position or form drafts.
-  - **Decoupled Navigation:** Any app can launch an exposed Activity from another app via Intents.
-- **Disadvantages:**
-  - **Configuration Change Destruction:** Rotating the phone destroys and recreates the Activity (`onDestroy -> onCreate`), requiring `onSaveInstanceState` or `ViewModel` to avoid data loss.
-- **Applications:** Every interactive mobile screen—Login pages, Shopping Carts, Music Player UIs, Settings screens, and Video Editors.
+- **Advantages:** Saves phone battery cleanly when hidden, prevents freezes during phone calls, and remembers your place when switching apps.
+- **Disadvantages:** Rotating the phone destroys and rebuilds the screen (`onDestroy -> onCreate`), so developers must save typed input via `onSaveInstanceState` or `ViewModel`.
+- **Applications:** Every visible mobile page—Login screen, Chat screen, Checkout screen, Settings screen.
 
 ---
 
 ### 6. Exam Memory Hook
-- **Exact 7-Method Order:** `onCreate` -> `onStart` -> `onResume` -> (`onPause` -> `onStop` -> [`onRestart` -> `onStart`]) -> `onDestroy`.
-- **Symmetrical Pairs:** Think in pairs—**Entire Lifetime** (`onCreate` / `onDestroy`), **Visible Lifetime** (`onStart` / `onStop`), **Foreground Lifetime** (`onResume` / `onPause`).
-- **Rule of Thumb:** Heavy cleanup and DB saves belong in `onStop()`, never heavy I/O inside `onPause()`.
-- **Mandatory Super Call:** Always call `super.onXxx()` inside every overridden lifecycle method or Android throws `SuperNotCalledException`.
-""",
-        "examTip": "Draw the exact **7-callback lifecycle flowchart** including the **`onRestart()` loop** from `onStop()` back to `onStart()`, and explain when `onPause()` vs `onStop()` fires.",
+- **7 Methods in Order:** `onCreate` -> `onStart` -> `onResume` -> (`onPause` -> `onStop` -> [`onRestart` -> `onStart`]) -> `onDestroy`.
+- **Easy Pair Trick:** **Start / Stop** (visibility), **Resume / Pause** (user tapping), **Create / Destroy** (full screen life).
+- **Mandatory Super Rule:** Always write `super.onXxx()` on the first line of every lifecycle method!""",
+        "examTip": "Draw the **7-method flowchart** including the **`onRestart()` loop** from `onStop()` back to `onStart()`, and clearly distinguish `onPause()` vs `onStop()`.",
     },
     {
         "id": "mad-03",
@@ -495,56 +471,50 @@ public class MainActivity extends AppCompatActivity {
             ("Summer 2026", "Q.2 (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-A **Layout** in Android (`android.view.ViewGroup`) is an invisible structural container that defines the visual architecture and geometric positioning of interactive UI widgets (**Views** such as `TextView`, `EditText`, and `Button`) on the screen. Just as a **house blueprint** organizes furniture and rooms inside fixed walls, an Android XML layout inside `res/layout/` determines how components arrange, align, resize, and adapt across screen sizes.
+A **Layout** (`android.view.ViewGroup`) is an invisible box/container that controls **where buttons, text, and images sit on the screen**. Just like a **house floor plan** decides where beds and tables go inside rooms, Android XML layouts inside `res/layout/` arrange visual UI widgets neatly across different phone sizes.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Major Layout Types Supported by Android
-1. **`LinearLayout`:** Aligns child views sequentially in a single direction—either **horizontally** (row) or **vertically** (column).
-2. **`RelativeLayout`:** Positions child views relative to **sibling views** (e.g., below a TextView) or relative to the **parent container edges** (e.g., aligned to bottom).
-3. **`ConstraintLayout`:** Modern default layout connecting each widget with directional constraints, chains, and guidelines—keeping a **flat view hierarchy** for fast rendering.
-4. **`FrameLayout`:** Simple single-frame placeholder designed to stack child views on top of each other (ideal for Fragment hosts or image badge overlays).
-5. **`TableLayout`:** Organizes children into structured rows (`TableRow`) and aligned columns without visible grid borders.
-6. **`ScrollView` & `HorizontalScrollView`:** Single-child scrollable container allowing users to scroll vertically or horizontally through tall forms.
-7. **`GridLayout`:** Places views in a flexible rectangular matrix supporting row/column spanning.
+#### Common Layouts Supported by Android
+1. **`LinearLayout`:** Lines items up cleanly in **one direction**—either side-by-side in a horizontal row, or stacked top-to-bottom in a vertical column.
+2. **`RelativeLayout`:** Places items **relative to other items** (like *"below Title"* or *"to the right of Photo"*) or stuck to parent walls (*"align bottom"*).
+3. **`ConstraintLayout`:** Modern default layout connecting every widget with stretchable links/constraints without nesting boxes inside boxes.
+4. **`FrameLayout`:** Stacks items right on top of each other (used for Fragment containers or floating badges on photos).
+5. **`TableLayout`:** Organizes items neatly in spreadsheet-like rows (`TableRow`) and columns.
+6. **`ScrollView` / `HorizontalScrollView`:** Wraps a tall form so users can swipe up/down without cutting off fields.
+7. **`GridLayout`:** Arranges widgets cleanly in a multi-row, multi-column grid.
 
-#### Deep Dive: `LinearLayout` and Key Properties
-- **`android:orientation`:** Mandatory structural attribute accepting `"vertical"` (top-to-bottom stack) or `"horizontal"` (left-to-right row).
-- **`android:layout_weight`:** Assigns proportional importance to children along the orientation axis so space is divided cleanly (usually paired with `0dp` width or height).
-- **`android:weightSum`:** Sets total weight cap on the parent `LinearLayout` (e.g., `weightSum="10"` with child weight `5` takes 50% space).
-- **`android:gravity` vs. `android:layout_gravity`:** `gravity` aligns the **content inside** the View/container (`center`), whereas `layout_gravity` aligns the **View itself** inside its parent `LinearLayout`.
+#### Deep Dive: `LinearLayout` (4 Important XML Properties)
+- **`android:orientation`:** Decides direction (`"vertical"` = stacked column, `"horizontal"` = side-by-side row).
+- **`android:layout_weight`:** Shares leftover width or height by ratio (usually paired with `0dp` width or height so buttons split space 50/50 cleanly).
+- **`android:weightSum`:** Sets the maximum weight cap on the parent container (e.g., `weightSum="2"`).
+- **`android:gravity` vs. `android:layout_gravity`:** `gravity` centers text **inside** a widget; `layout_gravity` moves the **whole widget itself** inside its parent box!
 
-#### Deep Dive: `RelativeLayout` and Key Properties
-- **Relative to Sibling Views:**
-  - `android:layout_below="@id/tvTitle"` / `android:layout_above="@id/btnSubmit"`
-  - `android:layout_toEndOf="@id/imgAvatar"` / `android:layout_toStartOf="@id/btnEdit"`
-- **Relative to Parent Container:**
-  - `android:layout_alignParentTop="true"` / `android:layout_alignParentBottom="true"`
-  - `android:layout_centerInParent="true"` / `android:layout_centerHorizontal="true"`
-- **Alignment with Sibling Edges:** `android:layout_alignBaseline`, `android:layout_alignStart`.
+#### Deep Dive: `RelativeLayout` (4 Important XML Properties)
+- **`android:layout_below="@id/tvUsername"` / `layout_above`:** Places a view directly below or above another view.
+- **`android:layout_toEndOf="@id/ivProfile"` / `layout_toStartOf`:** Places a view to the right or left of another view.
+- **`android:layout_alignParentBottom="true"` / `alignParentTop`:** Pins a widget to the bottom or top edge of the screen.
+- **`android:layout_centerInParent="true"` / `centerHorizontal`:** Centers a widget cleanly in the screen middle.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Layout Comparison Table
 
-#### Comparison of Core Android Layouts
-| Feature | `LinearLayout` | `RelativeLayout` | `ConstraintLayout` | `FrameLayout` |
-| :--- | :--- | :--- | :--- | :--- |
-| **Arrangement Style** | Single row or column | Relative to siblings/parent | Flexible constraint graph | Stacked (Z-axis overlay) |
-| **Nesting Required?** | High (for 2D grids) | Moderate | **Flat (No nesting)** | Only holds 1 main view well |
-| **Responsive Split** | `android:layout_weight` | Margins & parent align | Percentage bias & chains | Fixed `layout_gravity` |
-| **Best Use Case** | Simple forms, button bars | Headers, cards with floating buttons | Complex responsive screens | Fragments, video overlays |
+| Layout Name | How Items Line Up | Best Used For |
+|---|---|---|
+| **`LinearLayout`** | 1 vertical column OR 1 horizontal row | Simple forms, equal-width button bars |
+| **`RelativeLayout`** | Next to sibling IDs or parent screen walls | Profile headers + bottom-pinned buttons |
+| **`ConstraintLayout`** | Connected by flexible links (no nesting) | Complex screens staying fast to draw |
+| **`FrameLayout`** | Layered on top of each other | Fragments, floating text over images |
+| **`TableLayout`** | Neat rows (`TableRow`) and columns | Calculators, summary scoreboards |
 
 ---
 
 ### 4. Step-by-Step Worked Examples (XML)
 
-#### Example A: `LinearLayout` with Equal-Width Weighted Action Buttons
-1. Set parent `orientation="vertical"` for the card and embed a horizontal `LinearLayout` row.
-2. Set `android:layout_width="0dp"` and equal `android:layout_weight="1"` on both buttons so each spans exactly 50% width on any phone size.
-
+#### Example A: `LinearLayout` Login Form + 50/50 Button Bar
 ```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -568,6 +538,7 @@ A **Layout** in Android (`android.view.ViewGroup`) is an invisible structural co
         android:hint="Enter Full Name"
         android:inputType="textPersonName" />
 
+    <!-- Nested Horizontal row sharing 50/50 space via layout_weight -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -593,7 +564,7 @@ A **Layout** in Android (`android.view.ViewGroup`) is an invisible structural co
 </LinearLayout>
 ```
 
-#### Example B: `RelativeLayout` Header Card with Bottom-Aligned Footer Button
+#### Example B: `RelativeLayout` Header Card + Bottom Logout Button
 ```xml
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -638,24 +609,18 @@ A **Layout** in Android (`android.view.ViewGroup`) is an invisible structural co
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **`LinearLayout`:** Extremely intuitive for lists, toolbars, and simple login/registration forms; `layout_weight` creates proportional spacing cleanly.
-  - **`RelativeLayout`:** Eliminates unnecessary nested containers, positioning avatars beside text and footers at bottom edges cleanly.
-- **Disadvantages:**
-  - Deeply nested `LinearLayout`s with weights trigger double measurement passes (`O(2^n)` slow UI rendering).
-  - `RelativeLayout` has two measure passes per layout cycle and can throw circular-dependency exceptions if sibling IDs reference each other cyclically.
-- **Applications:** Navigation drawers, profile headers, equal-width button bars, login screens, and Fragment host containers.
+- **Advantages:** `LinearLayout` is super quick for simple vertical forms and proportional button rows; `RelativeLayout` avoids extra nested boxes by placing items directly beside photos or stuck to bottom walls.
+- **Disadvantages:** Putting too many nested weighted `LinearLayout`s slows down screen drawing; `RelativeLayout` crashes if two views try to reference each other in a loop.
+- **Applications:** Registration pages, profile cards, navigation drawers, equal-split buttons.
 
 ---
 
 ### 6. Exam Memory Hook
-- **Weight Formula Trick:** Whenever setting `android:layout_weight="1"` horizontally, set `android:layout_width="0dp"` (or `layout_height="0dp"` vertically) for exact proportional division.
-- **4 `LinearLayout` Properties:** `orientation`, `layout_weight`, `weightSum`, `gravity`/`layout_gravity`.
-- **4 `RelativeLayout` Properties:** `layout_below`, `layout_toEndOf`, `layout_alignParentBottom`, `layout_centerInParent`.
-- **ViewGroup Role:** Every layout subclasses `ViewGroup`, forming the parent nodes of Android's View Hierarchy tree.
-""",
-        "examTip": "List at least 5 layout types, write **4 explicit XML attributes** (`android:orientation`, `layout_weight`, `layout_below`, `layout_alignParentBottom`), and show clean XML snippets.",
+- **Weight Trick:** When sharing width horizontally with `layout_weight="1"`, set `layout_width="0dp"`!
+- **4 `LinearLayout` Words:** `orientation`, `layout_weight`, `weightSum`, `gravity`/`layout_gravity`.
+- **4 `RelativeLayout` Words:** `layout_below`, `layout_toEndOf`, `layout_alignParentBottom`, `layout_centerInParent`.
+- Every Layout inherits from **`ViewGroup`**.""",
+        "examTip": "Name 5+ layout types, highlight **4 exact XML properties** (`orientation`, `layout_weight`, `layout_below`, `layout_alignParentBottom`), and write clean XML snippets.",
     },
     {
         "id": "mad-04",
@@ -668,54 +633,51 @@ A **Layout** in Android (`android.view.ViewGroup`) is an invisible structural co
             ("Summer 2026", "Q.5 (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-An **Intent** (`android.content.Intent`) is an asynchronous messaging object used to request an action from another Android application component (`Activity`, `Service`, or `BroadcastReceiver`) and transfer data payloads via Extras. In real-life terms, an **Intent acts like a restaurant waiter** carrying an order from your table (`MainActivity`) to the kitchen (`TargetActivity`), whereas a **BroadcastReceiver** (`android.content.BroadcastReceiver`) acts like a **school announcement loudspeaker**, passively listening for system-wide or app-specific event announcements (`onReceive()`).
+An **Intent** (`android.content.Intent`) is a **message object** in Android used to ask another app component (`Activity`, `Service`, or `BroadcastReceiver`) to perform an action and carry data along with it. Think of an **Intent as a restaurant waiter** carrying an order from one screen to another, while a **BroadcastReceiver** acts like a **school announcement speaker**, listening automatically whenever Android or an app announces an event (`onReceive()`).
 
 ---
 
 ### 2. Detailed Explanation
 
 #### Types of Intents in Android
-1. **Explicit Intent:**
-   - Explicitly names the **exact target class** (`SecondActivity.class`) or package name to launch.
-   - Used internally within the same app where component class names are known at compile time (e.g., Login screen -> Dashboard, passing `"username"` via `putExtra()`).
-2. **Implicit Intent:**
-   - Does **not** specify a target class name; instead declares a general **Action** (e.g., `Intent.ACTION_VIEW`, `Intent.ACTION_SEND`, `Intent.ACTION_DIAL`) and optional **Data URI**.
-   - Android's OS resolver inspects `<intent-filter>` tags across all installed apps' `AndroidManifest.xml` files and opens the matching app (or shows an App Chooser).
-3. **Broadcast Intent Types (Sent via `BroadcastReceiver`):**
-   - **Normal Broadcast (`sendBroadcast()`):** Asynchronous event delivered simultaneously to all matching receivers in unspecified order.
-   - **Ordered Broadcast (`sendOrderedBroadcast()`):** Delivered sequentially one receiver at a time according to `android:priority`, allowing high-priority receivers to modify data or abort propagation.
+1. **Explicit Intent (Exact Target Named):**
+   - Names the **exact target class** (`DashboardActivity.class`) to open.
+   - Used inside your **own app** when you already know the exact screen class name (e.g., jumping from Login to Dashboard and sending `"user_name"` via `putExtra()`).
+2. **Implicit Intent (Just Describe the Job):**
+   - Does **not** name a class; instead states a general **Action** (like `Intent.ACTION_VIEW`, `Intent.ACTION_SEND`, `Intent.ACTION_DIAL`) plus data like a website link.
+   - Android checks `<intent-filter>` tags across installed apps and opens the matching app (or asks the user: *"Open with Chrome or Firefox?"*).
+3. **Broadcast Intent Types (Used with `BroadcastReceiver`):**
+   - **Normal Broadcast (`sendBroadcast()`):** Sent out to all listening apps at the same time in any order.
+   - **Ordered Broadcast (`sendOrderedBroadcast()`):** Delivered one receiver at a time by `android:priority`, letting higher-priority apps stop or edit the broadcast.
 
-#### How Intents & Broadcast Receivers Work Together
-1. **Event Creation:** The Android OS (e.g., `ACTION_AIRPLANE_MODE_CHANGED`, `BATTERY_LOW`, `SMS_RECEIVED`) or an app constructs an `Intent` carrying an Action string and optional extras.
-2. **Broadcast Dispatch:** The sender calls `sendBroadcast(intent)` to publish the event across the Android message bus.
-3. **Registration & Filtering (`IntentFilter`):** Receivers subscribe to specific Action strings either:
-   - **Statically (Manifest-declared):** `<receiver>` + `<intent-filter>` inside `AndroidManifest.xml` (wakes app for allowed actions like `BOOT_COMPLETED`).
-   - **Dynamically (Context-registered):** Calling `registerReceiver(receiver, filter)` inside `onStart()`/`onResume()` and unregistering in `onStop()`/`onDestroy()` (mandatory for most implicit system broadcasts since Android 8.0 Oreo API 26).
-4. **Execution (`onReceive()`):** When the Intent matches the filter, Android invokes `onReceive(Context, Intent)` on the main thread (must finish within ~10 seconds to prevent ANR).
+#### How Intents & Broadcast Receivers Work Together (4 Steps)
+1. **Event Happens:** Either the Android OS (e.g., Low Battery, Airplane Mode toggled, SMS arrived) or your app creates an `Intent` with a named Action string.
+2. **Send Announcement:** The sender calls `sendBroadcast(intent)`.
+3. **Match Filter (`IntentFilter`):** Receivers subscribe using an `IntentFilter`—either written inside `AndroidManifest.xml` OR registered dynamically in Java using `registerReceiver(receiver, filter)` (required by Android 8.0+ for most system broadcasts).
+4. **React Immediately (`onReceive()`):** When the action name matches, Android calls `onReceive(Context, Intent)` automatically!
 
 #### Explicit vs. Implicit Intent Comparison
-| Parameter | Explicit Intent | Implicit Intent |
-| :--- | :--- | :--- |
-| **Target Specified?** | Yes (`TargetActivity.class`) | No (resolved dynamically via `Action` + `Data`) |
-| **Primary Scope** | Within the same application | Across different installed applications |
-| **Role of `<intent-filter>`** | Not required | Required on receiver/target Activity to advertise capability |
-| **Typical Example** | `new Intent(this, HomeActivity.class)` | Open URL in browser (`Intent.ACTION_VIEW`) |
+| Point | Explicit Intent | Implicit Intent |
+|---|---|---|
+| **Target Screen Named?** | **Yes** (`DashboardActivity.class`) | **No** (just names an Action like `ACTION_VIEW`) |
+| **Usually Used Where?** | Jumping between screens inside **your own app** | Calling **other apps** (Browser, Maps, Dialer) |
+| **Needs `<intent-filter>`?** | Not needed | Yes (target app declares it can handle that Action) |
+| **Quick Code** | `new Intent(this, HomeActivity.class)` | `new Intent(Intent.ACTION_VIEW, Uri.parse(...))` |
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Broadcast Event Flow Diagram
 
-#### Broadcast Event Lifecycle Flow
 ```text
-[Sender App / Android OS]
-  Intent i = new Intent("com.example.ORDER_DELIVERED");
-  i.putExtra("orderId", 1042);
+[Sender App or Android OS]
+  Intent i = new Intent("com.example.ACTION_ORDER_SHIPPED");
+  i.putExtra("order_id", "#ORD-708");
   sendBroadcast(i);
            |
            v
 +-----------------------------------+
-| Android Broadcast Dispatcher      |
-| Matches Action against IntentFilter|
+| Android Broadcast System          |
+| Checks matching IntentFilters     |
 +----------------+------------------+
                  |
       +----------+----------+
@@ -733,26 +695,19 @@ An **Intent** (`android.content.Intent`) is an asynchronous messaging object use
 
 #### Part A: Explicit & Implicit Intents (`MainActivity.java`)
 ```java
-// 1. Explicit Intent: Navigate internally with Extras
+// 1. Explicit Intent: Move to Dashboard screen & pass name
 Intent explicitIntent = new Intent(MainActivity.this, DashboardActivity.class);
 explicitIntent.putExtra("user_name", "Riya Shah");
 startActivity(explicitIntent);
 
-// 2. Implicit Intent: Open website using any installed Browser
+// 2. Implicit Intent: Ask Android to open a web link in a Browser
 Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.gtu.ac.in"));
 startActivity(webIntent);
 ```
 
-#### Part B: Broadcasting & Receiving a Custom + System Event
-**Step 1: Create `OrderStatusReceiver.java` extending `BroadcastReceiver`**
+#### Part B: Sending & Receiving a Broadcast Event
+**Step 1: Create `OrderStatusReceiver.java`**
 ```java
-package com.example.notifydemo;
-
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.widget.Toast;
-
 public class OrderStatusReceiver extends BroadcastReceiver {
     public static final String ACTION_ORDER_SHIPPED = "com.example.ACTION_ORDER_SHIPPED";
 
@@ -766,7 +721,7 @@ public class OrderStatusReceiver extends BroadcastReceiver {
 }
 ```
 
-**Step 2: Register Dynamically & Send Broadcast in `MainActivity.java`**
+**Step 2: Register, Send, and Unregister Safely inside `MainActivity.java`**
 ```java
 private OrderStatusReceiver receiver = new OrderStatusReceiver();
 
@@ -774,14 +729,12 @@ private OrderStatusReceiver receiver = new OrderStatusReceiver();
 protected void onStart() {
     super.onStart();
     IntentFilter filter = new IntentFilter(OrderStatusReceiver.ACTION_ORDER_SHIPPED);
-    // Android 13+ (API 33) requires explicit export flag for dynamic receivers
     registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
 }
 
-// Triggered on button click:
 public void notifyOrderShipped() {
     Intent broadcastIntent = new Intent(OrderStatusReceiver.ACTION_ORDER_SHIPPED);
-    broadcastIntent.setPackage(getPackageName()); // restricts delivery within app
+    broadcastIntent.setPackage(getPackageName());
     broadcastIntent.putExtra("order_id", "#ORD-708");
     sendBroadcast(broadcastIntent);
 }
@@ -789,30 +742,24 @@ public void notifyOrderShipped() {
 @Override
 protected void onStop() {
     super.onStop();
-    unregisterReceiver(receiver); // Prevent memory leaks
+    unregisterReceiver(receiver); // Always unregister to stop memory leaks!
 }
 ```
 
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Loose Coupling:** Apps reuse system functionalities (Camera, Dialer, Email, Maps) without re-implementing them.
-  - **Event-Driven Efficiency:** Apps react immediately to battery changes, incoming SMS (`SMS_RECEIVED`), Wi-Fi connectivity drops, or custom notifications without busy polling.
-- **Disadvantages:**
-  - **Security & Performance Restrictions:** Public broadcasts can leak sensitive extras unless scoped with `setPackage()` / `RECEIVER_NOT_EXPORTED`; API 26+ restricts static manifest broadcasts to preserve battery.
-- **Applications:** Navigation between screens, "Share via WhatsApp/Gmail" sheets, OTP SMS auto-read receivers, offline-sync triggers on `CONNECTIVITY_CHANGE`, alarm schedulers.
+- **Advantages:** Apps share features cleanly (no need to build your own browser or dialer!), and receivers wake up automatically on system events without endless battery-draining loops.
+- **Disadvantages:** Public broadcasts can expose extra data unless locked with `setPackage()` / `RECEIVER_NOT_EXPORTED`; Android 8+ blocks most static manifest broadcasts to save battery.
+- **Applications:** Screen navigation, "Share via WhatsApp" menus, auto-reading OTP SMS, network offline/online detectors.
 
 ---
 
 ### 6. Exam Memory Hook
-- **Explicit vs. Implicit Rule:** **Explicit** = "I know the exact class (`B.class`)"; **Implicit** = "I know the action (`ACTION_VIEW`), Android picks the app".
-- **3-Step Broadcast Pattern:** `sendBroadcast(intent)` -> `IntentFilter` match -> `BroadcastReceiver.onReceive(context, intent)`.
-- **Android 8+ Restriction:** Most implicit broadcasts must be registered **dynamically** with `registerReceiver()` in Java/Kotlin and paired with `unregisterReceiver()`.
-- **Data Passing:** Attach key–value extras using `intent.putExtra(key, value)` and retrieve via `getIntent().getStringExtra(key)`.
-""",
-        "examTip": "Cover **Explicit vs Implicit Intents** with Java code, then show **`sendBroadcast()` -> `IntentFilter` -> `BroadcastReceiver.onReceive()`**.",
+- **Explicit vs Implicit:** **Explicit** = exact class named; **Implicit** = general action (`ACTION_VIEW`), Android chooses app.
+- **3-Step Broadcast Chain:** `sendBroadcast(intent)` -> `IntentFilter` matches -> `BroadcastReceiver.onReceive(context, intent)`.
+- Always call `unregisterReceiver()` in `onStop()`/`onDestroy()`!""",
+        "examTip": "Cover **Explicit vs Implicit Intents** with Java code, then trace **`sendBroadcast()` -> `IntentFilter` -> `BroadcastReceiver.onReceive()`**.",
     },
     {
         "id": "mad-05",
@@ -825,76 +772,73 @@ protected void onStop() {
             ("Summer 2026", "Q.1 (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Android** is an open-source, **Linux-kernel-based mobile operating system** designed primarily for touchscreen smartphones, tablets, wearables (Wear OS), TVs (Android TV), and automotive systems. Initially created by Android Inc. and acquired by Google (commercialized under the **Open Handset Alliance — OHA** in 2007–2008), Android combines a customized Linux kernel, a hardware abstraction layer (HAL), native C/C++ libraries, the **Android Runtime (ART)**, and a Java/Kotlin Application Framework.
+**Android** is a free, open-source mobile operating system built on top of the **Linux kernel**, designed for phones, tablets, smartwatches, TVs, and cars. Created by Android Inc. and backed by Google and the **Open Handset Alliance (OHA)** since 2007–2008, Android runs apps cleanly using the **Android Runtime (ART)** and gives developers complete Java/Kotlin APIs inside the **Android SDK**.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Key Android Platform Features
-1. **Open Source Ecosystem (AOSP):** Published under the permissive Apache 2.0 license, allowing OEMs (Samsung, Xiaomi, Pixel) and developers to inspect, customize, and distribute OS builds freely.
-2. **Multi-Layer Security & Sandboxing:** Every app runs inside its own Linux User ID (UID) and isolated process sandbox, backed by granular runtime permissions (`CAMERA`, `LOCATION`, `SEND_SMS`).
-3. **Rich Connectivity Stack:** Native APIs for 4G/5G cellular telephony, Wi-Fi Direct, Bluetooth / BLE, NFC contactless payments, and USB-OTG.
-4. **Built-in SQLite & Storage Engines:** Embedded ACID-compliant SQLite engine alongside `SharedPreferences` and Scoped File Storage.
-5. **Hardware & Multimedia Support:** Hardware-accelerated 2D/3D graphics (OpenGL ES, Vulkan), Camera2/CameraX APIs, `MediaPlayer`/`ExoPlayer`, GPS location, and motion sensors (accelerometer, gyroscope).
-6. **Adaptive Responsive UI:** Declarative XML and Jetpack Compose layouts automatically scaling across phones, foldables, and tablets using `dp`/`sp` units and density buckets.
-7. **Messaging & Notifications:** Interactive notification channels, SMS/MMS telephony, and Firebase Cloud Messaging push alerts.
-8. **Application Component Architecture:** Four standardized building blocks (`Activity`, `Service`, `BroadcastReceiver`, `ContentProvider`) wired together via `Intent`s.
+#### 8 Key Android Platform Features
+1. **Open Source (`AOSP`):** Phone makers (Samsung, Xiaomi, Google) and developers can view and adapt the OS code freely under the Apache license.
+2. **Strong Security & Private App Space:** Every installed app gets its own private Linux User ID and folder so one app cannot peek into another app's files without permission (`CAMERA`, `LOCATION`).
+3. **Full Network & Wireless Support:** Built-in tools for 4G/5G cellular, Wi-Fi Direct, Bluetooth, NFC tap-to-pay, and USB.
+4. **Built-in SQLite & Storage:** Stores local tables offline with **SQLite**, quick settings with `SharedPreferences`, and media via files.
+5. **Rich Camera, Sound & Sensors:** Ready APIs for Camera, MP3/MP4 video, GPS maps, fingerprint login, and motion sensors.
+6. **Flexible Screens (`dp` / `sp`):** Layouts auto-fit tiny watches, phones, foldables, and giant tablets cleanly.
+7. **Messaging & Rich Notifications:** Handles SMS/MMS, Firebase push alerts, and status-bar notifications.
+8. **4 Standard App Building Blocks:** Apps combine **Activities**, **Services**, **Broadcast Receivers**, and **Content Providers** wired by **Intents**.
 
-#### Android SDK Features & Developer Tools
-1. **Core Class Libraries & Jetpack:** Standardized Java/Kotlin APIs for UI widgets, networking, SQLite, telephony, `WorkManager`, `Room`, and Navigation.
-2. **Android Studio IDE & Layout Editor:** Official IDE featuring drag-and-drop visual XML previews, multi-device density previews, and live code refactoring.
-3. **Android Debug Bridge (`adb`):** Versatile command-line client–server bridge to install `.apk` files, inspect `logcat` logs, copy files, and open device shells.
-4. **Android Virtual Device (AVD) Emulator:** Hardware-accelerated virtual phones mimicking different API levels, RAM sizes, GPS coordinates, and incoming SMS/calls.
-5. **Gradle Build System & R8 Shrinker:** Automates dependency resolution, resource compilation (`R.java`), code minification/obfuscation (`R8`/`ProGuard`), and `.aab` packaging.
-6. **Android Profiler:** Real-time CPU, Memory heap, Network traffic, and Battery telemetry inspector.
+#### 6 Key Android SDK Tools & Features
+1. **Android Studio & Visual Layout Editor:** Drag-and-drop XML screen builder showing live previews across phone sizes and Dark Mode.
+2. **Gradle Build Tool:** Downloads libraries automatically, compiles code, shrinks unused code (`R8`/`ProGuard`), and builds `.apk` / `.aab` packages.
+3. **ADB (`Android Debug Bridge`):** Command-line tool to install apps onto phones, copy files, and watch live `logcat` errors.
+4. **AVD Emulator:** Virtual phone simulator on your PC letting you test Android 10–15, fake GPS locations, and test incoming calls without extra phones.
+5. **Android Jetpack Libraries:** Modern helper kits (`Room`, `WorkManager`, `CameraX`, `Navigation`) that save hours of boilerplate coding.
+6. **Android Profiler:** Live dashboard showing CPU spikes, RAM leaks, network traffic, and battery drain.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Android Versions & 5-Layer Architecture
 
-#### Evolution of Android Versions (Milestones to Modern Releases)
-| Version Name | Version Number | API Level | Key Milestone Features |
-| :--- | :--- | :--- | :--- |
-| **Cupcake** | Android 1.5 | API 3 | First named dessert release; on-screen soft keyboard & widgets |
-| **KitKat** | Android 4.4 | API 19 | Immersive mode, experimental ART runtime, lower RAM support |
-| **Oreo** | Android 8.0 | API 26 | Mandatory `NotificationChannel`, background execution limits, PIP |
-| **Android 10** | Android 10.0 | API 29 | System-wide Dark Theme, Scoped Storage, gesture navigation |
-| **Android 13 (Tiramisu)** | Android 13.0 | API 33 | Runtime `POST_NOTIFICATIONS` permission, per-app language settings |
-| **Android 14 (Upside Down Cake)** | Android 14.0 | API 34 | Stronger background/foreground service declarations, partial photo access |
-| **Android 15 (Vanilla Ice Cream)** | Android 15.0 | API 35 | Edge-to-edge UI enforcement, Private Space, improved foreground limits |
+| Release Name | Version | API Level | Famous Milestone Feature |
+|---|---|---|---|
+| **Cupcake** | Android 1.5 | API 3 | First dessert name; on-screen keyboard & widgets |
+| **KitKat** | Android 4.4 | API 19 | Early ART runtime & smooth running on low-RAM phones |
+| **Oreo** | Android 8.0 | API 26 | Mandatory `NotificationChannel` & background battery limits |
+| **Android 10** | Android 10.0 | API 29 | System-wide Dark Mode & swipe gesture navigation |
+| **Android 13 (Tiramisu)** | Android 13.0 | API 33 | User permission prompt needed for notifications (`POST_NOTIFICATIONS`) |
+| **Android 14** | Android 14.0 | API 34 | Stronger background/foreground service declarations |
+| **Android 15** | Android 15.0 | API 35 | Edge-to-edge full-screen look & Private Space lock |
 
-#### 5-Layer Android OS Stack Diagram
+#### 5-Layer Android Stack (Top to Bottom)
 ```text
-+-----------------------------------------------------------------------+
-|  5. System & User Applications (Dialer, Camera, WhatsApp, Custom Apps)|
-+-----------------------------------------------------------------------+
-|  4. Java / Kotlin API Framework (ActivityMgr, NotificationMgr, Views) |
-+-----------------------------------------------------------------------+
-|  3. Native C/C++ Libraries (SQLite, OpenGL ES) + Android Runtime (ART)|
-+-----------------------------------------------------------------------+
-|  2. Hardware Abstraction Layer (HAL: Camera, Audio, Bluetooth Drivers)|
-+-----------------------------------------------------------------------+
-|  1. Linux Kernel (Process/Memory/Power Mgmt, Wi-Fi, Security Sandbox) |
-+-----------------------------------------------------------------------+
++--------------------------------------------------------------------+
+| 5. System & User Apps (Dialer, Camera, WhatsApp, Your Apps)        |
++--------------------------------------------------------------------+
+| 4. Java / Kotlin Framework (ActivityManager, NotificationMgr, Views)|
++--------------------------------------------------------------------+
+| 3. Native C/C++ Libraries (SQLite, OpenGL) + Android Runtime (ART) |
++--------------------------------------------------------------------+
+| 2. HAL - Hardware Abstraction Layer (Camera, Audio, BT Bridges)    |
++--------------------------------------------------------------------+
+| 1. Linux Kernel (Memory/CPU Control, Security Sandbox, Drivers)    |
++--------------------------------------------------------------------+
 ```
 
 ---
 
-### 4. Step-by-Step Worked Example (Using Android SDK Tools)
-
-A developer verifies a multi-version app workflow using core Android SDK tools:
-1. **Configure SDK Targets in `app/build.gradle`:** Set `compileSdk 35`, `minSdk 24` (Android 7.0 coverage), and `targetSdk 35` so the compiler enables modern permissions while preserving backward compatibility.
-2. **Build APK via Gradle CLI:**
+### 4. Step-by-Step Worked Example (SDK Tools in Action)
+1. **Set SDK Versions in `app/build.gradle`:** Set `compileSdk 35`, `minSdk 24` (runs on older Android 7+), and `targetSdk 35`.
+2. **Build Debug App with Gradle:**
    ```bash
    ./gradlew assembleDebug
    ```
-3. **List Connected Devices & Emulators via ADB:**
+3. **Install onto Phone via ADB:**
    ```bash
    adb devices
    adb install app/build/outputs/apk/debug/app-debug.apk
    ```
-4. **Inspect Runtime Lifecycle Logs via Logcat:**
+4. **Watch Live Logs in Logcat:**
    ```bash
    adb logcat -s LifecycleDemo:D
    ```
@@ -902,25 +846,18 @@ A developer verifies a multi-version app workflow using core Android SDK tools:
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Massive Global Reach:** Over 70% smartphone market share across thousands of hardware devices.
-  - **Flexible Distribution:** Google Play Store, enterprise MDMs, and direct `.apk` sideloading.
-  - **Java/Kotlin Productivity:** Backed by official Jetpack libraries and rich open-source tooling.
-- **Disadvantages:**
-  - **Device & OS Fragmentation:** Varying screen sizes, vendor skins, and delayed OS updates require rigorous multi-API testing.
-  - **Malware Exposure if Sideloaded:** Permissive distribution requires strict developer signing and Play Protect scanning.
-- **Applications:** Consumer smartphones, Android TV entertainment hubs, automotive infotainment (`Android Auto`), smartwatches (`Wear OS`), and retail POS tablets.
+- **Advantages:** Over 70% global smartphone share, open ecosystem, free dev tools, easy Play Store or direct `.apk` installs.
+- **Disadvantages:** Thousands of different screen sizes and custom phone brands make extra multi-device testing necessary.
+- **Applications:** Smartphones, Smart TVs, Smartwatches (`Wear OS`), Car displays (`Android Auto`), and store billing tablets.
 
 ---
 
 ### 6. Exam Memory Hook
-- **Definition Formula:** **Android** = Open-Source **Linux Kernel** + **ART (Android Runtime)** + **Java/Kotlin Framework** governed by Google & **OHA**.
-- **5 Layers Top-to-Bottom:** Apps -> Java API Framework -> Native C/C++ & ART -> HAL -> Linux Kernel.
-- **Recent Versions Table:** Memorize **Android 13 (API 33)**, **Android 14 (API 34)**, **Android 15 (API 35)** alongside **Android 8 (API 26 NotificationChannels)** and **Android 10 (API 29 Dark Mode)**.
-- **4 Core SDK Tools:** **Gradle** (build), **ADB** (device bridge/logcat), **AVD** (emulator), **Profiler** (performance monitor).
-""",
-        "examTip": "Include a clean **definition (Linux kernel + ART)**, **2+ recent Android versions with API levels**, **platform features**, and **SDK tools (ADB, AVD, Gradle)**.",
+- **1-Line Definition:** **Android** = Open-source **Linux Kernel + ART Runtime + Java/Kotlin Framework** by Google & **OHA**.
+- **5 Layers (Top -> Down):** Apps -> Framework -> Native C/C++ & ART -> HAL -> Linux Kernel.
+- **Recent Versions:** **Android 8 (API 26)**, **10 (API 29)**, **13 (API 33)**, **14 (API 34)**, **15 (API 35)**.
+- **4 Top SDK Tools:** **Gradle**, **ADB**, **AVD Emulator**, **Android Profiler**.""",
+        "examTip": "Include a clean definition (**Linux kernel + ART**), recent **Android versions with API numbers**, **platform features**, and **SDK tools (ADB, AVD, Gradle)**.",
     },
     {
         "id": "mad-06",
@@ -933,49 +870,43 @@ A developer verifies a multi-version app workflow using core Android SDK tools:
             ("Summer 2026", "Q.3 (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**`SharedPreferences`** (`android.content.SharedPreferences`) is a lightweight, built-in Android persistence API that stores primitive application data as **key–value pairs** inside a private XML file at `/data/data/<package_name>/shared_prefs/<file_name>.xml`. It is specifically designed for small user settings, configuration flags, and session state that must survive app restarts.
+**`SharedPreferences`** is a simple built-in Android storage tool that saves small bits of data as **key–value pairs** inside a private XML file at `/data/data/<package>/shared_prefs/<name>.xml`. It is made specifically for remembering lightweight user settings, switches, and login status even after the user closes the app.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### How `SharedPreferences` Works Internally
-1. **Retrieving a Handle:**
-   - `getSharedPreferences("AppPrefs", Context.MODE_PRIVATE)`: Opens or creates a named XML preference file accessible across any Activity in the app.
-   - `getPreferences(Context.MODE_PRIVATE)`: Opens an Activity-specific default preference file.
-   - *(Note: `MODE_WORLD_READABLE` / `MODE_WORLD_WRITEABLE` were deprecated and banned for security reasons; `MODE_PRIVATE` restricts access strictly to your app UID.)*
-2. **Writing via `SharedPreferences.Editor`:**
-   - Call `prefs.edit()` to obtain an `Editor` instance and invoke typed setters: `putString()`, `putInt()`, `putBoolean()`, `putFloat()`, `putLong()`, or `remove(key)` / `clear()`.
-3. **Committing Changes (`apply()` vs. `commit()`):**
-   - **`editor.apply()` (Recommended):** Updates the in-memory `SharedPreferences` map immediately and writes XML to disk **asynchronously** in the background (no return value, prevents UI stutter).
-   - **`editor.commit()`:** Writes to disk **synchronously** on the calling thread and returns `true`/`false`. Avoid calling on the Main UI thread unless immediate disk persistence confirmation is critical.
-4. **Reading Data:** Call `prefs.getString("key", "default_value")`, `prefs.getBoolean("dark_mode", false)`, etc. Supplying a safe default prevents `NullPointerException` when the key does not yet exist.
+#### How `SharedPreferences` Works Step-by-Step
+1. **Open the Preference File:**
+   - Call `getSharedPreferences("AppPrefs", Context.MODE_PRIVATE)` to open a named settings file shared across the whole app (`MODE_PRIVATE` locks it so other apps cannot peek!).
+2. **Edit & Save Values (`SharedPreferences.Editor`):**
+   - Call `prefs.edit()`, add simple values via `putString()`, `putBoolean()`, `putInt()`, or delete with `remove(key)` / `clear()`.
+3. **Save to Disk (`apply()` vs. `commit()`):**
+   - **`editor.apply()` (Best Choice):** Saves in memory right away and writes to phone storage **in the background** (smooth, no screen freeze!).
+   - **`editor.commit()`:** Writes to disk **right now on the spot** (waits until finished and returns `true`/`false`).
+4. **Read Values Back:** Call `prefs.getString("username", "Guest")` or `prefs.getBoolean("dark_mode", false)`—providing a safe backup default value if nothing was saved yet!
 
-#### When `SharedPreferences` Is More Suitable Than Internal or External Storage
-- **Small Key–Value Configuration Settings:** User toggles such as Dark Mode enabled (`boolean`), notification sound ON/OFF, preferred language (`"en"`), or tutorial-completed flag (`isFirstLaunch`).
-- **Lightweight User Session State:** Saving `"isLoggedIn" = true`, `"username"`, or user role without writing custom file parsers (`BufferedReader`/`FileInputStream`).
-- **Instant Random-Access Lookup:** `SharedPreferences` caches parsed XML values in memory after first load, making repeated reads significantly faster than opening and parsing an Internal Storage text file (`openFileInput`) or querying External Storage (`MediaStore`/documents).
-- **Zero Storage Permissions Required:** Unlike legacy External Storage, `SharedPreferences` requires **zero runtime permissions** and remains private inside the app sandbox.
+#### When `SharedPreferences` Is Better Than Internal or External Storage
+- **Small Settings & Flags:** Perfect for Dark Mode ON/OFF, `"isLoggedIn = true"`, notification toggles, font size, or game high scores—where creating full text files (`FileOutputStream`) or SQLite tables would be pointless extra work!
+- **Fast Quick Lookup:** Android caches `SharedPreferences` in memory, making reading `"username"` much faster than opening and parsing a whole file from Internal Storage.
+- **Zero Permission Popups:** Works completely inside your app's private area without asking the user for storage permissions (unlike External Storage).
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Comparison: SharedPreferences vs. Internal vs. External Storage
 
-#### Storage Comparison: SharedPreferences vs. Internal vs. External Storage
-| Comparison Criterion | `SharedPreferences` | Internal File Storage | External Storage |
-| :--- | :--- | :--- | :--- |
-| **Data Format** | Primitive Key–Value pairs (XML) | Text, JSON, Images, Binary files | Large media (PDF, MP4, Photos) |
-| **Ideal Data Size** | Bytes to a few Kilobytes | Kilobytes to Megabytes | Megabytes to Gigabytes |
-| **Access API** | `getSharedPreferences()`, `Editor` | `openFileOutput()`, `openFileInput()` | `MediaStore`, Storage Access Framework |
-| **Visibility / Sharing** | Strictly Private (`MODE_PRIVATE`) | Strictly Private to app | Shared / Visible to user & other apps |
-| **Runtime Permission** | None required | None required | Scoped permissions (`READ_MEDIA_*` on newer OS) |
-| **Best Example** | Login flag, theme mode, high score | Offline cached reports, app logs | Downloaded PDFs, camera photos |
+| Feature | `SharedPreferences` | Internal File Storage | External Storage |
+|---|---|---|---|
+| **Data Format** | Simple Key–Value pairs (`XML`) | Whole text, JSON, or binary files | Big photos, videos, PDFs, downloads |
+| **Best Size** | Very tiny (bytes / KBs) | Medium (KBs / MBs) | Very big (MBs / GBs) |
+| **Access Tool** | `getSharedPreferences()`, `Editor` | `openFileOutput()`, `openFileInput()` | `MediaStore` / File Picker |
+| **Privacy** | Private to your app (`MODE_PRIVATE`) | Private to your app | Visible to user & other apps |
+| **Permission Needed?** | **No** | **No** | Yes (Media permissions on modern OS) |
+| **Best Example** | Login flag, Dark theme, Sound ON/OFF | Cached logs, offline notes file | Camera photos, downloaded PDFs |
 
 ---
 
-### 4. Step-by-Step Worked Example (Save & Retrieve User Preferences)
-
-Consider an app Settings & Login Session screen saving `"username"`, `"font_size"`, and `"dark_mode"`.
+### 4. Step-by-Step Worked Example (Save & Read Settings)
 
 ```java
 package com.example.prefsdemo;
@@ -995,7 +926,6 @@ public class SettingsActivity extends AppCompatActivity {
     private static final String PREF_NAME = "UserSettingsPrefs";
     private static final String KEY_USERNAME = "username";
     private static final String KEY_DARK_MODE = "dark_mode";
-    private static final String KEY_FONT_SIZE = "font_size";
 
     private SharedPreferences sharedPreferences;
     private EditText etUsername;
@@ -1012,13 +942,13 @@ public class SettingsActivity extends AppCompatActivity {
         tvStatus = findViewById(R.id.tvStatus);
         Button btnSave = findViewById(R.id.btnSave);
 
-        // Step 1: Initialize SharedPreferences in private mode
+        // 1. Open SharedPreferences safely in MODE_PRIVATE
         sharedPreferences = getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
 
-        // Step 2: Load previously saved values immediately on startup
+        // 2. Load previously saved settings as soon as screen opens
         loadSavedSettings();
 
-        // Step 3: Save new values on button click
+        // 3. Save new values when user clicks Save
         btnSave.setOnClickListener(v -> saveSettings());
     }
 
@@ -1026,11 +956,10 @@ public class SettingsActivity extends AppCompatActivity {
         String name = etUsername.getText().toString().trim();
         boolean isDark = switchDarkMode.isChecked();
 
-        // Step 4: Obtain Editor, put key-value pairs, and apply() asynchronously
+        // Write with Editor and apply() asynchronously
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putString(KEY_USERNAME, name);
         editor.putBoolean(KEY_DARK_MODE, isDark);
-        editor.putInt(KEY_FONT_SIZE, 16);
         editor.apply();
 
         Toast.makeText(this, "Settings Saved!", Toast.LENGTH_SHORT).show();
@@ -1038,14 +967,13 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void loadSavedSettings() {
-        // Retrieve with safe default values if keys are absent
+        // Read values with safe defaults if nothing was saved yet
         String savedName = sharedPreferences.getString(KEY_USERNAME, "Guest User");
         boolean isDark = sharedPreferences.getBoolean(KEY_DARK_MODE, false);
-        int fontSize = sharedPreferences.getInt(KEY_FONT_SIZE, 14);
 
         etUsername.setText(savedName);
         switchDarkMode.setChecked(isDark);
-        tvStatus.setText("User: " + savedName + " | Dark: " + isDark + " | Font: " + fontSize + "sp");
+        tvStatus.setText("User: " + savedName + " | Dark Mode: " + isDark);
     }
 }
 ```
@@ -1053,25 +981,17 @@ public class SettingsActivity extends AppCompatActivity {
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Minimal Boilerplate:** Eliminates manual `FileOutputStream`, `BufferedWriter`, or SQL schema creation for simple settings.
-  - **Built-in Type Safety & Defaults:** Supports direct typed reads (`getBoolean`, `getInt`, `getString`) with built-in fallback values.
-  - **Automatic Persistence & Encryption Option:** Jetpack `EncryptedSharedPreferences` adds AES-256 encryption effortlessly when storing tokens.
-- **Disadvantages:**
-  - **Not for Large Data or Collections:** Storing large JSON strings or relational lists bloats XML parsing on app launch and slows startup.
-  - **Plaintext XML by Default:** Rooted devices can inspect unencrypted XML files inside `/data/data/<pkg>/shared_prefs/`.
-- **Applications:** Remembering "Keep me logged in", Light/Dark theme persistence, game sound ON/OFF, highest game score, language selection.
+- **Advantages:** Very few lines of code, fast memory caching, safe built-in defaults, and optional encryption (`EncryptedSharedPreferences`) for tokens.
+- **Disadvantages:** Slows app startup if misused to dump giant JSON lists; plain XML is not meant for thousands of records (use SQLite for tables!).
+- **Applications:** *"Remember me"* login checks, Dark/Light mode, language choice, game sound toggle, highest score.
 
 ---
 
 ### 6. Exam Memory Hook
-- **Write Sequence:** `getSharedPreferences(NAME, MODE_PRIVATE)` -> `.edit()` -> `.putXxx(key, val)` -> `.apply()`.
-- **`apply()` vs `commit()`:** **`apply()`** = asynchronous (fast, void, preferred); **`commit()`** = synchronous (blocks thread, returns `boolean`).
-- **Rule of Thumb vs File Storage:** Use **SharedPreferences** for small scalar key–value settings; use **Internal/External File Storage** for large binary files, documents, and images; use **SQLite** for relational multi-row tables.
-- **Safe Reads:** Always pass a non-null fallback as the second parameter (`getString("user", "Guest")`).
-""",
-        "examTip": "Always mention **`MODE_PRIVATE`**, **`SharedPreferences.Editor`**, the difference between **`apply()` (async)** and **`commit()` (sync)**, and why it beats file I/O for small key–value flags.",
+- **Save Sequence:** `getSharedPreferences(NAME, MODE_PRIVATE)` -> `.edit()` -> `.putString/.putBoolean` -> `.apply()`.
+- **`apply()` vs `commit()`:** **`apply()`** = runs quietly in background (faster); **`commit()`** = waits on main thread and returns boolean.
+- **Golden Rule:** Tiny switches/flags -> **SharedPreferences**; Big files/media -> **Internal/External Storage**; Multi-row tables -> **SQLite**!""",
+        "examTip": "Highlight **`MODE_PRIVATE`**, **`SharedPreferences.Editor`**, **`apply()` (async) vs `commit()` (sync)**, and why it beats file storage for small flags.",
     },
     {
         "id": "mad-07",
@@ -1084,47 +1004,43 @@ public class SettingsActivity extends AppCompatActivity {
             ("Summer 2026", "Q.4 OR (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-A **Menu** in Android is a standardized user-interface component used to organize secondary actions, navigation controls, and item-specific commands without cluttering the main screen canvas. Menus are typically defined declaratively as XML files inside `res/menu/` and inflated dynamically into an Activity's Action Bar, floating overlay, or anchor view.
+A **Menu** in Android is a clean drop-down or toolbar group of action buttons that keeps secondary tasks tidy instead of overcrowding the main screen with dozens of buttons. Android menus are usually written neatly in XML files inside `res/menu/` and loaded into the **Action Bar**, long-press popups, or anchored dropdowns.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Three Types of Menus Supported in Android
-1. **Options Menu (App Bar / Action Bar Menu):**
-   - Primary menu for an Activity, displaying global app actions directly as Action Bar icons (`app:showAsAction="ifRoom"`) or tucked inside the three-dot overflow menu (`showAsAction="never"`).
-   - Handled via `onCreateOptionsMenu()` and `onOptionsItemSelected()`.
-2. **Context Menu (Long-Press / Contextual Action Mode):**
-   - Appears when the user **long-presses** a UI widget or list row (such as selecting a specific diary note in a `ListView`/`RecyclerView`), offering item-targeted actions like *Edit* or *Delete*.
-   - Implemented either as a floating Context Menu (`registerForContextMenu()`, `onCreateContextMenu()`, `onContextItemSelected()`) or modern **Contextual Action Bar (CAB)** (`ActionMode.Callback`).
+#### The 3 Types of Menus in Android
+1. **Options Menu (Top App Bar / Overflow Menu):**
+   - The main top toolbar menu for a screen. Important icons show directly at the top (`app:showAsAction="ifRoom"`), while extra items tuck neatly inside the three-dot (`⋮`) menu (`showAsAction="never"`).
+   - Uses `onCreateOptionsMenu()` + `onOptionsItemSelected()`.
+2. **Context Menu (Long-Press Menu):**
+   - Pops up when the user **presses and holds (long-press)** on a specific item (like holding down one diary entry to Edit or Delete it).
+   - Uses `registerForContextMenu(view)`, `onCreateContextMenu()`, + `onContextItemSelected()`.
 3. **Popup Menu:**
-   - A vertical modal menu explicitly **anchored below/beside a specific View** (such as a `...` More button inside a card), dismissing automatically when the user taps outside.
-   - Triggered programmatically via `new PopupMenu(context, anchorView)` with `PopupMenu.OnMenuItemClickListener`.
+   - A small vertical menu stuck directly **beside a tapped button or icon** (like clicking `⋮` next to one card), closing automatically if you tap outside.
+   - Created in Java via `new PopupMenu(context, anchorButton)`.
 
-#### DailyDiary Scenario Identification & Justification
-- **Scenario:** *"DailyDiary app needs 'Create Notes', 'Edit Notes', and 'Delete Notes' options."*
-- **Best Menu Choice & Justification:**
-  - **Options Menu (Action Bar Menu)** is the ideal primary menu for **DailyDiary** because:
-    1. `"Create Notes"` is a **global top-level action** unrelated to any single existing note—pinning it in the top App Bar (`showAsAction="always"` or `"ifRoom"`) gives single-tap accessibility from anywhere on the screen.
-    2. While viewing or selecting a note, `"Edit Notes"` and `"Delete Notes"` sit cleanly alongside it in the App Bar / overflow menu (or alternatively via a **Context Menu** on long-press of a specific note in the diary list). Using an Options Menu keeps all three CRUD controls immediately discoverable and consistent with Material Design guidelines.
+#### DailyDiary App Scenario: Which Menu Should We Pick?
+- **Problem:** *"DailyDiary app needs 'Create Notes', 'Edit Notes', and 'Delete Notes' options."*
+- **Best Menu Pick & Why:**
+  - **Options Menu** (paired optionally with **Context Menu** on note rows!) is best here because `"Create Notes"` is a **main global screen action** needed from anywhere—putting a `+` icon right in the top Action Bar (`showAsAction="ifRoom"`) makes starting a new diary entry one quick tap away, while `"Edit Notes"` and `"Delete Notes"` sit cleanly inside the top bar or three-dot menu (or appear when long-pressing a note via Context Menu).
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Quick Comparison Table of the 3 Menu Types
 
-#### Comparison of the 3 Android Menu Types
-| Feature | Options Menu | Context Menu (Floating / CAB) | Popup Menu |
-| :--- | :--- | :--- | :--- |
-| **Trigger Mechanism** | App Bar icons / `...` overflow tap | Long-press on registered View/Item | Direct tap on a specific anchor View |
-| **Scope of Actions** | Global screen actions (Create, Search, Settings) | Item-specific actions (Edit/Delete row) | Local contextual options for one button/card |
-| **Registration Call** | Built into `AppCompatActivity` | `registerForContextMenu(view)` | Instantiated inside `OnClickListener` |
-| **Inflation & Click Callbacks** | `onCreateOptionsMenu()` & `onOptionsItemSelected()` | `onCreateContextMenu()` & `onContextItemSelected()` | `popup.getMenuInflater().inflate()` & `setOnMenuItemClickListener()` |
+| Point | Options Menu | Context Menu | Popup Menu |
+|---|---|---|---|
+| **How User Opens It** | Tap top Action Bar icon or `⋮` dots | **Long-press** on a view or list row | Normal **tap** on an anchor button |
+| **Best Used For** | Screen-wide jobs (Create, Search, Settings) | Item-specific jobs (Edit/Delete selected note) | Small menu tied to one card/button |
+| **Java Callback Pair** | `onCreateOptionsMenu()` + `onOptionsItemSelected()` | `onCreateContextMenu()` + `onContextItemSelected()` | `PopupMenu` + `setOnMenuItemClickListener()` |
 
 ---
 
-### 4. Step-by-Step Worked Example (`DailyDiary` Options & Context Menu)
+### 4. Step-by-Step Worked Example (`DailyDiary` Menu)
 
-#### Step 1: Define Menu Items in `res/menu/menu_diary.xml`
+#### Step 1: Create `res/menu/menu_diary.xml`
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
@@ -1150,7 +1066,7 @@ A **Menu** in Android is a standardized user-interface component used to organiz
 </menu>
 ```
 
-#### Step 2: Inflate Menu and Handle Events in `DiaryActivity.java`
+#### Step 2: Load Menu & Handle Taps in `DiaryActivity.java`
 ```java
 package com.example.dailydiary;
 
@@ -1171,47 +1087,46 @@ public class DiaryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_diary);
 
-        // Optional Context Menu registration for long-pressing any diary row
+        // Optional: also enable long-press Context Menu on diary list
         ListView lvNotes = findViewById(R.id.lvNotes);
         registerForContextMenu(lvNotes);
     }
 
-    // 1. Inflate Options Menu into the Action Bar
+    // 1. Show Options Menu in Top Action Bar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_diary, menu);
         return true;
     }
 
-    // 2. Handle Options Menu Clicks
+    // 2. React when user taps Create, Edit, or Delete
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
         if (id == R.id.action_create_note) {
-            Toast.makeText(this, "Opening New Diary Note...", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Creating new diary note...", Toast.LENGTH_SHORT).show();
             return true;
         } else if (id == R.id.action_edit_note) {
-            Toast.makeText(this, "Editing Selected Note...", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Editing note...", Toast.LENGTH_SHORT).show();
             return true;
         } else if (id == R.id.action_delete_note) {
-            Toast.makeText(this, "Deleting Selected Note...", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Deleting note...", Toast.LENGTH_SHORT).show();
             return true;
         }
         return super.onOptionsItemSelected(item);
     }
 
-    // Bonus: Context Menu callbacks for long-press Edit/Delete on list items
+    // Optional: Context Menu methods on long-press
     @Override
-    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
-        super.onCreateContextMenu(menu, v, menuInfo);
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo info) {
+        super.onCreateContextMenu(menu, v, info);
         getMenuInflater().inflate(R.menu.menu_diary, menu);
-        menu.setHeaderTitle("Diary Actions");
     }
 
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.action_delete_note) {
-            Toast.makeText(this, "Context Delete Clicked", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Deleted via Context Menu", Toast.LENGTH_SHORT).show();
             return true;
         }
         return super.onContextItemSelected(item);
@@ -1222,26 +1137,19 @@ public class DiaryActivity extends AppCompatActivity {
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Clean Screen Real Estate:** Keeps secondary actions neatly tucked inside the Action Bar overflow rather than crowding buttons onto small screens.
-  - **Declarative XML Reuse:** Separating menu items into `res/menu/*.xml` enables easy localization and reuse across Activities/Fragments.
-  - **Adaptive Action Bar Icons:** `app:showAsAction="ifRoom"` automatically promotes top actions into toolbar icons on wide screens.
-- **Disadvantages:**
-  - Overflow items hidden under the `...` icon have slightly lower discoverability than visible on-screen buttons.
-- **Applications:** Notes/Diary apps (`Create`, `Edit`, `Delete`), Messaging apps (Contextual multi-select delete/archive), Media players (Popup playback speed/quality menu).
+- **Advantages:** Keeps screens uncluttered, writes menus cleanly in reusable XML files, and turns top commands into quick Action Bar icons with `showAsAction="ifRoom"`.
+- **Disadvantages:** Items tucked inside the `⋮` overflow menu take one extra tap for users to discover.
+- **Applications:** Notes/Diary apps (`Create`, `Edit`, `Delete`), WhatsApp long-press message actions, YouTube video speed/quality popup menus.
 
 ---
 
 ### 6. Exam Memory Hook
-- **3 Menu Types:** **Options Menu** (App Bar), **Context Menu** (Long Press), **Popup Menu** (Anchored to a View).
-- **Exact Callback Pairs:**
+- **3 Menu Types:** **Options** (Top bar), **Context** (Long-press), **Popup** (Tied to one button).
+- **Method Pairs:**
   - Options: `onCreateOptionsMenu()` + `onOptionsItemSelected()`
   - Context: `registerForContextMenu()` + `onCreateContextMenu()` + `onContextItemSelected()`
-- **Key XML Attribute:** `app:showAsAction="ifRoom | always | never | withText"` controls whether an item appears as a toolbar icon or overflow item.
-- **Return Value Rule:** Return `true` in `onOptionsItemSelected()` once an item click is handled so Android stops propagating the event.
-""",
-        "examTip": "Know all 3 menu types (**Options, Context, Popup**) and the exact callback pairs: **`onCreateOptionsMenu` + `onOptionsItemSelected`** (or `onCreateContextMenu` + `onContextItemSelected`).",
+- **Return Rule:** Return **`true`** once you handle an item click!""",
+        "examTip": "List all 3 menu types (**Options, Context, Popup**) and the exact callback pairs: **`onCreateOptionsMenu` + `onOptionsItemSelected`**.",
     },
     {
         "id": "mad-08",
@@ -1254,42 +1162,40 @@ public class DiaryActivity extends AppCompatActivity {
             ("Summer 2026", "Q.4 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-A **Dialog** in Android (`android.app.Dialog`) is a small, floating modal window overlaid on top of the current Activity to prompt the user for an immediate **confirmation decision**, **warning acknowledgement**, or **quick input** without navigating away from the current screen. Unlike a non-interactive `Toast` banner, a Dialog interrupts workflow until the user interacts with its buttons or dismisses it.
+A **Dialog** (`android.app.Dialog`) is a small popup window that appears over the current screen to ask the user a quick question, warn them before a risky action, or collect a quick choice **without leaving the current screen**. Unlike a quick **Toast** banner that disappears by itself, a Dialog pauses and waits for the user to tap a button (`Yes` / `No`).
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Primary Uses of Dialogs in Android
-- **Preventing Accidental Destructive Actions:** Confirming permanent account deletion, factory resets, or discarding unsaved form changes.
-- **Structured Quick Input:** Collecting dates, times, or short text inputs (rename file, OTP prompt) without building an entire separate Activity.
-- **Selection Prompts:** Allowing users to pick a single theme (`RadioButton`) or multiple filter tags (`CheckBox`) in place.
+#### Why Apps Use Dialogs
+- **Stops Accidental Mistakes:** Asks *"Are you sure?"* before permanently deleting an account, clearing files, or logging out.
+- **Quick Choices Without Opening a New Screen:** Lets users pick a date, time, or language cleanly right on top of the current page.
 
-#### Types of Dialogs Supported in Android
+#### 5 Common Dialog Types in Android
 1. **`AlertDialog` (`androidx.appcompat.app.AlertDialog`):**
-   - Most versatile modal dialog containing a Title, Message (or single/multi-choice list), Icon, and up to three action buttons: **Positive** (`Yes` / `Confirm`), **Negative** (`No` / `Cancel`), and **Neutral** (`Later` / `Learn More`).
+   - Classic popup box with a **Title**, **Message** (or list), optional **Icon**, and up to 3 buttons: **Positive** (`Yes`/`OK`), **Negative** (`No`/`Cancel`), and **Neutral** (`Later`).
 2. **`DatePickerDialog`:**
-   - Pre-built calendar dialog allowing users to pick Day, Month, and Year safely via `OnDateSetListener`.
+   - Ready-made calendar popup so users can pick a birthday or booking date cleanly.
 3. **`TimePickerDialog`:**
-   - Clock dial/spinner dialog allowing users to choose Hour and Minute (12h/24h formats) via `OnTimeSetListener`.
+   - Ready-made clock popup to pick an hour and minute for alarms or reminders.
 4. **Custom Dialog (`Dialog` / `DialogFragment` / `BottomSheetDialog`):**
-   - Custom XML layout inflated via `setContentView()` or `builder.setView(customView)` for specialized forms such as star-rating prompts or login popups.
-5. **`ProgressDialog` *(Deprecated)*:**
-   - Formerly used to block UI while loading; replaced in modern Android by inline **`ProgressBar`** inside custom layouts so users are not blocked unnecessarily.
+   - Lets you show your own custom XML design inside a popup (such as a 5-star app rating box or promo card).
+5. **`ProgressDialog` *(Old / Deprecated)*:**
+   - Used in older apps for loading spinners; replaced today by placing a normal **`ProgressBar`** on the screen so the app doesn't lock up.
 
-#### Scenario Analysis: Account Deletion Confirmation
-- **Best Suited Dialog Type:** **`AlertDialog`** is explicitly best suited because account deletion is a critical, irreversible yes/no user decision requiring clear warning text, prominent `"Yes"` (Positive) and `"No"` (Negative) action buttons, and instant `Toast` confirmation feedback without navigating to another screen.
+#### Account Deletion Scenario: Which Dialog Fits Best?
+- **Best Pick:** **`AlertDialog`** is ideal because deleting an account is permanent—so the user needs a clear warning message, bold **`"Yes"`** and **`"No"`** choice buttons, and immediate `Toast` confirmation feedback!
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Sketch & Dialog Comparison Table
 
-#### Anatomy & Flow of an Android `AlertDialog`
 ```text
 +--------------------------------------------------+
-| [!]  Confirm Account Deletion   <-- Icon & Title |
+| [!]  Delete Account            <-- Icon & Title  |
 +--------------------------------------------------+
-| Are you sure you want to        <-- Message      |
+| Are you sure you want to       <-- Message       |
 | permanently delete your account?                 |
 |                                                  |
 |                 [ NO ]      [ YES ]              |
@@ -1297,26 +1203,25 @@ A **Dialog** in Android (`android.app.Dialog`) is a small, floating modal window
 +------------------+------------+------------------+
                    |            |
                    v            v
-          dialog.dismiss()   Perform Delete +
+          dialog.dismiss()   Delete Account +
                              Toast("Account deleted successfully.")
 ```
 
-#### Comparison of Android Dialog Types vs. Toast
-| Component | User Interaction Required? | Typical Use Case | Lifecycle Handling |
-| :--- | :--- | :--- | :--- |
-| **`AlertDialog`** | Yes (Buttons / Choice list) | Delete confirmations, error alerts, app exit | Use `DialogFragment` or `Builder.show()` |
-| **`DatePickerDialog` / `TimePickerDialog`** | Yes (Calendar / Clock UI) | Booking flights, DOB selection, reminders | Callback via `OnDateSetListener` |
-| **Custom `Dialog`** | Yes (Custom widgets) | Feedback rating box, custom login prompt | Inflated via custom layout XML |
-| **`Toast`** | **No** (Non-blocking overlay) | Brief feedback (*"Saved!"*, *"Deleted!"*) | Auto-fades (`LENGTH_SHORT` ~2s / `LENGTH_LONG` ~3.5s) |
+| Popup Type | Needs User Tap? | Best Used For |
+|---|---|---|
+| **`AlertDialog`** | Yes (Yes/No buttons) | Delete confirmations, exit warnings, error alerts |
+| **`DatePickerDialog` / `TimePickerDialog`** | Yes (Calendar/Clock) | Date of birth, hotel check-in, alarm time |
+| **Custom `Dialog`** | Yes (Custom layout) | Feedback star-rating popup, custom login box |
+| **`Toast`** | **No** (Disappears automatically) | Quick feedback (*"Saved!"*, *"Account deleted!"*) |
 
 ---
 
 ### 4. Step-by-Step Worked Example (Account Deletion AlertDialog + Toast)
 
-**Step 1:** Attach a click listener to the `"Delete Account"` button inside `SettingsActivity.java`.
-**Step 2:** Configure `AlertDialog.Builder` with title, warning message, icon, and `setCancelable(false)` so the user must tap `"Yes"` or `"No"`.
-**Step 3:** Attach `setPositiveButton("Yes", ...)` to execute account deletion and show `Toast.makeText(..., "Account deleted successfully.", Toast.LENGTH_SHORT).show()`.
-**Step 4:** Attach `setNegativeButton("No", ...)` to dismiss the dialog safely via `dialog.dismiss()`.
+**Step 1:** Listen for taps on the `"Delete Account"` button.
+**Step 2:** Set up `AlertDialog.Builder` with title, warning text, and `setCancelable(false)` so tapping outside won't close it accidentally.
+**Step 3:** On **`setPositiveButton("Yes", ...)`**, run deletion and show `Toast.makeText(..., "Account deleted successfully.", Toast.LENGTH_SHORT).show()`.
+**Step 4:** On **`setNegativeButton("No", ...)`**, simply call `dialog.dismiss()`.
 
 ```java
 package com.example.accountapp;
@@ -1341,11 +1246,11 @@ public class ProfileSettingsActivity extends AppCompatActivity {
     private void showDeleteConfirmationDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Delete Account");
-        builder.setMessage("Are you sure you want to permanently delete your account? This action cannot be undone.");
+        builder.setMessage("Are you sure you want to delete your account? You cannot undo this.");
         builder.setIcon(android.R.drawable.ic_dialog_alert);
-        builder.setCancelable(false); // Prevent dismissal by tapping outside
+        builder.setCancelable(false);
 
-        // Positive Button: Yes -> delete account & display Toast
+        // If user clicks "Yes": delete account and show Toast message
         builder.setPositiveButton("Yes", (dialog, which) -> {
             performAccountDeletion();
             Toast.makeText(
@@ -1355,7 +1260,7 @@ public class ProfileSettingsActivity extends AppCompatActivity {
             ).show();
         });
 
-        // Negative Button: No -> dismiss dialog silently
+        // If user clicks "No": simply close the dialog
         builder.setNegativeButton("No", (dialog, which) -> dialog.dismiss());
 
         AlertDialog dialog = builder.create();
@@ -1363,7 +1268,7 @@ public class ProfileSettingsActivity extends AppCompatActivity {
     }
 
     private void performAccountDeletion() {
-        // Clear user session data or trigger backend deletion API
+        // Delete user session or call API
     }
 }
 ```
@@ -1371,25 +1276,17 @@ public class ProfileSettingsActivity extends AppCompatActivity {
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Context Preservation:** Keeps the user on the exact same Activity without pushing a new screen onto the back stack.
-  - **Built-in Material Consistency:** `androidx.appcompat.app.AlertDialog` automatically matches the system Light/Dark theme.
-  - **Prevents Costly Errors:** Acts as a friction checkpoint before irreversible actions.
-- **Disadvantages:**
-  - **Rotation Loss Warning:** Calling raw `builder.show()` without wrapping inside a **`DialogFragment`** can cause `WindowLeaked` exceptions or dialog disappearance when rotating the device.
-  - **Interruptive if Overused:** Too many confirmation popups degrade user satisfaction.
-- **Applications:** Logout/Account deletion warnings, session-timeout alerts, Birthday DatePicker forms, reminder TimePickers, network-offline notifications.
+- **Advantages:** Keeps users on the same screen, stops costly accidental deletes, and automatically follows your app's Light/Dark theme.
+- **Disadvantages:** Using too many popups annoys users; also rotating the phone while a raw `AlertDialog` is open can close it unless wrapped inside a **`DialogFragment`**.
+- **Applications:** Account deletion alerts, logout prompts, birthday DatePickers, alarm TimePickers.
 
 ---
 
 ### 6. Exam Memory Hook
 - **Builder Chain:** `new AlertDialog.Builder(this).setTitle(...).setMessage(...).setPositiveButton("Yes", ...).setNegativeButton("No", ...).show()`.
-- **Toast Syntax:** `Toast.makeText(context, "Message", Toast.LENGTH_SHORT).show();` (Never forget `.show()`!).
-- **Three Button Roles:** `Positive` (confirm primary action), `Negative` (cancel/dismiss), `Neutral` (secondary info like "Ask Later").
-- **Best Practice:** Use `androidx.appcompat.app.AlertDialog` and dismiss clean via `dialog.dismiss()`.
-""",
-        "examTip": "Include `AlertDialog.Builder`, `setPositiveButton(\"Yes\", ...)` triggering `Toast.makeText(...).show()`, and `setNegativeButton(\"No\", dialog.dismiss())`.",
+- **Toast Line:** `Toast.makeText(context, "Message", Toast.LENGTH_SHORT).show();` *(Never forget `.show()`!)*.
+- **3 Button Roles:** **Positive** (`Yes`), **Negative** (`No`), **Neutral** (`Later`).""",
+        "examTip": "Include `AlertDialog.Builder`, `setPositiveButton(\"Yes\", ...)` showing `Toast.makeText(...).show()`, and `setNegativeButton(\"No\", dialog.dismiss())`.",
     },
     {
         "id": "mad-09",
@@ -1403,73 +1300,56 @@ public class ProfileSettingsActivity extends AppCompatActivity {
             ("Summer 2026", "Q.5 (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-Android's **Telephony Library** (`android.telephony`) provides restricted, permission-protected APIs that enable applications to inspect cellular network states, read SIM metadata, manage phone calls, and send or intercept SMS/MMS messages. Its two centerpiece classes are **`TelephonyManager`** (for cellular/SIM hardware & call-state inspection) and **`SmsManager`** (for transmitting SMS text, multipart, and binary data messages over the carrier SMSC).
+Android's **Telephony Library** (`android.telephony`) gives apps protected tools to check SIM and cellular network info, monitor calls, and send or read text messages (SMS). Its two main classes are **`TelephonyManager`** (for reading carrier, SIM, and call info) and **`SmsManager`** (for sending text or multi-part SMS messages directly through the mobile carrier network).
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Hardware Support Required for Android Telephony
-For telephony APIs to function, a device relies on: (1) a **Cellular Modem (Baseband Processor)** managing 2G/3G/4G/5G radio signaling, (2) a **SIM Card** storing subscriber IMSI and carrier authentication keys, (3) **RF Antennas**, and (4) **SMSC (Short Message Service Center)** modem routing support.
+#### Hardware Needed for Phone & SMS Features
+To work, the phone needs: (1) a **Cellular Modem** (for 3G/4G/5G radio signals), (2) a **SIM Card** (identifying the user and mobile plan), (3) **Antennas**, and (4) **SMSC** support inside the modem to deliver texts.
 
 #### `TelephonyManager` (`android.telephony.TelephonyManager`)
-Obtained via `(TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE)`. Used strictly for **read/monitor** operations (requires `<uses-permission android:name="android.permission.READ_PHONE_STATE" />`):
-1. **`getSimOperatorName()`:** Returns the human-readable name of the SIM carrier operator (e.g., `"Jio"`, `"Airtel"`).
-2. **`getNetworkCountryIso()`:** Returns the ISO-3166-1 alpha-2 country code of the current registered cellular network (e.g., `"in"`, `"us"`).
-3. **`getSimState()`:** Reports SIM card readiness (`SIM_STATE_READY`, `SIM_STATE_ABSENT`, `SIM_STATE_PIN_REQUIRED`).
-4. **`isNetworkRoaming()`:** Returns `true` if the device is currently roaming on a non-home carrier network.
-5. **`getPhoneType()` / `getCallState()`:** Checks radio type (`PHONE_TYPE_GSM`, `PHONE_TYPE_CDMA`, `PHONE_TYPE_NONE`) and voice call status (`CALL_STATE_IDLE`, `CALL_STATE_RINGING`, `CALL_STATE_OFFHOOK`).
-*(Note: On Android 10+ API 29, `getImei()` is restricted solely to privileged system/carrier apps for user privacy.)*
+Get it using `(TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE)`. Used for **checking phone/network details** (needs `READ_PHONE_STATE` permission):
+1. **`getSimOperatorName()`:** Returns your mobile carrier name (like `"Jio"`, `"Airtel"`).
+2. **`getNetworkCountryIso()`:** Returns the 2-letter country code of the mobile tower (`"in"`, `"us"`).
+3. **`getSimState()`:** Checks if the SIM card is ready (`SIM_STATE_READY`, `SIM_STATE_ABSENT`).
+4. **`isNetworkRoaming()`:** Returns `true` if the phone is roaming outside its home area.
+5. **`getPhoneType()` / `getCallState()`:** Checks network type (`GSM`/`CDMA`) and whether a call is currently ringing, active (`OFFHOOK`), or idle.
 
 #### `SmsManager` (`android.telephony.SmsManager`)
-Obtained via `SmsManager.getDefault()` (or `context.getSystemService(SmsManager.class)` on Android 12+ API 31). Requires dangerous runtime permission `<uses-permission android:name="android.permission.SEND_SMS" />`:
-1. **`sendTextMessage(destAddr, scAddr, text, sentIntent, deliveryIntent)`:** Sends a standard text SMS (up to 160 GSM-7 characters) and optionally fires `PendingIntent` callbacks for sent/delivered status.
-2. **`divideMessage(String text)`:** Automatically splits a long message (> 160 characters) into an `ArrayList<String>` of valid SMS segments.
-3. **`sendMultipartTextMessage(destAddr, scAddr, parts, sentIntents, deliveryIntents)`:** Transmits multi-part messages returned by `divideMessage()` seamlessly.
-4. **`sendDataMessage(destAddr, scAddr, destPort, data, sentIntent, deliveryIntent)`:** Sends raw binary `byte[]` payloads to a specified port for M2M / IoT control commands.
+Get it using `SmsManager.getDefault()` (or `getSystemService(SmsManager.class)` on Android 12+). Needs runtime permission **`SEND_SMS`**:
+1. **`sendTextMessage(destAddr, scAddr, text, sentIntent, deliveryIntent)`:** Sends a normal SMS (up to 160 letters). Pass `null` for `scAddr` to use the default carrier SMSC automatically.
+2. **`divideMessage(String text)`:** Splits a long message (> 160 letters) into smaller numbered SMS parts.
+3. **`sendMultipartTextMessage(...)`:** Sends long split messages cleanly as one joined text.
+4. **`sendDataMessage(...)`:** Sends raw binary data bytes to a specific port (used for IoT devices).
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual SMS Flow & SMS vs. MMS Table
 
-#### SMS & Telephony Architecture Flow
 ```text
-+-------------------------------------------------------------------+
-| Android Application Layer                                         |
-|  - SmsManager.sendTextMessage(...)  [Needs SEND_SMS permission]   |
-|  - TelephonyManager (SIM / Network) [Needs READ_PHONE_STATE]      |
-+---------------------------------+---------------------------------+
-                                  |
-                                  v  Binder IPC
-+-------------------------------------------------------------------+
-| Telephony Framework & RIL (Radio Interface Layer)                 |
-+---------------------------------+---------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-| Cellular Modem (Baseband) + SIM Card ---> Carrier Network / SMSC  |
-+-------------------------------------------------------------------+
+[Your App] ---> [SmsManager.sendTextMessage()] ---> [Android Radio Layer] ---> [Modem & SIM] ---> [Carrier SMSC] ---> [Receiver Phone]
 ```
 
-#### SMS vs. MMS Comparison
-| Feature | SMS (`SmsManager`) | MMS (Multimedia Messaging) |
-| :--- | :--- | :--- |
-| **Content Type** | Text only (160 chars per segment) | Text + Images, Audio, Video |
-| **Carrier Routing** | Carrier **SMSC** over cellular control channel | **MMSC** (requires active Mobile Data / APN) |
-| **Android API** | `SmsManager` / `Intent.ACTION_SENDTO` | Content Providers / System Messaging Intents |
+| Feature | SMS (`SmsManager`) | MMS (Multimedia Message) |
+|---|---|---|
+| **What It Sends** | Text only (160 letters per part) | Text + Photos, Audio, Video |
+| **Network Used** | Carrier **SMSC** (works without mobile data) | **MMSC** (needs active Mobile Data / APN) |
+| **Android API** | `SmsManager` / Intents | System Messaging App / Content Providers |
 
 ---
 
-### 4. Step-by-Step Worked Example (Send SMS & Read Network Metadata)
+### 4. Step-by-Step Worked Example (Read Carrier + Send SMS)
 
-#### Step 1: Declare Required Permissions in `AndroidManifest.xml`
+#### Step 1: Add Permissions in `AndroidManifest.xml`
 ```xml
 <uses-feature android:name="android.hardware.telephony" android:required="false" />
 <uses-permission android:name="android.permission.SEND_SMS" />
 <uses-permission android:name="android.permission.READ_PHONE_STATE" />
 ```
 
-#### Step 2: Check Runtime Permission, Inspect SIM via `TelephonyManager`, and Send SMS via `SmsManager`
+#### Step 2: Check Runtime Permission, Read Carrier Info & Send SMS in Java
 ```java
 package com.example.smsdemo;
 
@@ -1506,7 +1386,6 @@ public class SmsActivity extends AppCompatActivity {
         tvCarrierInfo = findViewById(R.id.tvCarrierInfo);
         Button btnSendSms = findViewById(R.id.btnSendSms);
 
-        // Read network info safely using TelephonyManager
         displayTelephonyInfo();
 
         btnSendSms.setOnClickListener(v -> {
@@ -1572,24 +1451,17 @@ public class SmsActivity extends AppCompatActivity {
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Offline Carrier Delivery:** Works purely over cellular GSM/LTE voice channels even without internet data connectivity.
-  - **Direct Automation:** Apps can programmatically trigger emergency SOS alerts or carrier USSD/OTP flows when approved.
-- **Disadvantages:**
-  - **Strict Google Play Policy:** Google Play rejects non-default messaging apps requesting `SEND_SMS` or `READ_SMS` unless falling under exempt emergency/banking categories (use **SMS Retriever API** for normal OTP verification instead).
-  - **Carrier Costs:** Sending SMS incurs standard telecom charges for users without unlimited plans.
-- **Applications:** SOS emergency tracking apps, bank SMS alert verifiers, offline telemetry IoT alerts, Caller ID & spam detection apps (`TelephonyManager` call state).
+- **Advantages:** Works even with internet turned OFF, great for emergency SOS safety alerts.
+- **Disadvantages:** Google Play rejects regular apps requesting `SEND_SMS` unless they are default messaging/emergency apps; sending SMS also uses user balance.
+- **Applications:** SOS panic buttons, bank balance alert apps, Caller ID / spam blockers (`TelephonyManager` call state).
 
 ---
 
 ### 6. Exam Memory Hook
-- **`TelephonyManager` (3+ Methods):** `getSimOperatorName()`, `getNetworkCountryIso()`, `getSimState()`, `isNetworkRoaming()`, `getCallState()`.
-- **`SmsManager` (3+ Methods):** `sendTextMessage()`, `divideMessage()`, `sendMultipartTextMessage()`, `sendDataMessage()`.
-- **Mandatory Permissions:** `<uses-permission android:name="android.permission.SEND_SMS" />` + **Runtime check (`ActivityCompat.requestPermissions`)** on Android 6.0+.
-- **Null `scAddress`:** Passing `null` as the 2nd parameter (`scAddress`) tells Android to automatically use the default carrier **SMSC** from the user's SIM.
-""",
-        "examTip": "Telephony & SMS appeared **3 times** across Winter 2025 & Summer 2026! Memorize 3+ methods each for `TelephonyManager` and `SmsManager`, plus the `SEND_SMS` runtime permission check.",
+- **3 `TelephonyManager` Methods:** `getSimOperatorName()`, `getNetworkCountryIso()`, `isNetworkRoaming()`, `getSimState()`, `getCallState()`.
+- **3 `SmsManager` Methods:** `sendTextMessage()`, `divideMessage()`, `sendMultipartTextMessage()`.
+- **Permission Rule:** Put `SEND_SMS` in `AndroidManifest.xml` AND ask the user at runtime (`ActivityCompat.requestPermissions`).""",
+        "examTip": "Telephony & SMS appeared **3 times**! Memorize 3+ methods each for `TelephonyManager` and `SmsManager`, plus the `SEND_SMS` runtime permission check.",
     },
     {
         "id": "mad-10",
@@ -1602,57 +1474,51 @@ public class SmsActivity extends AppCompatActivity {
             ("Summer 2026", "Q.5 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Signing, Publishing, and Distributing** an Android application is the end-to-end release engineering pipeline that transforms source code into a verified, cryptographically signed binary (**Android App Bundle `.aab`** or **APK**) and delivers it safely to end users via channels like the **Google Play Store**, enterprise MDMs, or direct downloads. Android enforces digital signing on *every* installable package to verify developer authenticity and guarantee safe version upgrades.
+**Signing, Publishing, and Distributing** an Android app are the final steps that turn finished code into a safe, trusted package (**`.aab` Android App Bundle** or **`.apk`**) and deliver it to users on the **Google Play Store** or other channels. Android requires every single app to carry a developer's **digital signature (Keystore)** so phones know the app is real and updates come from the same author.
 
 ---
 
-### 2. Detailed Explanation
+### 2. Detailed Explanation of All 4 Release Stages
 
-#### Stage 1: Application Preparation & Release Build
-- Clean debugging remnants (`android:debuggable="false"`, strip verbose `Log.d()` statements) and swap sandbox API URLs to production endpoints.
-- Configure `applicationId` (immutable unique Play Store ID), increment integer `versionCode` (for Play Store update checks), and update `versionName` (e.g., `"2.1.0"`).
-- Enable **R8 / ProGuard** (`minifyEnabled true`, `shrinkResources true`) in `build.gradle` to obfuscate bytecode, remove unused classes/assets, and reduce download size.
-- Package the app as an **Android App Bundle (`.aab`)**—Google Play's mandatory publishing format since 2021, which generates device-optimized Dynamic Delivery APKs per CPU ABI and screen density.
+#### Stage 1: Clean Up & Build Release Package
+- Turn off debug mode (`debuggable = false`), remove test `Log.d` printouts, and point API URLs to live servers.
+- Set a unique `applicationId`, bump integer `versionCode` (e.g., `4`) so phones recognize a newer update, and update user-facing `versionName` (`"1.3.0"`).
+- Turn on **R8 / ProGuard** shrinking in `build.gradle` to hide/obfuscate code and delete unused classes/images.
+- Export as **Android App Bundle (`.aab`)** (required by Google Play since 2021 so users download tiny phone-specific APKs).
 
-#### Stage 2: Cryptographic App Signing (Keystore & Play App Signing)
-- Android prohibits installing unsigned apps. Developers generate a private **Upload Keystore (`.jks`)** containing an RSA/EC key pair (`Build -> Generate Signed Bundle / APK` in Android Studio).
-- Under **Play App Signing** (recommended and enforced for `.aab` uploads), Google stores the master **App Signing Key** securely on cloud infrastructure, while the developer uses an **Upload Key** to sign submissions—allowing Upload Key reset if compromised.
+#### Stage 2: App Signing (Digital Keystore)
+- Create a secret **Keystore file (`.jks`)** via Android Studio (`Build -> Generate Signed Bundle / APK`) containing your private signing key.
+- Enroll in **Play App Signing**—Google holds the master App Signing Key safely in the cloud while you sign uploads with an Upload Key (if your laptop gets stolen, Google lets you reset the Upload Key!).
 
 #### Stage 3: Publishing on Google Play Console
-- Register a Google Play Developer Console account, upload high-resolution icons, feature graphics, localized screenshots, privacy policy URL, and complete the **Data Safety** disclosure, **App Content Rating (IARC)**, and **Target API compliance** forms.
-- Upload the signed `.aab` artifact and wait for automated malware scanning plus human **Play Policy Review**.
+- Create a Play Console developer account, write the app description, upload HD icons, screenshots, privacy policy link, and fill out **Data Safety**, **Age Rating**, and **Target API** forms.
+- Upload the signed `.aab` bundle and wait for Google's automated security scan and human **Policy Review**.
 
 #### Stage 4: Testing Tracks & Controlled Distribution
-- Release iteratively through Play Console tracks before reaching 100% of users:
-  1. **Internal Testing:** Instant rollout to up to 100 QA testers.
-  2. **Closed Testing (Alpha/Beta):** Targeted email groups / Google Groups to catch real-device crashes.
-  3. **Open Testing:** Public opt-in Beta via Play Store listing.
-  4. **Production Staged Rollout:** Gradual public rollout (`5% -> 20% -> 50% -> 100%`) monitored via Android Vitals crash rates; alternative distribution includes Enterprise private stores and direct `.apk` hosting.
+- Roll out safely step-by-step instead of releasing to 100% of users on Day 1:
+  1. **Internal Testing:** Fast testing for up to 100 team testers.
+  2. **Closed / Open Beta:** Test on real user phones before public launch.
+  3. **Production Staged Rollout:** Release to `5% -> 20% -> 50% -> 100%` of users while watching crash dashboards—or distribute via company private MDM stores or direct `.apk` downloads.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Pipeline & Challenges Table
 
-#### End-to-End Release Pipeline & Challenges per Stage
 ```text
-[1. Release Build] ---> [2. Digital Signing] ---> [3. Play Listing & Review] ---> [4. Tracks & Rollout]
-  R8 shrink, .aab         .jks Upload Key +        Privacy/Data Safety,           Internal -> Closed ->
-  versionCode++           Play App Signing         Policy Audit                   Open -> Staged (10->100%)
+[1. Build Release .aab] ---> [2. Sign with .jks Key] ---> [3. Play Console Review] ---> [4. Tracks & Rollout]
+  R8 shrink, versionCode++    Play App Signing             Privacy & Data Safety        Internal -> Beta -> 5%..100%
 ```
 
-| Stage | Key Technical Actions | Potential Challenges & Mitigation |
-| :--- | :--- | :--- |
-| **1. Build & Optimization** | Enable R8, set `versionCode`, generate `.aab` | **Challenge:** R8 aggressively strips GSON/Retrofit model classes causing runtime `NullPointerException`.<br>**Fix:** Add `-keep` rules in `proguard-rules.pro`. |
-| **2. Digital Signing** | Create `.jks` keystore; enroll Play App Signing | **Challenge:** Losing a local keystore permanently blocks app updates on legacy APKs.<br>**Fix:** Enroll in **Play App Signing** + back up keystore securely offline. |
-| **3. Store Listing & Review** | Data Safety form, privacy policy, policy check | **Challenge:** Rejection due to sensitive permissions (`SEND_SMS`, background location) or outdated `targetSdkVersion`.<br>**Fix:** Remove unused permissions & adhere to current Target API deadlines. |
-| **4. Distribution & Monitoring** | Staged rollout + Android Vitals ANR monitoring | **Challenge:** OEM-specific crashes (e.g., Xiaomi/Samsung battery savers) affecting specific devices.<br>**Fix:** Release via Internal/Closed beta first and use **Staged Rollout** with Halt capability. |
+| Stage | What You Do | Common Challenge & Easy Fix |
+|---|---|---|
+| **1. Release Build** | Turn on R8 shrinker & export `.aab` | **Problem:** R8 deletes Gson/Retrofit model fields causing crashes.<br>**Fix:** Keep models using `-keep` rules in `proguard-rules.pro`. |
+| **2. App Signing** | Sign `.aab` with `.jks` keystore | **Problem:** Losing your old `.jks` key locks you out from updating legacy APKs.<br>**Fix:** Use **Play App Signing** + keep encrypted backup copies! |
+| **3. Store Review** | Submit listing, privacy & `.aab` | **Problem:** Google rejects apps for unused risky permissions (`SEND_SMS`, Location) or old `targetSdk`.<br>**Fix:** Remove unnecessary permissions & stay updated. |
+| **4. Distribution** | Beta tracks & Staged Rollout | **Problem:** App works on Pixel but crashes on Xiaomi/Samsung battery savers.<br>**Fix:** Test Beta first & use **Staged Rollout** so you can pause immediately! |
 
 ---
 
-### 4. Step-by-Step Worked Example (Gradle Release Configuration)
-
-Configuring `app/build.gradle` cleanly for a signed production `.aab` build with R8 minification:
-
+### 4. Step-by-Step Worked Example (`app/build.gradle`)
 ```groovy
 android {
     namespace "com.example.studynotes"
@@ -1662,13 +1528,12 @@ android {
         applicationId "com.example.studynotes"
         minSdk 24
         targetSdk 35
-        versionCode 4         // Must increase on every Play Store upload
-        versionName "1.3.0"   // User-visible version string
+        versionCode 4         // Increase +1 for every Play Store upload
+        versionName "1.3.0"   // Shown to users
     }
 
     signingConfigs {
         release {
-            // Load credentials securely from keystore.properties, never hardcode passwords in Git
             storeFile file("../upload-keystore.jks")
             storePassword System.getenv("KEYSTORE_PWD")
             keyAlias "upload_key"
@@ -1678,41 +1543,33 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled true       // Activates R8 code shrinking & obfuscation
-            shrinkResources true     // Strips unused drawables/layouts
+            minifyEnabled true       // Runs R8 shrinking & obfuscation
+            shrinkResources true     // Removes unused images/XML
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             signingConfig signingConfigs.release
         }
     }
 }
 ```
-Generate the final Play-ready bundle via terminal:
+Create the Play-ready `.aab` file via:
 ```bash
 ./gradlew bundleRelease
-# Outputs: app/build/outputs/bundle/release/app-release.aab
 ```
 
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Reduced Download Size:** `.aab` Dynamic Delivery strips unused CPU/density binaries, cutting APK download size by ~15–35%.
-  - **Cryptographic Integrity:** Guarantees users only install authentic, untampered updates from the verified publisher.
-  - **Safe Staged Rollouts:** Catches production bugs at 5% exposure before impacting millions of devices.
-- **Disadvantages:**
-  - **Strict Compliance Overhead:** Mandatory Data Safety audits, 12-tester closed-testing rules for new personal accounts, and multi-day review delays.
-- **Applications:** Publishing B2C consumer apps on Google Play, internal enterprise workforce apps via Managed Google Play, and regional OEM stores (Samsung Galaxy Store).
+- **Advantages:** `.aab` cuts user download sizes by 15–35%, Play App Signing prevents lost-key disasters, and Staged Rollouts prevent global crashes.
+- **Disadvantages:** Strict Play Store review waits (days) and mandatory 12-tester closed-testing rules for brand-new personal accounts.
+- **Applications:** Public Play Store apps, Enterprise company internal apps, Samsung Galaxy Store apps.
 
 ---
 
 ### 6. Exam Memory Hook
-- **4 Release Stages:** **Prepare/Build (`.aab` + R8)** -> **Sign (`.jks` Keystore + Play App Signing)** -> **Publish (Console + Policy Review)** -> **Distribute (Internal/Beta/Staged Rollout)**.
-- **Version Identity:** `versionCode` (strictly increasing integer used by OS/Store) vs. `versionName` (human string `"1.0.2"`).
-- **Mandatory Artifact:** Always state **Android App Bundle (`.aab`)** is required for new Google Play submissions instead of raw universal `.apk`.
-- **Top Challenges:** Lost Keystore, R8 stripping reflection models, Policy/Permission rejections, Device Fragmentation crashes.
-""",
-        "examTip": "Highlight **Android App Bundle (`.aab`)**, **Digital Keystore Signing**, **Testing Tracks (Internal/Closed/Open/Production)**, and **1 challenge per stage**.",
+- **4 Stages:** **1. Build (`.aab` + R8)** -> **2. Sign (`.jks` Keystore + Play App Signing)** -> **3. Publish (Console + Review)** -> **4. Distribute (Beta + Staged Rollout)**.
+- **Version Numbers:** `versionCode` = integer for Play Store (`1, 2, 3`); `versionName` = display text (`"1.3.0"`).
+- **4 Challenges:** R8 deleting needed code, Lost Keystore, Play Policy rejection, Brand/Device crashes.""",
+        "examTip": "Mention **Android App Bundle (`.aab`)**, **Keystore + Play App Signing**, **Testing Tracks (Internal/Beta/Staged)**, and **1 challenge per stage**.",
     },
     {
         "id": "mad-11",
@@ -1724,35 +1581,30 @@ Generate the final Play-ready bundle via terminal:
             ("Winter 2025", "Q.2 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**`AndroidManifest.xml`** is the mandatory master XML configuration file located at the root of an Android application module (`app/src/main/AndroidManifest.xml`). It acts as the app's **identity card and blueprint for the Android OS, build tools, and Google Play Store**, declaring the app's package name, required permissions, hardware features, minimum OS compatibility, and every app component (`Activity`, `Service`, `BroadcastReceiver`, `ContentProvider`).
+**`AndroidManifest.xml`** is the mandatory master setup file at the root of every Android app (`app/src/main/AndroidManifest.xml`). Think of it as the **app's official ID card and rulebook** for the Android OS and Google Play Store—telling Android what permissions the app needs, what hardware it uses, its icon/name, and listing every `Activity`, `Service`, `BroadcastReceiver`, and `ContentProvider`.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Role & Importance of `AndroidManifest.xml`
-- Before running a single line of Java/Kotlin code, the Android OS PackageManager reads the compiled manifest to determine **which screens exist**, **which home-launcher icon launches the app**, **what security permissions the user must grant**, and **which devices on Google Play are compatible**.
-
-#### Key Structural Elements & Component Declarations
-1. **Root `<manifest>` Element:**
-   - Declares XML namespaces (`xmlns:android="http://schemas.android.com/apk/res/android"`) and binds the app's unique identity (`package` / Gradle `applicationId`).
-2. **`<uses-permission>` & `<uses-feature>` Elements (Outside `<application>`):**
-   - `<uses-permission>`: Requests OS access to protected APIs such as `INTERNET`, `CAMERA`, `ACCESS_FINE_LOCATION`, or `POST_NOTIFICATIONS`.
-   - `<uses-feature>`: Signals Google Play filtering (e.g., `android.hardware.camera`, `required="false"` so tablets without cameras aren't blocked).
-3. **`<application>` Container Element:**
-   - Holds global app-wide metadata: `android:icon`, `android:label` (app name in launcher), `android:theme`, `android:allowBackup`, and custom `Application` class (`android:name`).
-4. **The 4 Core Android Application Components (Inside `<application>`):**
-   - **`<activity>`:** Registers every UI screen. Must declare `android:name`. On Android 12+ (API 31), any component containing an `<intent-filter>` *must* explicitly define `android:exported="true"` or `"false"`.
-   - **`<intent-filter>` (Launcher & Deep Links):** Nested inside components to declare capabilities. The entry screen uses `MAIN` action + `LAUNCHER` category so it appears in the device app drawer.
-   - **`<service>`:** Registers background/foreground services (e.g., music player, upload service) along with Android 14+ `android:foregroundServiceType`.
-   - **`<receiver>`:** Declares statically registered `BroadcastReceiver`s (e.g., `BOOT_COMPLETED` listener).
-   - **`<provider>`:** Registers `ContentProvider`s or `FileProvider`s specifying `android:authorities` and `android:exported="false"`.
+#### Main Parts of `AndroidManifest.xml`
+1. **Root `<manifest>` Tag:**
+   - Top outer tag holding the `xmlns:android` namespace and app identity.
+2. **`<uses-permission>` & `<uses-feature>` Tags (Outside `<application>`):**
+   - `<uses-permission>`: Asks permission for protected features like `INTERNET`, `CAMERA`, or `POST_NOTIFICATIONS`.
+   - `<uses-feature>`: Tells Google Play which hardware the app needs (put `required="false"` if camera/GPS is optional so tablets can still install!).
+3. **`<application>` Wrapper Tag:**
+   - Sets app-wide look and behavior: `android:icon` (launcher icon), `android:label` (app name), `android:theme`, and `android:allowBackup`.
+4. **The 4 Core Components Declared Inside `<application>`:**
+   - **`<activity>`:** Lists every UI screen. The first launch screen contains an **`<intent-filter>`** with **`MAIN`** + **`LAUNCHER`** so its icon shows in the phone's app menu! (Android 12+ requires `android:exported="true"` or `"false"` whenever `<intent-filter>` is present.)
+   - **`<service>`:** Registers background/music/sync services.
+   - **`<receiver>`:** Registers static `BroadcastReceiver` listeners (like `BOOT_COMPLETED`).
+   - **`<provider>`:** Registers `ContentProvider` or `FileProvider` data-sharing components (`android:authorities`).
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Tree Hierarchy & Component Table
 
-#### Manifest Tag Hierarchy
 ```text
 <manifest>
   |-- <uses-permission android:name="..." />
@@ -1766,36 +1618,35 @@ Generate the final Play-ready bundle via terminal:
                       android:authorities="com.example.app.provider" />
 ```
 
-#### Component Tags Summary Table
-| XML Element | Android Component | Key Attributes |
-| :--- | :--- | :--- |
-| `<activity>` | UI Screen | `android:name`, `android:exported`, `android:screenOrientation` |
-| `<service>` | Background Worker | `android:name`, `android:foregroundServiceType`, `android:exported` |
-| `<receiver>` | Event Listener | `android:name`, `android:enabled`, `android:exported` |
-| `<provider>` | Shared Data Store | `android:authorities`, `android:exported`, `android:grantUriPermissions` |
-| `<uses-permission>` | Security Access | `android:name="android.permission.INTERNET"` |
+| XML Tag | Component Registered | Important Attributes |
+|---|---|---|
+| `<activity>` | UI Screen | `android:name`, `android:exported`, `<intent-filter>` |
+| `<service>` | Background Worker | `android:name`, `android:exported`, `android:foregroundServiceType` |
+| `<receiver>` | Broadcast Listener | `android:name`, `android:exported`, `android:enabled` |
+| `<provider>` | Shared Data Provider | `android:name`, `android:authorities`, `android:exported` |
+| `<uses-permission>` | Security Access | `android:name="android.permission.CAMERA"` |
 
 ---
 
-### 4. Step-by-Step Worked Example (Complete Annotated Manifest)
+### 4. Step-by-Step Worked Example (Complete `AndroidManifest.xml`)
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 1. Security Permissions & Hardware Requirements -->
+    <!-- 1. Permissions & Hardware Outside <application> -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
-    <!-- 2. Global Application Metadata -->
+    <!-- 2. Global App Settings -->
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/Theme.Material3.DayNight">
 
-        <!-- 3. Entry Point Activity (Visible in App Launcher) -->
+        <!-- 3. Entry Launch Screen -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -1805,26 +1656,19 @@ Generate the final Play-ready bundle via terminal:
             </intent-filter>
         </activity>
 
-        <!-- Secondary Internal Activity -->
-        <activity
-            android:name=".ProfileActivity"
-            android:exported="false" />
+        <activity android:name=".ProfileActivity" android:exported="false" />
 
-        <!-- 4. Background Audio Service -->
-        <service
-            android:name=".AudioPlaybackService"
-            android:exported="false" />
+        <!-- 4. Background Music Service -->
+        <service android:name=".AudioPlaybackService" android:exported="false" />
 
-        <!-- 5. Broadcast Receiver for System Boot -->
-        <receiver
-            android:name=".ReminderBootReceiver"
-            android:exported="true">
+        <!-- 5. Broadcast Receiver -->
+        <receiver android:name=".ReminderBootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
 
-        <!-- 6. ContentProvider (FileProvider for Camera Photo Sharing) -->
+        <!-- 6. ContentProvider (FileProvider) -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="com.example.studynotes.fileprovider"
@@ -1842,25 +1686,18 @@ Generate the final Play-ready bundle via terminal:
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Centralized Security Auditing:** Users and Google Play can inspect every permission and entry point from one declarative XML file.
-  - **Automatic Launcher & Deep-Link Wiring:** Enables OS integration ("Open with..." sheets) cleanly without code reflection.
-  - **Device Filtering:** Play Store prevents incompatible downloads (e.g., NFC-only apps on non-NFC tablets).
-- **Disadvantages:**
-  - **Strict Startup Failure if Omitted:** Forgetting to declare an Activity inside `<application>` causes immediate `ActivityNotFoundException` at runtime.
-  - **API 31+ Crash Rule:** Omitting `android:exported` on any component with an `<intent-filter>` halts Gradle compilation.
-- **Applications:** Every Android APK/AAB requires exactly one merged `AndroidManifest.xml` to configure permissions, deep links, launcher entry points, and Firebase/AdMob metadata.
+- **Advantages:** Lets Android and Play Store see every permission and entry screen from one clean file before running code, and filters out incompatible phones automatically.
+- **Disadvantages:** Forgetting to declare an Activity crashes the app immediately (`ActivityNotFoundException`); forgetting `android:exported` on Android 12+ stops the app from compiling.
+- **Applications:** Every Android app needs `AndroidManifest.xml` for permissions, app icons, deep links, and AdMob/Firebase config.
 
 ---
 
 ### 6. Exam Memory Hook
-- **All 4 Components Inside `<application>`:** `<activity>`, `<service>`, `<receiver>`, `<provider>`.
-- **Permissions Outside `<application>`:** `<uses-permission>` and `<uses-feature>` sit directly under `<manifest>`, *sibling* to `<application>`.
-- **Launcher Filter Pair:** `action.MAIN` + `category.LAUNCHER` puts the app icon in the user's app drawer.
-- **`android:exported` Rule (API 31+):** Mandatory on every component with an `<intent-filter>` (`true` for launcher/external hooks, `false` for internal-only components).
-""",
-        "examTip": "Show how `<application>` encloses all 4 Android components (`<activity>`, `<service>`, `<receiver>`, `<provider>`) plus `<uses-permission>` and `<intent-filter>`.",
+- **4 Components Inside `<application>`:** `<activity>`, `<service>`, `<receiver>`, `<provider>`.
+- **Permissions Sit Outside `<application>`:** directly under `<manifest>`.
+- **App Drawer Pair:** `action.MAIN` + `category.LAUNCHER` makes the app icon show up!
+- **`android:exported` Rule:** Required on any component using `<intent-filter>` on Android 12+.""",
+        "examTip": "Show `<application>` wrapping all 4 components (`<activity>`, `<service>`, `<receiver>`, `<provider>`) plus `<uses-permission>` and the `MAIN`/`LAUNCHER` filter.",
     },
     {
         "id": "mad-12",
@@ -1872,46 +1709,43 @@ Generate the final Play-ready bundle via terminal:
             ("Summer 2026", "Q.2 (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-A **View** (`android.view.View`) is the fundamental base building block for all visible user interface components in Android. Each `View` occupies a rectangular area on the screen and handles **measurement, layout, drawing**, and **touch/click event handling** (such as text labels, input boxes, buttons, checkboxes, and images), whereas `ViewGroup` is a subclass of `View` that acts as an invisible layout container for child Views.
+A **View** (`android.view.View`) is the basic visible building block of every Android screen—anything you can see or tap on a screen (like labels, text boxes, buttons, pictures, and checkboxes) is a `View`. Every `View` takes up a neat rectangular area, draws itself on screen, and listens for user taps or typing, while **`ViewGroup`** (Layouts) holds and arranges multiple `View`s together.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Common Universal View Properties
-Every Android `View` requires `android:layout_width` and `android:layout_height` (commonly `"match_parent"`, `"wrap_content"`, or fixed `dp`), alongside optional properties like `android:id`, `android:padding`, `android:layout_margin`, and `android:visibility` (`visible`, `invisible`, `gone`).
+#### Universal Properties Shared by All Views
+Every View requires `android:layout_width` and `android:layout_height` (`"match_parent"`, `"wrap_content"`, or exact `dp`), along with `android:id` (unique name), `android:padding` (inner gap), `android:layout_margin` (outer gap), and `android:visibility`.
 
-#### Three Commonly Used Android Views in Detail
+#### 3 Most Commonly Used Android Views in Detail
 
-1. **`TextView` (`android.widget.TextView`):**
-   - **Purpose:** Displays read-only formatted text labels, headings, paragraphs, or dynamic status text to the user.
+1. **`TextView` (Read-Only Text Label):**
+   - **Job:** Shows headings, labels, prices, or instructions on screen.
    - **Unique Properties:**
-     - `android:text`: Literal string or `@string/...` resource to display.
-     - `android:textSize`: Font size strictly defined in scale-independent pixels (`sp`, e.g., `18sp`) so user accessibility font scaling works.
-     - `android:textColor` & `android:textStyle`: Text hex color (`#1E293B`) and weight (`bold`, `italic`).
-     - `android:maxLines` & `android:ellipsize="end"`: Limits long text lines cleanly with `...`.
+     - `android:text`: The string to display (`"Welcome"` or `@string/title`).
+     - `android:textSize`: Text size always written in **`sp`** (`18sp`) so users with large phone fonts can read easily.
+     - `android:textColor` & `android:textStyle`: Hex color (`#0F172A`) and font style (`bold`, `italic`).
+     - `android:maxLines` & `android:ellipsize="end"`: Cuts off overly long lines neatly with `...`.
 
-2. **`EditText` (`android.widget.EditText`):**
-   - **Purpose:** A direct subclass of `TextView` providing an editable text input box for forms, search bars, passwords, and numbers.
+2. **`EditText` (Typing Input Box):**
+   - **Job:** Inherits from `TextView`, letting users type names, emails, passwords, and phone numbers.
    - **Unique Properties:**
-     - `android:hint`: Gray placeholder prompt that automatically disappears when the user types.
-     - `android:inputType`: Configures soft keyboard layout and masking (`textEmailAddress`, `numberPassword`, `phone`, `textCapWords`).
-     - `android:maxLength` & `android:imeOptions`: Caps input character count and sets keyboard action key (`actionSearch`, `actionDone`).
+     - `android:hint`: Light gray helper text that disappears as soon as the user starts typing.
+     - `android:inputType`: Picks the right phone keyboard automatically (`textEmailAddress` shows `@`, `phone` shows numbers, `textPassword` hides letters with dots).
+     - `android:maxLength` & `android:imeOptions`: Limits character count and sets keyboard corner button (`actionSearch`, `actionDone`).
 
-3. **`Button` (`android.widget.Button`):**
-   - **Purpose:** Tactile push-button widget (another subclass of `TextView`) that triggers a user action when clicked.
+3. **`Button` (Clickable Action Button):**
+   - **Job:** A clickable push button triggering actions like *Save*, *Login*, or *Pay*.
    - **Unique Properties:**
-     - `android:backgroundTint`: Applies Material fill color without stripping button elevation/ripple feedback.
-     - `android:enabled`: Accepts `"true"` or `"false"` to disable submissions until form validation passes.
-     - `app:cornerRadius` / `android:drawableStart`: Shapes rounded Material buttons and embeds leading icons cleanly.
-
-*(Other common Views include `ImageView` [`android:src`, `android:scaleType`], `CheckBox`, `RadioButton`, `Spinner`, `Switch`, and `ProgressBar`.)*
+     - `android:backgroundTint`: Colors the Material button cleanly without losing its rounded shape or ripple click effect.
+     - `android:enabled`: `"true"` or `"false"` to gray out submits until inputs look valid.
+     - `android:drawableStart`: Places a small icon cleanly beside the button text.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Class Tree & Quick Reference Table
 
-#### Android `View` Class Hierarchy
 ```text
                   java.lang.Object
                          |
@@ -1929,18 +1763,16 @@ Every Android `View` requires `android:layout_width` and `android:layout_height`
           '-- CheckBox / Switch
 ```
 
-#### Quick Reference Table: Unique Properties of 3 Views
-| View Widget | Inherited Parent | 4 Signature XML Attributes | Key Java/Kotlin Method |
-| :--- | :--- | :--- | :--- |
-| **`TextView`** | `View` | `text`, `textSize` (`sp`), `textStyle`, `ellipsize` | `tv.setText("Hello")` |
+| View Widget | Parent | 4 Key XML Attributes | Common Java Call |
+|---|---|---|---|
+| **`TextView`** | `View` | `text`, `textSize` (`sp`), `textStyle`, `ellipsize` | `tv.setText("Hi")` |
 | **`EditText`** | `TextView` | `hint`, `inputType`, `maxLength`, `imeOptions` | `et.getText().toString()` |
 | **`Button`** | `TextView` | `text`, `backgroundTint`, `enabled`, `drawableStart` | `btn.setOnClickListener(...)` |
 
 ---
 
-### 4. Step-by-Step Worked Example (Interactive Greeter XML + Java)
+### 4. Step-by-Step Worked Example (Greeter Screen XML + Java)
 
-#### Step 1: Define `TextView`, `EditText`, and `Button` inside `res/layout/activity_greet.xml`
 ```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -1948,7 +1780,6 @@ Every Android `View` requires `android:layout_width` and `android:layout_height`
     android:orientation="vertical"
     android:padding="20dp">
 
-    <!-- 1. TextView Heading -->
     <TextView
         android:id="@+id/tvGreeting"
         android:layout_width="match_parent"
@@ -1958,7 +1789,6 @@ Every Android `View` requires `android:layout_width` and `android:layout_height`
         android:textSize="22sp"
         android:textStyle="bold" />
 
-    <!-- 2. EditText User Input -->
     <EditText
         android:id="@+id/etStudentName"
         android:layout_width="match_parent"
@@ -1968,7 +1798,6 @@ Every Android `View` requires `android:layout_width` and `android:layout_height`
         android:inputType="textPersonName"
         android:maxLength="40" />
 
-    <!-- 3. Button Trigger -->
     <Button
         android:id="@+id/btnGreet"
         android:layout_width="match_parent"
@@ -1978,8 +1807,6 @@ Every Android `View` requires `android:layout_width` and `android:layout_height`
         android:text="Say Hello" />
 </LinearLayout>
 ```
-
-#### Step 2: Bind Views and Handle Click Event in `GreetActivity.java`
 ```java
 TextView tvGreeting = findViewById(R.id.tvGreeting);
 EditText etStudentName = findViewById(R.id.etStudentName);
@@ -1990,7 +1817,7 @@ btnGreet.setOnClickListener(v -> {
     if (!name.isEmpty()) {
         tvGreeting.setText("Hello, " + name + "!");
     } else {
-        etStudentName.setError("Name cannot be blank");
+        etStudentName.setError("Please enter your name");
     }
 });
 ```
@@ -1998,23 +1825,17 @@ btnGreet.setOnClickListener(v -> {
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Built-in Accessibility & State Saving:** Native `EditText` and `TextView` automatically save input text on configuration changes when assigned an `android:id` and support screen readers via `contentDescription`.
-  - **Zero Custom Drawing Overhead:** Developers compose rich forms rapidly from pre-tested OS widgets.
-- **Disadvantages:**
-  - Deeply nested view trees increase layout measure/draw time; large scrollable item lists must use **`RecyclerView`** rather than populating hundreds of standalone `TextView`s.
-- **Applications:** Login screens, search headers, product detail cards, interactive calculators, registration forms.
+- **Advantages:** Ready-made accessibility support, automatic text preservation on screen rotation (when `android:id` is set), and fast drag-and-drop UI design.
+- **Disadvantages:** Creating hundreds of Views manually for long lists lags—use **`RecyclerView`** for long scrollable lists instead.
+- **Applications:** Login screens, search headers, calculators, registration forms.
 
 ---
 
 ### 6. Exam Memory Hook
-- **`View` vs `ViewGroup`:** **`View`** = visible leaf widget user sees/taps (`Button`, `TextView`); **`ViewGroup`** = invisible layout parent (`LinearLayout`).
-- **Measurement Units Rule:** Use **`sp`** (Scale-independent Pixels) for `textSize` and **`dp`** (Density-independent Pixels) for padding, margins, and widths.
-- **Hierarchy Fact:** Both **`EditText`** and **`Button`** inherit directly from **`TextView`**, so both share `android:text`, `textSize`, and `textColor`.
-- **`setError()` Bonus:** Built-in `et.setError("msg")` highlights invalid form fields cleanly without extra widgets.
-""",
-        "examTip": "Use `sp` for text sizes (`textSize`) and `dp` for margins/dimensions, and highlight `android:inputType` on `EditText`.",
+- **`View` vs `ViewGroup`:** **`View`** = visible widget (`Button`, `TextView`); **`ViewGroup`** = invisible layout box (`LinearLayout`).
+- **Units Rule:** **`sp`** for text (`textSize`), **`dp`** for padding, margins, and sizes!
+- **Inheritance:** Both **`EditText`** and **`Button`** extend **`TextView`**!""",
+        "examTip": "Use **`sp` for `textSize`** and **`dp` for margins/sizes**, highlight `android:inputType` on `EditText`, and show clean XML + Java code.",
     },
     {
         "id": "mad-13",
@@ -2026,67 +1847,61 @@ btnGreet.setOnClickListener(v -> {
             ("Summer 2026", "Q.2 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-Designing an interactive **Profile Edit Form** in Android involves combining responsive **`ViewGroup` containers** with structured input **`View` widgets** so users can comfortably upload an avatar and edit multi-field text information across varied phone screen heights without the soft keyboard hiding submit buttons.
+To build a clean **Profile Edit Form** in Android, you combine a scrollable layout container with focused UI widgets (`ImageView`, `TextView`, `EditText`, `Button`) so users can easily update their photo, username, email, phone number, and multi-line bio on any phone—even when the on-screen keyboard pops up and covers half the display!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Part (i): Identification of Layout & Views Used
-1. **Outer Container — `ScrollView` wrapping a vertical `LinearLayout`:**
-   - **Why `ScrollView`?** When the user taps the *Bio* or *Mobile Number* box, Android opens the on-screen soft keyboard covering ~40% of the screen. Wrapping the vertical `LinearLayout` inside a `ScrollView` guarantees every field and the *"Save Profile"* button remains reachable on smaller devices.
-   - **Why vertical `LinearLayout` inside?** Form inputs follow a clear top-to-bottom linear sequence with uniform spacing (`match_parent` width, `wrap_content` height).
-2. **UI Views Mapped to Each Form Field:**
-   - **Profile Picture:** `ImageView` (squared `110dp x 110dp` preview with `contentDescription`) + `"Change Photo"` `Button`.
-   - **Form Section Labels:** `TextView` headings (`"Username"`, `"Email Address"`, `"Mobile Number"`, `"Bio"`).
-   - **Username Input:** `EditText` with `android:inputType="textPersonName"`.
-   - **Email Address Input:** `EditText` with `android:inputType="textEmailAddress"` (shows `@` key directly on soft keyboard).
-   - **Mobile Number Input:** `EditText` with `android:inputType="phone"` and `android:maxLength="15"` (opens numeric dial-pad keyboard).
-   - **Bio Information Input:** `EditText` with `android:inputType="textMultiLine"`, `android:minLines="4"`, and `android:gravity="top|start"` so multi-line paragraphs align cleanly at the top-left corner.
+#### Part (i): Identifying the Best Layout & Views
+1. **Chosen Layout — `ScrollView` wrapping a vertical `LinearLayout`:**
+   - **Why `ScrollView`?** When a user taps the *Phone* or *Bio* box, the keyboard slides up and covers 40% of small phone screens. Wrapping inside a **`ScrollView`** lets the user scroll smoothly to reach every input box and the *"Save Profile"* button!
+   - **Why vertical `LinearLayout` inside?** Form inputs go neatly top-to-bottom in one clean column (`ScrollView` only holds 1 direct child!).
+2. **Views Mapped to Each Form Field:**
+   - **Profile Picture:** `ImageView` (`110dp x 110dp` photo preview) + `"Change Photo"` `Button`.
+   - **Field Titles:** `TextView` labels (`"Username"`, `"Email Address"`, `"Mobile Number"`, `"Bio"`).
+   - **Username:** `EditText` (`android:inputType="textPersonName"`).
+   - **Email Address:** `EditText` (`android:inputType="textEmailAddress"` — puts `@` on the keyboard automatically!).
+   - **Mobile Number:** `EditText` (`android:inputType="phone"`, `android:maxLength="15"` — opens numeric dial pad!).
+   - **Bio Information:** `EditText` (`android:inputType="textMultiLine"`, `android:minLines="4"`, `android:gravity="top|start"` so typing starts at top-left).
    - **Submit Action:** `Button` (`"Save Profile"`).
 
-#### Component Mapping Table
-| Form Requirement | Selected Android Component | Essential XML Attributes |
-| :--- | :--- | :--- |
-| Scrollable screen wrapper | `ScrollView` + `LinearLayout` | `android:orientation="vertical"`, `android:fillViewport="true"` |
-| Profile Picture | `ImageView` + `Button` | `110dp x 110dp`, `scaleType="centerCrop"` |
-| Username | `EditText` | `inputType="textPersonName"`, `hint` |
-| Email Address | `EditText` | `inputType="textEmailAddress"` |
+#### Component Table
+| Form Part | Android Component | Key XML Settings |
+|---|---|---|
+| Outer Scroll Wrapper | `ScrollView` + vertical `LinearLayout` | `fillViewport="true"`, `orientation="vertical"` |
+| Profile Photo | `ImageView` + `Button` | `110dp x 110dp`, `scaleType="centerCrop"` |
+| Username | `EditText` | `inputType="textPersonName"` |
+| Email | `EditText` | `inputType="textEmailAddress"` |
 | Mobile Number | `EditText` | `inputType="phone"`, `maxLength="15"` |
-| Bio Information | `EditText` | `inputType="textMultiLine"`, `minLines="4"`, `gravity="top|start"` |
+| Bio Box | `EditText` | `inputType="textMultiLine"`, `minLines="4"`, `gravity="top|start"` |
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Sketch of the Form
 
-#### Wireframe Blueprint of the Profile Edit Form
 ```text
 +------------------------------------------+
-|            Edit User Profile             |
-|                                          |
-|              [  (Avatar)  ]              |  <-- ImageView
-|              [Change Photo]              |  <-- Button
-|                                          |
+|              Edit Profile                |
+|              [ (Photo) ]                 | <-- ImageView
+|             [Change Photo]               | <-- Button
 |  Username:                               |
-|  [ Aarav Patel                        ]  |  <-- EditText (textPersonName)
+|  [ Aarav Patel                         ] | <-- EditText (textPersonName)
 |  Email Address:                          |
-|  [ aarav@example.com                  ]  |  <-- EditText (textEmailAddress)
+|  [ aarav@example.com                   ] | <-- EditText (textEmailAddress)
 |  Mobile Number:                          |
-|  [ +91 98765 43210                    ]  |  <-- EditText (phone)
+|  [ +91 9876543210                      ] | <-- EditText (phone)
 |  Bio:                                    |
-|  [ Android developer passionate about  ] |  <-- EditText (textMultiLine,
-|  [ clean UI & mobile systems.          ] |               minLines=4)
-|                                          |
-|  [            SAVE PROFILE            ]  |  <-- Button
+|  [ Android developer who loves clean UI ]| <-- EditText (textMultiLine,
+|  [ and simple mobile apps.             ] |               minLines=4)
+|  [            SAVE PROFILE             ] | <-- Button
 +------------------------------------------+
-   (Wrapped inside ScrollView for keyboard safety)
+   (Inside ScrollView so keyboard never hides fields!)
 ```
 
 ---
 
 ### 4. Step-by-Step Worked Example (Part ii: Complete `activity_edit_profile.xml`)
-
-Save this layout inside `res/layout/activity_edit_profile.xml`:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -2109,7 +1924,7 @@ Save this layout inside `res/layout/activity_edit_profile.xml`:
             android:textSize="22sp"
             android:textStyle="bold" />
 
-        <!-- Profile Picture + Change Trigger -->
+        <!-- Profile Picture -->
         <ImageView
             android:id="@+id/ivProfilePic"
             android:layout_width="110dp"
@@ -2143,7 +1958,7 @@ Save this layout inside `res/layout/activity_edit_profile.xml`:
             android:hint="Enter username"
             android:inputType="textPersonName" />
 
-        <!-- Email Address -->
+        <!-- Email -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -2174,7 +1989,7 @@ Save this layout inside `res/layout/activity_edit_profile.xml`:
             android:inputType="phone"
             android:maxLength="15" />
 
-        <!-- Bio Information -->
+        <!-- Bio -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -2192,7 +2007,7 @@ Save this layout inside `res/layout/activity_edit_profile.xml`:
             android:maxLength="200"
             android:minLines="4" />
 
-        <!-- Submit Button -->
+        <!-- Save Button -->
         <Button
             android:id="@+id/btnSaveProfile"
             android:layout_width="match_parent"
@@ -2208,28 +2023,21 @@ Save this layout inside `res/layout/activity_edit_profile.xml`:
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Keyboard-Adaptive Scrolling:** `ScrollView` prevents overlapping or clipped fields on compact phones or landscape mode.
-  - **Smart Soft Keyboard UX:** Distinct `inputType` attributes immediately display numeric pads for phone numbers and `@` symbols for emails.
-  - **Readable Visual Hierarchy:** Clear bold labels paired with spacious `20dp` margins reduce form fatigue.
-- **Disadvantages:**
-  - `ScrollView` supports only **one direct child** (which is why all widgets must sit inside a single inner `LinearLayout`).
-- **Applications:** Account settings, onboarding KYC registration forms, LinkedIn/Instagram profile editors, e-commerce shipping address forms.
+- **Advantages:** Keyboard never hides lower fields (`ScrollView`), smart keyboard layouts automatically match email/phone inputs, and clean spacing feels pleasant on small phones.
+- **Disadvantages:** `ScrollView` allows **only one direct child** (`LinearLayout`), so placing two views directly inside `ScrollView` causes a crash.
+- **Applications:** Profile editors, registration/KYC forms, shipping checkout pages.
 
 ---
 
 ### 6. Exam Memory Hook
-- **Container Choice Formula:** Always wrap vertical form `LinearLayout` inside a **`ScrollView`** (note: `ScrollView` holds *only 1 child*).
-- **Exact `inputType` Quartet:**
+- **Container Pair:** **`ScrollView` -> 1 vertical `LinearLayout`**.
+- **4 Smart `inputType` Values:**
   - Username -> `textPersonName`
   - Email -> `textEmailAddress`
   - Phone -> `phone`
   - Bio -> `textMultiLine` + `minLines="4"` + `gravity="top|start"`
-- **Units Checklist:** `dp` for ImageView (`110dp`) and padding (`20dp`); `sp` for headings (`22sp`).
-- **Accessibility Tip:** Never skip `android:contentDescription` on `ImageView`.
-""",
-        "examTip": "Choosing **`ScrollView` + `LinearLayout (vertical)`** and setting distinct **`android:inputType`** values (`textEmailAddress`, `phone`, `textMultiLine`) earns full practical marks.",
+- **Units:** `dp` for image/padding, `sp` for text sizes!""",
+        "examTip": "Identify **`ScrollView` + vertical `LinearLayout`** clearly and set specific **`android:inputType`** values (`textEmailAddress`, `phone`, `textMultiLine`) for full marks.",
     },
     {
         "id": "mad-14",
@@ -2241,67 +2049,62 @@ Save this layout inside `res/layout/activity_edit_profile.xml`:
             ("Winter 2025", "Q.3 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-A **Content Provider** (`android.content.ContentProvider`) is one of Android's four foundational application components that manages access to a structured repository of application data and provides a **secure, standardized IPC interface** to share that data safely across different applications. Because each Android app runs in an isolated security sandbox, an external app cannot directly read another app's SQLite file; instead, it sends queries through a **`ContentResolver`** addressed by a uniform **`Content URI`**.
+A **Content Provider** (`android.content.ContentProvider`) is one of Android's 4 core components that manages a structured set of data and lets **other apps safely read or edit allowed parts of that data**. Normally, Android locks every app inside its own private space so WhatsApp cannot sneak into your Contacts app's private SQLite file directly—instead, WhatsApp asks Android's **`ContentResolver`** using a standard **`Content URI`** address!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Core Content Provider Architecture
-1. **`ContentProvider` (Data Owner):** Encapsulates underlying storage (SQLite database, files, or cloud sync cache) and exposes 6 uniform CRUD methods: `query()`, `insert()`, `update()`, `delete()`, `getType()`, and `onCreate()`.
-2. **`ContentResolver` (Client Proxy):** Any app wishing to read or modify external data obtains `getContentResolver()` from `Context` and calls `query()`, `insert()`, etc., delegating Binder IPC cleanly to the target provider.
-3. **Content URI (`content://authority/path/id`):** Unique address identifying provider and table:
-   - `content://` -> Mandatory scheme.
-   - `authority` -> Globally unique provider name (e.g., `com.android.contacts`).
-   - `path` -> Target table/entity (e.g., `contacts`, `data/phones`).
-   - `id` -> Optional specific row ID.
-4. **MIME Types (`getType()`):** Returns `vnd.android.cursor.dir/...` for multiple rows or `vnd.android.cursor.item/...` for a single row.
+#### How Content Providers Work (4 Key Terms)
+1. **`ContentProvider` (Data Owner):** Wraps data (SQLite DB or files) and gives 6 standard methods: `query()`, `insert()`, `update()`, `delete()`, `getType()`, and `onCreate()`.
+2. **`ContentResolver` (Client Helper):** Other apps call `getContentResolver()` to request data cleanly without touching raw database files.
+3. **Content URI (`content://authority/path/id`):** The web-like address naming which provider and table you want:
+   - `content://` -> Fixed prefix.
+   - `authority` -> Unique provider name (e.g., `com.android.contacts`).
+   - `path` -> Specific table (e.g., `phones`).
+4. **Permissions Protection:** Calling apps must hold manifest/runtime permissions like `READ_CONTACTS` before Android lets `ContentResolver` pass queries through!
 
-#### Built-in Native Content Providers in Android
-| Built-in Provider Package / Class | Authority / Managed Data | Common Permission Needed |
-| :--- | :--- | :--- |
-| **`ContactsContract`** | Phone contacts, emails, display names, phone numbers | `READ_CONTACTS` / `WRITE_CONTACTS` |
-| **`MediaStore`** | Shared images, audio tracks, videos, and downloads | `READ_MEDIA_IMAGES` / `AUDIO` / `VIDEO` |
-| **`CalendarContract`** | User calendar events, schedules, and reminders | `READ_CALENDAR` / `WRITE_CALENDAR` |
-| **`CallLog`** | Incoming, outgoing, and missed call histories | `READ_CALL_LOG` |
-| **`UserDictionary`** | User-added custom autocomplete keyboard words | `READ_USER_DICTIONARY` |
-| **`Settings.System`** | Device brightness, screen timeout, ringtone configuration | `WRITE_SETTINGS` |
+#### Built-in Native Android Content Providers
+| Built-in Provider | What Data It Shares | Permission Required |
+|---|---|---|
+| **`ContactsContract`** | Phone contacts, names, numbers, emails | `READ_CONTACTS` / `WRITE_CONTACTS` |
+| **`MediaStore`** | Photos, songs, videos, downloads on phone | `READ_MEDIA_IMAGES` / `AUDIO` / `VIDEO` |
+| **`CalendarContract`** | User calendar events & reminders | `READ_CALENDAR` / `WRITE_CALENDAR` |
+| **`CallLog`** | Recent incoming/outgoing/missed calls | `READ_CALL_LOG` |
+| **`UserDictionary`** | Saved custom keyboard words | `READ_USER_DICTIONARY` |
+| **`Settings.System`** | Brightness, ringtone, screen timeout | `WRITE_SETTINGS` |
 
-#### Deep Dive: `ContactsContract` Content Provider
-- `ContactsContract` exposes device address-book records cleanly across three normalized tables (`Contacts`, `RawContacts`, and `Data`) via predefined URIs like `ContactsContract.CommonDataKinds.Phone.CONTENT_URI`.
-- Third-party apps (WhatsApp, Truecaller, Telegram) query `ContactsContract` through `ContentResolver.query()`, receiving a standard `Cursor` without ever needing direct SQL access to the Contacts database.
+#### Detailed Look at `ContactsContract`
+- `ContactsContract` stores your device address book cleanly and lets approved apps (WhatsApp, Truecaller) query `ContactsContract.CommonDataKinds.Phone.CONTENT_URI` via `getContentResolver().query()`, receiving back a standard `Cursor` holding display names and phone numbers!
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Cross-App Flow Diagram
 
-#### Cross-App Data Access via ContentProvider
 ```text
-+-------------------------+        1. query(CONTENT_URI)        +-------------------------+
-| Client App (e.g. App A) | ----------------------------------> | ContentResolver         |
-| [Needs READ_CONTACTS]   |                                     | (Android Framework)     |
-+-------------------------+                                     +------------+------------+
-            ^                                                                |
-            | 4. Returns Cursor                                   2. IPC     | Checks authority
-            |    (Name, Number)                                   Binder     | & permissions
-            |                                                                v
-+-----------+-------------+        3. Reads SQLite              +------------+------------+
-| SQLite / Contacts DB    | <---------------------------------- | ContactsProvider        |
-| (Sandboxed Storage)     |                                     | (android.content.CP)    |
-+-------------------------+                                     +-------------------------+
++-------------------------+      1. query(CONTENT_URI)     +-------------------------+
+| Your App (needs Contact)| -----------------------------> | ContentResolver         |
+| [Has READ_CONTACTS]     |                                | (Android Bridge)        |
++-------------------------+                                +------------+------------+
+            ^                                                           |
+            | 4. Returns Cursor                             2. Checks   | permission &
+            |    (Names + Numbers)                          authority   | passes request
+            |                                                           v
++-----------+-------------+      3. Queries Contacts DB    +------------+------------+
+| Contacts SQLite DB      | <----------------------------- | ContactsContentProvider |
++-------------------------+                                +-------------------------+
 ```
 
 ---
 
-### 4. Step-by-Step Worked Example (Querying Contacts via `ContactsContract`)
+### 4. Step-by-Step Worked Example (`ContactsContract`)
 
-**Step 1:** Declare the Contacts read permission in `AndroidManifest.xml` (and request at runtime on Android 6.0+):
+**Step 1:** Declare permission in `AndroidManifest.xml`:
 ```xml
 <uses-permission android:name="android.permission.READ_CONTACTS" />
 ```
 
-**Step 2:** Query `ContactsContract.CommonDataKinds.Phone.CONTENT_URI` using `ContentResolver` and iterate over the returned `Cursor`:
-
+**Step 2:** Ask permission and read contact names + phone numbers via `ContentResolver`:
 ```java
 package com.example.contactsdemo;
 
@@ -2344,29 +2147,22 @@ public class ContactsActivity extends AppCompatActivity {
         ContentResolver resolver = getContentResolver();
 
         Uri phoneUri = ContactsContract.CommonDataKinds.Phone.CONTENT_URI;
-        String[] projection = {
+        String[] columns = {
                 ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
                 ContactsContract.CommonDataKinds.Phone.NUMBER
         };
 
         Cursor cursor = resolver.query(
-                phoneUri,
-                projection,
-                null,
-                null,
+                phoneUri, columns, null, null,
                 ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME + " ASC"
         );
 
         if (cursor != null) {
-            int nameCol = cursor.getColumnIndexOrThrow(
-                    ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME);
-            int numCol = cursor.getColumnIndexOrThrow(
-                    ContactsContract.CommonDataKinds.Phone.NUMBER);
+            int nameCol = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME);
+            int numCol = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.NUMBER);
 
             while (cursor.moveToNext()) {
-                String name = cursor.getString(nameCol);
-                String number = cursor.getString(numCol);
-                contactList.add(name + " : " + number);
+                contactList.add(cursor.getString(nameCol) + " : " + cursor.getString(numCol));
             }
             cursor.close();
         }
@@ -2378,24 +2174,17 @@ public class ContactsActivity extends AppCompatActivity {
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Enforced Cross-App Security:** Shares selected rows/columns safely via granular URI & read/write manifest permissions without breaking app sandboxing.
-  - **Storage Abstraction:** Client apps use uniform `ContentResolver` APIs regardless of whether backing storage uses SQLite, files, or network APIs.
-  - **Automatic UI Sync:** Supports `ContentObserver` so UI loaders refresh when underlying data updates.
-- **Disadvantages:**
-  - **Verbosity & IPC Overhead:** Writing a custom `ContentProvider` requires strict URI matching (`UriMatcher`) and MIME type handling.
-- **Applications:** Messaging apps syncing device contacts, Photo pickers reading `MediaStore.Images`, Calendar sync integrations, Secure file sharing via `FileProvider`.
+- **Advantages:** Keeps app data secure behind explicit user permissions, hides database storage details behind clean URIs, and shares data smoothly across separate apps.
+- **Disadvantages:** Writing your *own* custom `ContentProvider` requires extra URI matching setup code.
+- **Applications:** WhatsApp syncing phone contacts, Instagram/Gallery reading `MediaStore` photos, sharing camera files via `FileProvider`.
 
 ---
 
 ### 6. Exam Memory Hook
-- **Communication Pair:** **Client** uses **`ContentResolver`** -> sends **`content://authority/path`** -> handled by **`ContentProvider`**.
+- **3-Step Chain:** **Your App** -> **`ContentResolver`** -> **`content://authority/path`** -> **`ContentProvider`**.
 - **6 Provider Methods:** `onCreate`, `query`, `insert`, `update`, `delete`, `getType`.
-- **4+ Built-in Providers:** `ContactsContract`, `MediaStore`, `CalendarContract`, `CallLog`, `UserDictionary`, `Settings`.
-- **Cursor Rule:** Never forget `cursor.close()` after `ContentResolver.query()`.
-""",
-        "examTip": "Explain **ContentResolver -> Content URI (`content://...`) -> ContentProvider**, list 4+ native providers (`ContactsContract`, `MediaStore`, `CalendarContract`, `CallLog`), and show a `ContentResolver.query()` snippet.",
+- **5 Built-in Providers:** `ContactsContract`, `MediaStore`, `CalendarContract`, `CallLog`, `UserDictionary`.""",
+        "examTip": "Show **ContentResolver -> `content://...` URI -> ContentProvider**, list 4+ native providers (`ContactsContract`, `MediaStore`, `CalendarContract`, `CallLog`), and show a `query()` example.",
     },
     {
         "id": "mad-15",
@@ -2407,44 +2196,42 @@ public class ContactsActivity extends AppCompatActivity {
             ("Summer 2026", "Q.3 OR (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-A **Service** (`android.app.Service`) is an Android application component engineered to perform **long-running operations in the background** without presenting any direct user interface (such as playing music while the user switches apps, downloading large files, or tracking GPS routes). Unlike an `Activity`, a Service can continue running smoothly even after the user minimizes or closes the visible app UI.
+A **Service** (`android.app.Service`) is an Android app component built to run **long background tasks with NO visible screen** (like playing Spotify music while you chat on WhatsApp, downloading large files, or tracking GPS steps). Even if you minimize the app, a Service keeps working smoothly in the background!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Differences Between Activity and Service in Android
-| Dimension | `Activity` | `Service` |
-| :--- | :--- | :--- |
-| **1. User Interface** | Provides a visible interactive screen (XML layout + Views). | Has **no user interface**; runs headlessly in the background. |
-| **2. Primary Purpose** | Handles direct user interaction and screen navigation. | Performs long-running background work (music playback, uploads, sync). |
-| **3. Lifecycle Focus** | Driven by screen visibility (`onResume`, `onPause`, `onStop`). | Driven by start/bind commands (`onStartCommand`, `onBind`). |
-| **4. Triggering Calls** | Launched via `startActivity(intent)`. | Started via `startService()`, `startForegroundService()`, or `bindService()`. |
+#### Activity vs. Service Differences
+| Difference Point | `Activity` | `Service` |
+|---|---|---|
+| **1. Has a Screen (UI)?** | **Yes** — draws XML screens for user taps | **No** — runs invisibly without any UI |
+| **2. Main Job** | Shows screen & handles user clicks | Runs long background jobs (music, downloads, GPS) |
+| **3. How Started** | `startActivity(intent)` | `startService()`, `startForegroundService()`, or `bindService()` |
+| **4. When Minimized** | Pauses/stops (`onPause -> onStop`) | Keeps running smoothly in background! |
 
-*(Critical Implementation Note: Both Activity and Service execute on the application's **Main Thread** by default! Heavy network or file operations inside a Service must still spawn a background thread/Executor/Coroutine to prevent ANR.)*
+*(Important Trap: Both Activities and Services run on the app's **Main Thread** by default—so heavy downloads inside a Service must still use a background Thread/Coroutine so the app doesn't freeze!)*
 
-#### Three Categories of Android Services
-1. **Foreground Service:** Performs operations directly noticeable by the user (music player, workout tracker). Must display a non-dismissible status-bar notification via `startForeground(id, notification)`.
-2. **Background Service:** Invisible operation running without a notification; heavily restricted since Android 8.0 (Oreo)—modern apps schedule deferrable background jobs using **`WorkManager`**.
-3. **Bound Service:** Offers a client–server interface (`IBinder`) enabling Activities or external apps to call methods and receive real-time results from the Service until all clients unbind.
+#### 3 Types of Android Services
+1. **Foreground Service:** Performs jobs the user clearly notices (music player, workout GPS) and must display a small ongoing status-bar notification (`startForeground()`).
+2. **Background Service:** Invisible silent work (heavily restricted on Android 8+ to save battery—modern apps use **`WorkManager`** for scheduled jobs).
+3. **Bound Service:** Lets an Activity connect (`bindService()`) and talk back-and-forth directly to the Service like a live client–server helper.
 
-#### Detailed Service Lifecycle Callbacks
+#### Service Lifecycle Methods (Two Paths)
 1. **Started Service Path (`startService()`):**
-   - `onCreate()`: Executed once when the Service is initially created (skipped if already running).
-   - `onStartCommand(Intent, flags, startId)`: Executed on **every** `startService()` request. Must return a restart flag:
-     - `START_STICKY`: OS recreates the Service if killed for RAM (with `null` Intent) — ideal for music players.
-     - `START_NOT_STICKY`: OS does *not* auto-restart — ideal for periodic checks.
-     - `START_REDELIVER_INTENT`: Recreates and replays the exact last Intent — ideal for file downloads.
-   - Runs continuously until calling `stopSelf()` internally or `stopService()` externally.
-   - `onDestroy()`: Final callback releasing threads, audio players, and WakeLocks.
+   - **`onCreate()`:** Runs **only once** when Service is first created.
+   - **`onStartCommand()`:** Runs **every time** `startService()` is called. Returns a restart rule:
+     - `START_STICKY`: Recreate automatically if OS kills it for RAM (best for music players).
+     - `START_NOT_STICKY`: Do not auto-restart if killed.
+     - `START_REDELIVER_INTENT`: Restart and replay the exact last Intent (best for file downloads).
+   - **`onDestroy()`:** Stops threads, closes audio players, and runs cleanup when `stopSelf()` or `stopService()` is called.
 2. **Bound Service Path (`bindService()`):**
-   - `onCreate()` -> `onBind(Intent)` (returns an `IBinder` interface) -> Active Bound State -> `onUnbind()` (when all clients disconnect) -> Optional `onRebind()` -> `onDestroy()`.
+   - `onCreate()` -> **`onBind()`** (returns `IBinder` link) -> Clients talk -> **`onUnbind()`** (when all clients disconnect) -> optional `onRebind()` -> `onDestroy()`.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Side-by-Side Service Lifecycle Diagram
 
-#### Dual-Branch Android Service Lifecycle Diagram
 ```text
        STARTED SERVICE PATH                    BOUND SERVICE PATH
         startService()                           bindService()
@@ -2460,12 +2247,11 @@ A **Service** (`android.app.Service`) is an Android application component engine
        +-------+-------+                       +-------+-------+
                |                                       |
                v                                       v
-     [ Service Running ]                     [ Clients Interact ]
-               |                                 (via IBinder)
-               | stopSelf() /                          |
-               | stopService()               All clients unbindService()
-               v                                       v
-               |                               +---------------+
+     [ Service Running ]                     [ Clients Connected ]
+               |                                       |
+               | stopSelf() /                All clients call unbindService()
+               | stopService()                         v
+               v                               +---------------+
                |                               |  onUnbind()   |
                |                               +-------+-------+
                |                                       |
@@ -2477,31 +2263,20 @@ A **Service** (`android.app.Service`) is an Android application component engine
                            +-------+-------+
                                    |
                                    v
-                         [ Service Terminated ]
+                         [ Service Stopped ]
 ```
 
 ---
 
 ### 4. Step-by-Step Worked Example (`MusicPlayerService.java`)
 
-**Step 1:** Register the Service inside `AndroidManifest.xml`:
+**Step 1:** Register Service inside `AndroidManifest.xml`:
 ```xml
-<service
-    android:name=".MusicPlayerService"
-    android:exported="false" />
+<service android:name=".MusicPlayerService" android:exported="false" />
 ```
 
-**Step 2:** Implement `MusicPlayerService` overriding `onCreate`, `onStartCommand`, `onBind`, and `onDestroy`:
+**Step 2:** Create `MusicPlayerService.java`:
 ```java
-package com.example.servicedemo;
-
-import android.app.Service;
-import android.content.Intent;
-import android.media.MediaPlayer;
-import android.os.IBinder;
-import android.widget.Toast;
-import androidx.annotation.Nullable;
-
 public class MusicPlayerService extends Service {
 
     private MediaPlayer mediaPlayer;
@@ -2509,7 +2284,6 @@ public class MusicPlayerService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        // Called once when Service is created
         mediaPlayer = MediaPlayer.create(this, R.raw.background_track);
         mediaPlayer.setLooping(true);
     }
@@ -2520,15 +2294,12 @@ public class MusicPlayerService extends Service {
         if (mediaPlayer != null && !mediaPlayer.isPlaying()) {
             mediaPlayer.start();
         }
-        // Recreate automatically if killed due to low memory
-        return START_STICKY;
+        return START_STICKY; // Auto-restart if killed for memory
     }
 
-    @Nullable
     @Override
     public IBinder onBind(Intent intent) {
-        // Return null because this is a purely Started Service (not Bound)
-        return null;
+        return null; // null because this is a Started Service
     }
 
     @Override
@@ -2545,31 +2316,25 @@ public class MusicPlayerService extends Service {
 
 **Step 3:** Start/Stop from `MainActivity`:
 ```java
-startService(new Intent(this, MusicPlayerService.class)); // Triggers onCreate + onStartCommand
-stopService(new Intent(this, MusicPlayerService.class));  // Triggers onDestroy
+startService(new Intent(this, MusicPlayerService.class)); // Runs onCreate + onStartCommand
+stopService(new Intent(this, MusicPlayerService.class));  // Runs onDestroy
 ```
 
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Continuous Background Execution:** Continues media playback or upload sync smoothly even when users switch apps.
-  - **IPC Capability:** Bound Services expose safe APIs for multi-screen or multi-app state sharing.
-- **Disadvantages:**
-  - **Main-Thread Trap:** Running CPU/network loops directly inside `onStartCommand()` triggers an **ANR** crash within 5–10 seconds unless wrapped in background threads.
-  - **Strict Modern Limits:** Android 8+ kills idle background Services rapidly; use **`WorkManager`** for scheduled background jobs.
-- **Applications:** Spotify/YouTube Music foreground playback, Google Maps turn-by-turn GPS navigation, WhatsApp media download sync.
+- **Advantages:** Keeps music playing or files downloading smoothly even after switching to another app.
+- **Disadvantages:** Runs on the Main UI Thread by default (heavy loops freeze UI unless run in a worker thread!); Android 8+ limits silent background services to save battery (use **`WorkManager`** instead).
+- **Applications:** Spotify music player, Google Maps live GPS, WhatsApp background file sync.
 
 ---
 
 ### 6. Exam Memory Hook
-- **2 Golden Differences:** (1) Activity has a **UI** / Service has **no UI**; (2) Activity stops when minimized (`onStop`), Service persists in the background.
-- **Two Service Paths:** **Started** (`onCreate -> onStartCommand -> onDestroy`) vs. **Bound** (`onCreate -> onBind -> onUnbind -> onDestroy`).
-- **`onStartCommand()` Flags:** `START_STICKY` (restart with null intent), `START_NOT_STICKY` (don't restart), `START_REDELIVER_INTENT` (restart + replay intent).
-- **Important Trap:** Services run on the **Main Thread** by default — spawn worker threads for heavy I/O!
-""",
-        "examTip": "Draw BOTH branches side-by-side (**Started Service: `onStartCommand`** vs **Bound Service: `onBind`/`onUnbind`**) and note that Services share the main thread unless threaded.",
+- **2 Quick Differences:** Activity **has UI** / Service **has NO UI**; Activity pauses when minimized / Service **runs in background**.
+- **2 Lifecycle Paths:** **Started** (`onCreate -> onStartCommand -> onDestroy`) vs **Bound** (`onCreate -> onBind -> onUnbind -> onDestroy`).
+- **3 `onStartCommand` Flags:** `START_STICKY`, `START_NOT_STICKY`, `START_REDELIVER_INTENT`.
+- **Golden Exam Tip:** Always state **"Services run on the Main Thread by default!"**""",
+        "examTip": "Draw BOTH lifecycle branches side-by-side (**Started: `onStartCommand`** vs **Bound: `onBind`/`onUnbind`**) and state that Services use the main thread unless threaded.",
     },
     {
         "id": "mad-16",
@@ -2581,49 +2346,44 @@ stopService(new Intent(this, MusicPlayerService.class));  // Triggers onDestroy
             ("Winter 2025", "Q.3 (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Frame-by-Frame Animation** (also known as **Drawable Animation**) is an Android animation technique that creates the illusion of motion by displaying a rapid sequence of pre-drawn image frames (drawables) in order—exactly like flipping pages of a cartoon **flipbook** or playing a GIF. It is managed declaratively via an `<animation-list>` XML file and controlled programmatically using the **`AnimationDrawable`** class.
+**Frame-by-Frame Animation** (also called **Drawable Animation**) creates movement by showing a fast series of separate pictures one after another inside an `ImageView`—just like flipping through a cartoon **flipbook** or playing a `.gif`! In Android, you list those images and timings inside an XML **`<animation-list>`** file and play them with the **`AnimationDrawable`** Java class.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Core Components & Attributes
-1. **Frame Assets (`res/drawable/`):** Individual `.png`, `.jpg`, or `.xml` vector drawables representing sequential keyframes of motion (e.g., `walk_1.png`, `walk_2.png`, `walk_3.png`, `walk_4.png`).
-2. **XML Container (`<animation-list>`):** Stored inside `res/drawable/<anim_name>.xml` rather than `res/anim/`.
-   - **`android:oneshot`:** Set to `"false"` to repeat continuously in an infinite loop, or `"true"` to play the sequence once and pause on the last frame.
-   - **Child `<item>` Tags:** Each frame specifies `android:drawable="@drawable/..."` and `android:duration="150"` (display duration in milliseconds before advancing).
-3. **`AnimationDrawable` Class (`android.graphics.drawable.AnimationDrawable`):**
-   - Assigned as the `ImageView`'s `background` (`setBackgroundResource`) or `src`.
-   - Controlled via **`start()`**, **`stop()`**, and **`isRunning()`**.
-4. **Lifecycle Timing Rule:** Never call `animationDrawable.start()` inside `Activity.onCreate()` because the View is not yet attached to the window! Always start it inside a button `OnClickListener` or override `onWindowFocusChanged(boolean hasFocus)` (or `view.post()`).
+#### 4 Simple Pieces Needed
+1. **Individual Frame Images (`res/drawable/`):** Place your step-by-step PNG or Vector images inside `res/drawable/` (for instance, `signal_red`, `signal_yellow`, `signal_green`).
+2. **XML List File (`<animation-list>` inside `res/drawable/`):**
+   - Root tag: `<animation-list android:oneshot="false">`.
+   - `android:oneshot="false"` repeats the animation forever in a loop (`"true"` stops on the last picture).
+   - Each frame uses an `<item android:drawable="@drawable/..." android:duration="1000" />` tag (`duration` is in milliseconds: `1000` = 1 second).
+3. **`AnimationDrawable` Class:**
+   - Attach the XML list as the `ImageView` background (`setBackgroundResource`), grab the `AnimationDrawable` object, and control it using **`start()`**, **`stop()`**, and **`isRunning()`**.
+4. **Important Starting Rule:** **Never** call `anim.start()` inside `onCreate()` because the screen isn't ready yet! Always start it on a Button click or inside `onWindowFocusChanged(true)`.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Animation Type Comparison & Timeline Sketch
 
-#### Comparison of Android Animation Families
-| Feature | Frame-by-Frame (`AnimationDrawable`) | Tween / View Animation (`res/anim`) | Property Animation (`ObjectAnimator`) |
-| :--- | :--- | :--- | :--- |
-| **Mechanism** | Swaps pre-drawn bitmap/vector frames sequentially | Interpolates alpha, scale, translate, rotate | Mutates actual object properties smoothly |
-| **XML Root & Folder** | `<animation-list>` in **`res/drawable/`** | `<alpha>`, `<scale>`, `<translate>`, `<rotate>` in **`res/anim/`** | `<objectAnimator>` in `res/animator/` |
-| **Key Java Class** | `AnimationDrawable` | `Animation` + `AnimationUtils` | `ObjectAnimator` / `AnimatorSet` |
-| **Best Use Case** | Character walk cycles, loading spinners, flame/coin sprites | Splash logo fades, button bounces, screen slides | Interactive drag animations, complex UI choreography |
+| Feature | Frame-by-Frame (`AnimationDrawable`) | Tween Animation (`res/anim/`) |
+|---|---|---|
+| **How It Animates** | Flips separate pre-drawn images fast | Stretches, fades, moves, or spins **1 image** |
+| **Where XML Goes** | **`res/drawable/`** (`<animation-list>`) | **`res/anim/`** (`<alpha>`, `<scale>`, `<translate>`, `<rotate>`) |
+| **Java Class Used** | `AnimationDrawable` | `Animation` + `AnimationUtils` |
+| **Best Used For** | Walking game sprites, traffic lights, loading loops | Fading logos, button bounces, spinning refresh icons |
 
-#### Frame Sequencing Timeline
 ```text
-[walk_1.png] --(150ms)--> [walk_2.png] --(150ms)--> [walk_3.png] --(150ms)--> [walk_4.png]
+[signal_red] --(1000ms)--> [signal_yellow] --(400ms)--> [signal_green] --(1000ms)--+
      ^                                                                             |
-     +------------------ Loop back immediately if android:oneshot="false" ---------+
+     +------------------ Repeats forever when android:oneshot="false" -------------+
 ```
 
 ---
 
-### 4. Step-by-Step Worked Example (Animated Character / Traffic Signal)
+### 4. Step-by-Step Worked Example (Animated Traffic Signal)
 
-#### Step 1: Place Frame Drawables in `res/drawable/`
-Place four sequential PNG/Vector drawables inside `res/drawable/`: `signal_red`, `signal_yellow`, `signal_green`.
-
-#### Step 2: Create `res/drawable/traffic_animation.xml`
+#### Step 1: Add Images & Create `res/drawable/traffic_animation.xml`
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <animation-list xmlns:android="http://schemas.android.com/apk/res/android"
@@ -2641,7 +2401,7 @@ Place four sequential PNG/Vector drawables inside `res/drawable/`: `signal_red`,
 </animation-list>
 ```
 
-#### Step 3: Place an `ImageView` & Control Buttons in `activity_frame_anim.xml`
+#### Step 2: Add an `ImageView` + Button in `activity_frame_anim.xml`
 ```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -2665,16 +2425,8 @@ Place four sequential PNG/Vector drawables inside `res/drawable/`: `signal_red`,
 </LinearLayout>
 ```
 
-#### Step 4: Bind & Control `AnimationDrawable` in `FrameAnimActivity.java`
+#### Step 3: Play & Stop Using `AnimationDrawable` in `FrameAnimActivity.java`
 ```java
-package com.example.animdemo;
-
-import android.graphics.drawable.AnimationDrawable;
-import android.os.Bundle;
-import android.widget.Button;
-import android.widget.ImageView;
-import androidx.appcompat.app.AppCompatActivity;
-
 public class FrameAnimActivity extends AppCompatActivity {
 
     private AnimationDrawable signalAnim;
@@ -2687,7 +2439,6 @@ public class FrameAnimActivity extends AppCompatActivity {
         ImageView ivSignal = findViewById(R.id.ivSignal);
         Button btnToggleAnim = findViewById(R.id.btnToggleAnim);
 
-        // Attach the <animation-list> resource and obtain AnimationDrawable handle
         ivSignal.setBackgroundResource(R.drawable.traffic_animation);
         signalAnim = (AnimationDrawable) ivSignal.getBackground();
 
@@ -2700,12 +2451,11 @@ public class FrameAnimActivity extends AppCompatActivity {
         });
     }
 
-    // Optional: Auto-start safely after window gains focus (never in onCreate!)
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus && signalAnim != null) {
-            signalAnim.start();
+            signalAnim.start(); // Safe auto-start (never start inside onCreate!)
         }
     }
 }
@@ -2714,24 +2464,17 @@ public class FrameAnimActivity extends AppCompatActivity {
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Zero Math / Physics Coding:** Any artistic sprite sequence designed by graphic designers plays immediately without writing interpolation code.
-  - **Precise Per-Frame Timing:** Individual `<item>` tags allow customized millisecond holds per frame.
-- **Disadvantages:**
-  - **High Memory Footprint (`OutOfMemoryError` Risk):** Loading dozens of large high-res bitmaps simultaneously consumes significant RAM compared to vector/tween or Lottie animations.
-  - **APK Size Bloat:** Numerous PNG assets enlarge app binary size unless optimized as Vector Drawables or WebP.
-- **Applications:** Pre-loader spinners, 2D game character walk/jump sprites, onboarding illustration loops, animated status badges.
+- **Advantages:** Super simple to use when designers draw sprite sheets—zero math code needed!
+- **Disadvantages:** Using dozens of big PNG pictures uses lots of RAM (can crash with `OutOfMemoryError`) and increases APK download size.
+- **Applications:** 2D game character animations, loading spinners, animated tutorial icons.
 
 ---
 
 ### 6. Exam Memory Hook
-- **Folder Warning:** `<animation-list>` goes inside **`res/drawable/`**, NOT `res/anim/`!
-- **Key Tags & Class:** `<animation-list android:oneshot="false">` -> `<item android:drawable="..." android:duration="..." />` -> Java class **`AnimationDrawable`**.
-- **Lifecycle Caution:** Never call `anim.start()` in `onCreate()`; start inside `onWindowFocusChanged(true)` or a button click.
-- **Toggle Methods:** `start()`, `stop()`, and `isRunning()`.
-""",
-        "examTip": "Memorize the XML root tag **`<animation-list>`** (`android:oneshot`, `android:duration`) and the Java class **`AnimationDrawable`**.",
+- **Folder Trap:** Put `<animation-list>` inside **`res/drawable/`**, NOT `res/anim/`!
+- **Must-Know Names:** `<animation-list android:oneshot="false">` + `<item android:duration="..."/>` + **`AnimationDrawable`**.
+- **Rule:** Never call `anim.start()` in `onCreate()`—start it on button click or inside `onWindowFocusChanged(true)`!""",
+        "examTip": "Memorize **`<animation-list>`** (`android:oneshot`, `android:duration`) inside `res/drawable/` and Java class **`AnimationDrawable`**.",
     },
     {
         "id": "mad-17",
@@ -2743,54 +2486,47 @@ public class FrameAnimActivity extends AppCompatActivity {
             ("Winter 2025", "Q.4 OR (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Tween Animation** (also called **View Animation**) is a lightweight Android animation mechanism that generates motion automatically by mathematically calculating **intermediate frames ("in-betweening")** between a starting visual state and an ending visual state over a specified duration. Stored as XML definitions inside **`res/anim/`** and loaded via **`AnimationUtils`**, Tween Animations transform a View's transparency, scale, position, or rotation without requiring multiple bitmap images.
+**Tween Animation** (short for *"in-betweening"*, also called **View Animation**) smoothly animates **one single View**—making it fade, grow, slide, or spin—by automatically calculating all middle frames between a start state and an end state! Tween XML files sit inside **`res/anim/`** and run cleanly using **`AnimationUtils.loadAnimation()`**.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### The Four Core Types of Tween Animations
-1. **Alpha Animation (`<alpha>`):**
-   - Smoothly animates a View's **transparency / opacity** between `0.0` (completely invisible) and `1.0` (fully opaque).
-   - Key Attributes: `android:fromAlpha`, `android:toAlpha`, `android:duration`.
-   - Use Case: Splash-screen logo fade-in or snackbar fade-out.
-2. **Scale Animation (`<scale>`):**
-   - Enlarges or shrinks a View along its **X and Y axes** around a specified pivot anchor.
-   - Key Attributes: `android:fromXScale`, `android:toXScale`, `android:fromYScale`, `android:toYScale`, `android:pivotX="50%"`, `android:pivotY="50%"`.
-   - Use Case: Zoom-in pop effect when liking an Instagram post or emphasizing a card.
-3. **Translate Animation (`<translate>`):**
-   - Moves (slides) a View horizontally and/or vertically across screen coordinates.
-   - Key Attributes: `android:fromXDelta`, `android:toXDelta`, `android:fromYDelta`, `android:toYDelta` (supports `dp` or percentage `%p` of parent).
-   - Use Case: Slide-in drawer panel or screen transition swipe.
-4. **Rotate Animation (`<rotate>`):**
-   - Spins a View clockwise or counterclockwise around an anchor pivot point.
-   - Key Attributes: `android:fromDegrees`, `android:toDegrees`, `android:pivotX="50%"`, `android:pivotY="50%"`, `android:repeatCount="infinite"`.
-   - Use Case: Refresh icon spin or spinning loading wheel.
+#### The 4 Types of Tween Animations in Android
+1. **Alpha (`<alpha>` — Fade In / Fade Out):**
+   - Changes how see-through (transparent) a view is, from `0.0` (invisible) to `1.0` (solid).
+   - *Key Settings:* `fromAlpha`, `toAlpha`, `duration`.
+2. **Scale (`<scale>` — Grow / Shrink):**
+   - Resizes width and height larger or smaller around a center pivot point (`pivotX="50%"`, `pivotY="50%"`).
+   - *Key Settings:* `fromXScale`, `toXScale`, `fromYScale`, `toYScale`, `pivotX`, `pivotY`.
+3. **Translate (`<translate>` — Slide / Move):**
+   - Slides a widget up, down, left, or right across the screen (`fromXDelta` to `toXDelta`).
+   - *Key Settings:* `fromXDelta`, `toXDelta`, `fromYDelta`, `toYDelta`.
+4. **Rotate (`<rotate>` — Spin Around):**
+   - Turns a view clockwise or counter-clockwise by angles in degrees (`0` to `360`).
+   - *Key Settings:* `fromDegrees`, `toDegrees`, `pivotX="50%"`, `pivotY="50%"`, `repeatCount`.
 
-*(Additional Tween Controls: Multiple tween tags can run simultaneously or sequentially inside a composite **`<set>`** tag, and timing curves can be customized using **Interpolators** like `@android:anim/accelerate_decelerate_interpolator` or `bounce_interpolator`. Note that Tween animation only transforms visual rendering—the clickable hit-box remains at the original coordinates unless using Property Animation `ObjectAnimator`.)*
+*(Bonus Tip: You can wrap 2+ animations inside a `<set>` tag to run them together, and control speed feel using an `interpolator` like `accelerate_decelerate_interpolator`!)*
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Summary Table of All 4 Tween Types (`res/anim/`)
 
-#### Summary Matrix of Tween Animation Types (`res/anim/`)
-| Tween Type | XML Tag | Transformation Applied | Key XML Attributes |
-| :--- | :--- | :--- | :--- |
-| **Alpha** | `<alpha>` | Opacity fade (`0.0` <-> `1.0`) | `fromAlpha`, `toAlpha`, `duration` |
-| **Scale** | `<scale>` | Resize width & height | `fromXScale`, `toXScale`, `pivotX`, `pivotY` |
-| **Translate** | `<translate>` | Slide X / Y position | `fromXDelta`, `toXDelta`, `fromYDelta`, `toYDelta` |
-| **Rotate** | `<rotate>` | Angular rotation (degrees) | `fromDegrees`, `toDegrees`, `pivotX`, `pivotY` |
-| **Composite** | `<set>` | Combines multiple animations | `shareInterpolator`, `startOffset` |
+| Tween Type | XML Tag | Simple Effect | Main Attributes |
+|---|---|---|---|
+| **Alpha** | `<alpha>` | Fade in / fade out | `fromAlpha`, `toAlpha`, `duration` |
+| **Scale** | `<scale>` | Shrink / zoom bigger | `fromXScale`, `toXScale`, `pivotX`, `pivotY` |
+| **Translate** | `<translate>` | Slide left / right / up / down | `fromXDelta`, `toXDelta`, `fromYDelta`, `toYDelta` |
+| **Rotate** | `<rotate>` | Spin in degrees | `fromDegrees`, `toDegrees`, `pivotX`, `pivotY` |
+| **Combined** | `<set>` | Plays multiple effects together | `interpolator`, `startOffset` |
 
 ---
 
-### 4. Step-by-Step Worked Example (Explaining **Rotate + Scale** Tween Animation)
+### 4. Step-by-Step Worked Example (**Rotate** Tween Animation)
 
-Below is a detailed working example creating a smooth **360-degree Spin & Bounce Rotate Animation** (`Rotate` highlighted with `<rotate>`) applied to an app logo `ImageView`.
+Let us spin an app logo 360° smoothly twice around its exact center!
 
 #### Step 1: Create `res/anim/rotate_spin.xml`
-- Sets `fromDegrees="0"` to `toDegrees="360"` spinning around the exact center (`pivotX="50%"`, `pivotY="50%"`) in `1500ms`, repeating twice cleanly (`repeatMode="restart"`).
-
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <set xmlns:android="http://schemas.android.com/apk/res/android"
@@ -2805,7 +2541,6 @@ Below is a detailed working example creating a smooth **360-degree Spin & Bounce
         android:repeatCount="2"
         android:repeatMode="restart" />
 
-    <!-- Optional gentle fade-in paired inside <set> -->
     <alpha
         android:duration="800"
         android:fromAlpha="0.2"
@@ -2813,7 +2548,7 @@ Below is a detailed working example creating a smooth **360-degree Spin & Bounce
 </set>
 ```
 
-#### Step 2: Load & Execute via `AnimationUtils` in `TweenActivity.java`
+#### Step 2: Load & Play in `TweenActivity.java`
 ```java
 package com.example.tweendemo;
 
@@ -2835,19 +2570,19 @@ public class TweenActivity extends AppCompatActivity {
         ImageView ivLogo = findViewById(R.id.ivLogo);
         Button btnRotate = findViewById(R.id.btnRotate);
 
-        // Step 2a: Load XML animation from res/anim/
+        // 1. Load XML animation from res/anim/
         Animation rotateAnim = AnimationUtils.loadAnimation(this, R.anim.rotate_spin);
 
-        // Optional Step 2b: Listen for start/end lifecycle callbacks
+        // 2. Optional listener to know when spin finishes
         rotateAnim.setAnimationListener(new Animation.AnimationListener() {
             @Override public void onAnimationStart(Animation animation) {}
             @Override public void onAnimationRepeat(Animation animation) {}
             @Override public void onAnimationEnd(Animation animation) {
-                Toast.makeText(TweenActivity.this, "Rotation Finished!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(TweenActivity.this, "Spin Completed!", Toast.LENGTH_SHORT).show();
             }
         });
 
-        // Step 2c: Trigger animation on the target View
+        // 3. Start animation on button click
         btnRotate.setOnClickListener(v -> ivLogo.startAnimation(rotateAnim));
     }
 }
@@ -2856,24 +2591,18 @@ public class TweenActivity extends AppCompatActivity {
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Minimal Memory Usage:** Animates a single existing drawable mathematically with almost zero extra RAM overhead.
-  - **Reusable & Declarative:** One `res/anim/fade_in.xml` can be applied to buttons, logos, or cards across the whole app.
-- **Disadvantages:**
-  - **Visual Only (Original Hitbox Stays Behind):** After translating a clickable button with `<translate>`, user taps still register only at the button's *old* position (use `ObjectAnimator` when animating clickable positions).
-  - Applies exclusively to `View` subclasses, not arbitrary non-UI data objects.
-- **Applications:** Splash screen logos (Alpha/Scale), pull-to-refresh spinners (Rotate), slide-in toast banners (Translate), button press feedback.
+- **Advantages:** Uses tiny memory (needs just 1 picture instead of 30 frames!), super easy XML setup, and keeps animations smooth.
+- **Disadvantages:** Only moves the *picture* visually—if you slide a clickable Button with `<translate>`, its clickable area stays stuck at the old spot! (Use **Property Animation / `ObjectAnimator`** when moving clickable buttons.)
+- **Applications:** Splash screen fade-ins (`Alpha`), refresh button spins (`Rotate`), heart-like pop animations (`Scale`), slide-in cards (`Translate`).
 
 ---
 
 ### 6. Exam Memory Hook
-- **4 Tween Types Mnemonic — "A-S-T-R":** **A**lpha (`opacity`), **S**cale (`size`), **T**ranslate (`move X/Y`), **R**otate (`spin degrees`).
-- **Resource Directory:** Stored inside **`res/anim/`** (unlike Frame-by-Frame in `res/drawable/`).
-- **2-Line Java Trigger:** `Animation anim = AnimationUtils.loadAnimation(this, R.anim.my_anim);` followed by `view.startAnimation(anim);`.
-- **Center Pivot Value:** Always write `android:pivotX="50%"` and `android:pivotY="50%"` so `Scale` and `Rotate` stay centered on the View instead of anchoring at top-left `(0,0)`.
-""",
-        "examTip": "List all 4 tween types (**Alpha, Scale, Translate, Rotate**) stored in `res/anim/` and loaded via `AnimationUtils.loadAnimation()`.",
+- **4 Tween Names — "A-S-T-R":** **A**lpha (Fade), **S**cale (Size), **T**ranslate (Move), **R**otate (Spin).
+- **Folder:** Saved inside **`res/anim/`** (Frame animation goes in `res/drawable/`).
+- **2-Line Trigger:** `Animation a = AnimationUtils.loadAnimation(this, R.anim.spin);` then `view.startAnimation(a);`.
+- Always use **`pivotX="50%"` & `pivotY="50%"`** to spin/zoom from the exact middle!""",
+        "examTip": "List all 4 tween types (**Alpha, Scale, Translate, Rotate**) stored in `res/anim/` and triggered with `AnimationUtils.loadAnimation()`.",
     },
     {
         "id": "mad-18",
@@ -2885,84 +2614,64 @@ public class TweenActivity extends AppCompatActivity {
             ("Summer 2026", "Q.4 (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-An **Android Notification** is a timely UI message displayed outside an app's normal screen—in the top **Status Bar**, **Notification Drawer**, **Lock Screen**, or as a floating **Heads-Up Banner**—to inform users about events, incoming messages, reminders, or progress without forcing the app open. Since Android 8.0 (API 26), every notification must belong to a registered **`NotificationChannel`**, and Android 13 (API 33) enforces the runtime permission `POST_NOTIFICATIONS`.
+An **Android Notification** is a short alert message shown outside your app—in the phone's top **Status Bar**, **Notification Drawer**, **Lock Screen**, or as a floating **Banner**—to tell users about new messages, delivery updates, or reminders even when the app is closed. Since Android 8.0 (API 26), every alert must use a **`NotificationChannel`**, and Android 13 (API 33+) requires the `POST_NOTIFICATIONS` permission.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Real-World Example: Food Delivery Order Alert (Zomato / Swiggy)
-When an order transitions to **"Out for Delivery"**, the app displays a high-priority heads-up notification reading:
-- **Small Icon & App Title:** Delivery bike icon + *"QuickBite Order Update"*
-- **Content Title & Body:** *"Your Order #QB-408 is arriving in 10 mins!"*
-- **Tap Action (`PendingIntent`):** Tapping the notification opens `OrderTrackingActivity` directly showing live rider GPS coordinates, and automatically clears the alert (`setAutoCancel(true)`).
+#### Real-World Example: Food Delivery Update (Zomato / Swiggy)
+When your food leaves the restaurant, the app pops up an alert reading:
+- **Icon + Title:** *"Order #QB-408 Out for Delivery!"*
+- **Body Text:** *"Your rider is 5 minutes away from your home."*
+- **Tap Action:** Tapping the banner opens the live delivery map screen (`OrderTrackingActivity`) directly and removes the notification automatically (`setAutoCancel(true)`).
 
-#### Commonly Used Classes & Methods to Create Notifications
-1. **`NotificationChannel` (Required for Android 8.0 / API 26+):**
-   - Groups notifications into user-controllable categories (e.g., *"Order Updates"* vs. *"Promotions"*) where users can toggle sound, vibration, or importance.
-   - **Key Methods / Constructor:** `new NotificationChannel(channelId, name, NotificationManager.IMPORTANCE_HIGH)`, `setDescription(...)`, `enableVibration(true)`.
-   - Registered via `notificationManager.createNotificationChannel(channel)`.
-2. **`NotificationCompat.Builder` (`androidx.core.app.NotificationCompat.Builder`):**
-   - Builder pattern ensuring backward compatibility across OS versions while configuring appearance and behavior:
-     - `setSmallIcon(R.drawable.ic_notif)` *(Mandatory monochrome silhouette icon)*
-     - `setContentTitle("...")` and `setContentText("...")`
-     - `setPriority(NotificationCompat.PRIORITY_HIGH)` *(Supports pre-API 26 heads-up behavior)*
-     - `setContentIntent(pendingIntent)` *(Attaches tap destination)*
-     - `setAutoCancel(true)` *(Dismisses alert automatically once tapped)*
-     - `setStyle(new NotificationCompat.BigTextStyle().bigText(...))` *(Expandable multi-line text)*
-3. **`PendingIntent` (`android.app.PendingIntent`):**
-   - Wraps an explicit `Intent` giving the Android System Notification Manager permission to launch an Activity on behalf of your app later—even if your app process was closed.
-   - **Factory Method:** `PendingIntent.getActivity(context, reqCode, intent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT)`.
+#### 4 Commonly Used Classes & Key Methods
+1. **`NotificationChannel` (Mandatory on Android 8.0+ / API 26+):**
+   - Groups alerts into user toggles (e.g., *"Order Updates"* vs *"Promo Offers"*) so users can mute ads without muting deliveries!
+   - *Key Calls:* `new NotificationChannel(id, name, IMPORTANCE_HIGH)`, `setDescription(...)`, `manager.createNotificationChannel(channel)`.
+2. **`NotificationCompat.Builder`:**
+   - Builds the look and text of the alert cleanly across all Android versions:
+     - `setSmallIcon(R.drawable.ic_notif)` *(Must be included or app crashes!)*
+     - `setContentTitle("...")` & `setContentText("...")`
+     - `setPriority(PRIORITY_HIGH)` *(Shows floating heads-up banner on older phones)*
+     - `setContentIntent(pendingIntent)` *(Sets screen opened on tap)*
+     - `setAutoCancel(true)` *(Deletes banner when user taps it)*
+3. **`PendingIntent`:**
+   - Wraps a normal `Intent` like a sealed permission ticket so Android's system bar can launch your screen later even if your app was closed.
+   - *Call:* `PendingIntent.getActivity(ctx, 0, intent, FLAG_UPDATE_CURRENT | FLAG_IMMUTABLE)`.
 4. **`NotificationManager` / `NotificationManagerCompat`:**
-   - System service responsible for issuing, updating, and removing alerts:
-     - `notify(int notificationId, Notification n)`: Posts a new alert (or updates an existing alert sharing the same integer ID).
-     - `cancel(int notificationId)` / `cancelAll()`: Removes posted notifications programmatically.
+   - System tool that actually posts or clears alerts: `notify(id, builder.build())` and `cancel(id)`.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Pipeline & Cheat Table
 
-#### Android Notification Pipeline
 ```text
-[Step 1: Register Channel (API 26+)]
-NotificationChannel ("order_channel", IMPORTANCE_HIGH) ---> NotificationManager.createNotificationChannel()
-                                                                         |
-[Step 2: Wrap Tap Action]                                                v
-Intent(OrderTrackingActivity) ---> PendingIntent.getActivity(..., FLAG_IMMUTABLE)
-                                                                         |
-[Step 3: Build & Dispatch]                                               v
-NotificationCompat.Builder(ctx, "order_channel") ---> .build() ---> NotificationManagerCompat.notify(id, n)
+[1. Make Channel (API 26+)] ---> [2. Wrap Screen Intent in PendingIntent]
+                                          |
+                                          v
+[4. manager.notify(id, alert)] <--- [3. Build Look via NotificationCompat.Builder]
 ```
 
-#### Summary of Core Notification Classes & Methods
-| Class | Key Methods | Essential Role |
-| :--- | :--- | :--- |
-| **`NotificationChannel`** | `setDescription()`, `enableVibration()` | Categorizes alerts & enforces importance on API 26+ |
-| **`NotificationCompat.Builder`** | `setSmallIcon()`, `setContentTitle()`, `setContentText()`, `setContentIntent()`, `setAutoCancel()` | Constructs backward-compatible notification UI |
-| **`PendingIntent`** | `getActivity()`, `FLAG_IMMUTABLE` | Safe deferred launch token when user taps notification |
-| **`NotificationManagerCompat`** | `createNotificationChannel()`, `notify(id, n)`, `cancel(id)` | Publishes or updates alert in the Status Bar / Drawer |
+| Class | Key Methods | Simple Job |
+|---|---|---|
+| **`NotificationChannel`** | `setDescription()`, `enableVibration()` | Sets alert category & importance (API 26+) |
+| **`NotificationCompat.Builder`** | `setSmallIcon()`, `setContentTitle()`, `setContentText()`, `setContentIntent()`, `setAutoCancel()` | Sets icon, title, text & click action |
+| **`PendingIntent`** | `getActivity(..., FLAG_IMMUTABLE)` | Safe ticket allowing tap to open Activity |
+| **`NotificationManager`** | `createNotificationChannel()`, `notify(id, n)`, `cancel(id)` | Shows or clears notification on screen |
 
 ---
 
 ### 4. Step-by-Step Worked Example (`OrderNotificationHelper.java`)
 
-**Step 1:** Declare `POST_NOTIFICATIONS` permission in `AndroidManifest.xml` (required on Android 13+ / API 33):
+**Step 1:** Add permission in `AndroidManifest.xml` (for Android 13+):
 ```xml
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 ```
 
-**Step 2:** Create Notification Channel and Show Order Delivery Alert in Java:
+**Step 2:** Create Channel & Show Food Order Alert:
 ```java
-package com.example.quickbite;
-
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import androidx.core.app.NotificationCompat;
-
 public class OrderNotificationHelper {
 
     public static final String CHANNEL_ID = "order_updates_channel";
@@ -2972,37 +2681,35 @@ public class OrderNotificationHelper {
         NotificationManager manager =
                 (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
 
-        // 1. Create NotificationChannel on Android 8.0+ (API 26+)
+        // 1. Register NotificationChannel on Android 8.0+ (API 26+)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
                     "Order Tracking Updates",
                     NotificationManager.IMPORTANCE_HIGH
             );
-            channel.setDescription("Live alerts for rider pickup and delivery arrival");
+            channel.setDescription("Live updates when your rider is near");
             manager.createNotificationChannel(channel);
         }
 
-        // 2. Create PendingIntent so tapping opens OrderTrackingActivity
+        // 2. Wrap target Activity inside PendingIntent
         Intent trackIntent = new Intent(context, OrderTrackingActivity.class);
         trackIntent.putExtra("order_id", orderCode);
         PendingIntent pendingIntent = PendingIntent.getActivity(
-                context,
-                0,
-                trackIntent,
+                context, 0, trackIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        // 3. Build Notification UI using NotificationCompat.Builder
+        // 3. Build the Notification
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentTitle("Order " + orderCode + " Out for Delivery!")
-                .setContentText("Your rider is 5 minutes away from your location.")
+                .setContentText("Your rider is 5 minutes away.")
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setContentIntent(pendingIntent)
                 .setAutoCancel(true);
 
-        // 4. Dispatch Notification
+        // 4. Display Notification
         manager.notify(NOTIFICATION_ID, builder.build());
     }
 }
@@ -3011,22 +2718,17 @@ public class OrderNotificationHelper {
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **High Re-engagement:** Keeps users informed of critical real-time deliveries, OTPs, and reminders without keeping the app open.
-  - **User Control via Channels:** Users can mute promotional noise while keeping urgent transaction alerts active.
-- **Disadvantages:**
-  - **Notification Fatigue / Uninstallation:** Excessive promotional push alerts prompt users to revoke notification permissions or uninstall the app.
-- **Applications:** E-commerce & food delivery tracking, WhatsApp/Email chat alerts, Calendar meeting reminders, Foreground Media Player controls, Banking OTP/Debit alerts.
+- **Advantages:** Keeps users informed in real time without keeping the app open, and Channels let users block noisy promo alerts without muting important updates.
+- **Disadvantages:** Sending too many spam notifications pushes users to block permissions or uninstall the app.
+- **Applications:** Zomato/Amazon delivery updates, WhatsApp chat notifications, bank OTP/debit alerts, music player mini-controls.
 
 ---
 
 ### 6. Exam Memory Hook
-- **4 Mandatory Classes:** `NotificationChannel` (API 26+) -> `PendingIntent` (`FLAG_IMMUTABLE`) -> `NotificationCompat.Builder` -> `NotificationManager.notify()`.
-- **Mandatory Small Icon:** Every notification *crashes* if `setSmallIcon(...)` is omitted!
-- **Channel ID Match:** The string ID passed to `new NotificationChannel(ID, ...)` and `new NotificationCompat.Builder(ctx, ID)` must match identically.
-- **Permission Note:** Android 13 (API 33) requires declaring `<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />` and requesting it at runtime.
-""",
+- **4 Mandatory Classes:** `NotificationChannel` (API 26+) -> `PendingIntent` -> `NotificationCompat.Builder` -> `NotificationManager.notify()`.
+- **Crash Warning:** Forgetting **`setSmallIcon()`** crashes immediately!
+- **ID Match:** The `CHANNEL_ID` string in `NotificationChannel` and `Builder` must match!
+- **Android 13+:** Always request **`POST_NOTIFICATIONS`** permission.""",
         "examTip": "Always mention **`NotificationChannel` (API 26+)**, **`NotificationCompat.Builder`**, **`PendingIntent`**, and **`NotificationManager.notify()`**.",
     },
     {
@@ -3039,64 +2741,61 @@ public class OrderNotificationHelper {
             ("Summer 2026", "Q.4 (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-Android runs across an extraordinarily diverse ecosystem of phones, foldables, tablets, and TVs spanning hundreds of physical sizes and pixel densities. Designing **density-independent layouts** using responsive units (`dp`, `sp`), size-qualified layout folders (`layout-sw600dp`), and **advanced drawable resources** (Vector Drawables, Nine-Patch, Shape, State List) ensures crisp visuals, zero clipping, proportional ergonomics, and seamless user experience across every device.
+Android phones come in hundreds of different screen widths, tablet sizes, and pixel sharpness levels (`densities`). Building apps with **flexible units (`dp`, `sp`)**, size-specific layouts (`layout-sw600dp`), and **smart XML Drawable resources** (Vector icons, Nine-Patch `.9.png`, Shapes, and State Selectors) guarantees sharp icons, readable fonts, zero overlapping buttons, and a smooth **User Experience (UX)** on every phone or tablet!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Part A: Supporting Different Screen Sizes & Densities
-1. **Screen Size Buckets & Smallest-Width Qualifiers:**
-   - Devices span `small`, `normal`, `large`, and `xlarge` screens. Providing alternative layout folders like `res/layout-sw600dp/` (for 7–10" tablets) or `res/layout-land/` (for landscape orientation) lets apps switch cleanly from a 1-column phone UI to a **2-pane Master–Detail tablet UI**, maximizing screen productivity without tiny stretched text.
-2. **Density-Independent Units (`dp` & `sp`) Instead of Raw `px`:**
-   - High-density OLED displays pack 3x–4x more physical pixels per inch than budget screens. Writing dimensions in pixels (`px`) makes a button look huge on low-DPI screens and microscopic on flagship phones.
-   - Using **`dp` (Density-independent Pixels)** keeps physical button dimensions (~`48dp` touch target) identical across screens via $px = dp \times (\frac{dpi}{160})$.
-   - Using **`sp` (Scale-independent Pixels)** respects both screen density and the user's system Font Size accessibility setting.
-3. **Density-Qualified Asset Buckets:**
-   - Supplying tailored raster assets inside `drawable-mdpi`, `drawable-hdpi`, `drawable-xhdpi`, `drawable-xxhdpi`, and `drawable-xxxhdpi` prevents blurry upscaling or wasted memory from oversized bitmaps.
+#### Part A: Designing for Different Screen Sizes & Pixel Densities
+1. **Different Screen Layouts (`layout-sw600dp`, `layout-land`):**
+   - Phones can show a 1-column list screen (`res/layout/`), while 7–10" tablets (`res/layout-sw600dp/`) show a **2-column split screen** (list on left + details on right), using wide space smartly instead of stretching ugly giant lines!
+2. **Always Use `dp` and `sp` Instead of Raw `px`:**
+   - Flagship phones squeeze 3x–4x more tiny pixels (`px`) per inch than budget phones. A `100px` button looks huge on an old cheap phone and tiny on a sharp 4K screen!
+   - **`dp` (Density-independent Pixels)** keeps physical button sizes identical on all screens ($px = dp \times \frac{dpi}{160}$) so buttons stay easy to tap (~`48dp`).
+   - **`sp` (Scale-independent Pixels)** is for font sizes so text grows nicely if visually impaired users raise their phone's System Font Size setting.
+3. **Sharp Density Asset Folders:**
+   - Supplying crisp icons inside `drawable-mdpi`, `hdpi`, `xhdpi`, `xxhdpi`, and `xxxhdpi` prevents blurry icons on high-res phones.
 
-#### Part B: How Advanced Drawable Resources Improve User Experience
-1. **Vector Drawables (`<vector>` XML):** Resolution-independent SVG-like graphics defined mathematically with paths; scale razor-sharp from `ldpi` watches to `xxxhdpi` tablets from a single tiny XML file, reducing APK size.
-2. **Nine-Patch Images (`.9.png`):** Special stretchable PNG bitmaps with 1px black border guides defining *exact stretchable regions* vs. *safe text padding boxes*—keeping speech bubbles or button corners crisp at any width without corner distortion.
-3. **Shape Drawables (`<shape>`):** Pure XML definitions for rounded rectangles, circles, borders (`<stroke>`), and color gradients without needing heavy PNG backgrounds.
-4. **State List Drawables (`<selector>`):** Automatically switches widget appearance between `state_pressed="true"`, `state_focused="true"`, `state_enabled="false"`, and default states—giving users immediate tactile visual feedback.
-5. **Layer List / Ripple / Inset Drawables:** Stack overlapping icons, shadows, or Material touch ripples cleanly in XML.
+#### Part B: How Advanced Drawables Make UX Better
+1. **Vector Drawables (`<vector>` XML):** Math-drawn XML icons (like SVG) that stay **100% razor sharp at any screen size**—one tiny XML file replaces 5 PNGs and keeps APK downloads small!
+2. **Nine-Patch Images (`.9.png`):** Smart stretchable PNGs with 1px black guide marks telling Android *"stretch only the smooth middle, never blur the rounded corners!"* (used for chat bubbles!).
+3. **Shape Drawables (`<shape>` XML):** Pure XML code to create rounded corners, colorful gradients, and borders cleanly without heavy background PNG images.
+4. **State List Drawables (`<selector>` XML):** Automatically changes a button's color when tapped (`state_pressed="true"`) or disabled (`state_enabled="false"`), giving clear instant touch feedback.
+5. **Layer List / Ripple Drawables:** Layers overlapping icons/shadows or Material ripple waves cleanly in XML.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Screen Density Reference Table & UX Flow
 
-#### Android Screen Density Buckets (`1dp` Scaling Reference)
-| Density Qualifier | Approximate DPI | Scaling Ratio (`px` per `1dp`) | Typical Device Example |
-| :--- | :--- | :--- | :--- |
-| **`ldpi`** | ~120 dpi | `0.75x` | Legacy low-res wearables / mini screens |
-| **`mdpi` *(Baseline)*** | ~160 dpi | **`1.0x`** (`1dp = 1px`) | Standard baseline reference tablet/screen |
-| **`hdpi`** | ~240 dpi | `1.5x` | Budget entry smartphones |
-| **`xhdpi`** | ~320 dpi | `2.0x` | 720p HD smartphones |
-| **`xxhdpi`** | ~480 dpi | `3.0x` | 1080p Full-HD flagship phones |
-| **`xxxhdpi`** | ~640 dpi | `4.0x` | 1440p+ / 4K ultra-sharp flagships |
+| Density Folder | Approximate DPI | Scale Factor (`px` per `1dp`) | Typical Phone |
+|---|---|---|---|
+| **`ldpi`** | ~120 dpi | `0.75x` | Very old mini screens |
+| **`mdpi` (Base)** | ~160 dpi | **`1.0x`** (`1dp = 1px`) | Standard reference screen |
+| **`hdpi`** | ~240 dpi | `1.5x` | Budget entry phones |
+| **`xhdpi`** | ~320 dpi | `2.0x` | 720p HD phones |
+| **`xxhdpi`** | ~480 dpi | `3.0x` | 1080p Full-HD phones |
+| **`xxxhdpi`** | ~640 dpi | `4.0x` | Ultra-sharp QHD/4K flagships |
 
-#### UX Impact Mapping
 ```text
-Multi-Density Support (dp, sp, layout-sw600dp)  ---> Prevents tiny unreadable text & clipped buttons
-        +
-Vector Drawables + .9.png + <selector> <shape>  ---> Delivers razor-sharp icons, tactile press states & fast load
-        =
-Cohesive, High-Trust, Accessibility-Ready User Experience (UX)
+dp & sp + Tablet Layouts (layout-sw600dp)  ---> Clean spacing, zero clipped text & comfy taps
+       +
+Vector + .9.png + <selector>/<shape>       ---> Razor-sharp icons + instant tap color feedback
+       =
+Smooth, Modern, Easy-to-Use Android App!
 ```
 
 ---
 
 ### 4. Step-by-Step Worked Example (`<selector>` + `<shape>` + Vector Drawable)
 
-#### Example 1: Responsive Tactile Button Background (`res/drawable/btn_primary_selector.xml`)
-Combines a **State List (`<selector>`)** with **Shape Drawables (`<shape>`)** so the button visibly darkens when tapped and turns gray when disabled—with zero bitmap files needed:
-
+#### Example 1: Responsive Tactile Button (`res/drawable/btn_primary_selector.xml`)
+Automatically changes color when tapped or disabled—using zero image files:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Pressed State -->
+    <!-- Darker green when user holds down finger -->
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
             <solid android:color="#047857" />
@@ -3104,7 +2803,7 @@ Combines a **State List (`<selector>`)** with **Shape Drawables (`<shape>`)** so
         </shape>
     </item>
 
-    <!-- Disabled State -->
+    <!-- Gray when button is disabled -->
     <item android:state_enabled="false">
         <shape android:shape="rectangle">
             <solid android:color="#94A3B8" />
@@ -3112,7 +2811,7 @@ Combines a **State List (`<selector>`)** with **Shape Drawables (`<shape>`)** so
         </shape>
     </item>
 
-    <!-- Default Active State -->
+    <!-- Normal bright green gradient -->
     <item>
         <shape android:shape="rectangle">
             <gradient
@@ -3120,13 +2819,12 @@ Combines a **State List (`<selector>`)** with **Shape Drawables (`<shape>`)** so
                 android:endColor="#059669"
                 android:startColor="#10B981" />
             <corners android:radius="12dp" />
-            <padding android:bottom="12dp" android:left="20dp" android:right="20dp" android:top="12dp" />
         </shape>
     </item>
 </selector>
 ```
 
-#### Example 2: Resolution-Independent Icon (`res/drawable/ic_check_vector.xml`)
+#### Example 2: Razor-Sharp Checkmark (`res/drawable/ic_check_vector.xml`)
 ```xml
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
@@ -3142,24 +2840,18 @@ Combines a **State List (`<selector>`)** with **Shape Drawables (`<shape>`)** so
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Zero Blurry Icons:** Vector Drawables eliminate pixelation on `xxxhdpi` screens while shrinking APK size by removing 5 PNG copies per icon.
-  - **Accessible & Ergonomic UX:** Respecting `sp` ensures visually impaired users can enlarge font sizes cleanly without overlapping buttons (`48dp` minimum touch targets).
-  - **Rich Interactive Polish:** XML `<selector>` and `<shape>` drawables eliminate static, unresponsive UI widgets.
-- **Disadvantages:**
-  - **Extra Testing Effort:** Designing multi-pane tablet layouts (`layout-sw600dp`) and custom `.9.png` stretch zones requires testing across emulator profiles.
-- **Applications:** Messaging chat bubbles (`.9.png` stretchable containers), e-commerce responsive phone/tablet catalogs (`sw600dp`), dark-mode tactile buttons (`<selector>`).
+- **Advantages:** No blurry icons on flagship screens, smaller APK file sizes (`<vector>`), comfortable touch targets (`48dp`), and responsive layouts across phones & tablets.
+- **Disadvantages:** Designing separate tablet folders (`layout-sw600dp`) and custom `.9.png` borders takes extra UI testing time.
+- **Applications:** WhatsApp chat bubbles (`.9.png`), Tablet 2-pane news/email readers (`sw600dp`), sharp Material buttons (`<selector>` + `<shape>`).
 
 ---
 
 ### 6. Exam Memory Hook
-- **Golden Formula:** $px = dp \times \frac{dpi}{160}$ (`mdpi` = 160 dpi baseline = 1:1).
-- **`dp` vs `sp`:** Use **`dp`** for margins/heights/buttons (`>= 48dp` touch target); use **`sp`** exclusively for `textSize`.
-- **Tablet & Orientation Qualifiers:** `res/layout-sw600dp/` (tablets >= 600dp wide) and `res/layout-land/` (landscape).
-- **4 Advanced Drawables:** **Vector** (`<vector>`), **Nine-Patch** (`.9.png` stretchable borders), **Shape** (`<shape>` gradients/rounded corners), **State List** (`<selector>` press states).
-""",
-        "examTip": "Cover **`dp` vs `sp`**, **resource qualifiers (`layout-sw600dp`, `drawable-xxhdpi`)**, **Vector Drawables**, and **Nine-Patch (`.9.png`) + `<selector>` state lists**.",
+- **Formula:** $px = dp \times \frac{dpi}{160}$ (`mdpi` = `160 dpi` = 1:1).
+- **`dp` vs `sp`:** **`dp`** = margins, buttons (`48dp`); **`sp`** = text sizes (`textSize`).
+- **4 Advanced Drawables:** **Vector (`<vector>`)**, **Nine-Patch (`.9.png`)**, **Shape (`<shape>`)**, **State List (`<selector>`)**.
+- **Tablet Folder:** `res/layout-sw600dp/`.""",
+        "examTip": "Include **`dp` vs `sp`**, **size/density folders (`layout-sw600dp`, `drawable-xxhdpi`)**, **Vector Drawables**, and **Nine-Patch + `<selector>` state lists**.",
     },
     {
         "id": "mad-20",
@@ -3171,60 +2863,50 @@ Combines a **State List (`<selector>`)** with **Shape Drawables (`<shape>`)** so
             ("Winter 2025", "Q.5 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-Capturing photos inside an Android application can be implemented in two standard ways: either by delegating to the device's built-in Camera app via an **Implicit Camera Intent (`MediaStore.ACTION_IMAGE_CAPTURE`)**—ideal for profile photos, KYC documents, and quick snaps—or by embedding a custom live viewfinder directly inside the app using Jetpack **`CameraX`** or **`Camera2`** APIs.
+There are two simple ways to let users snap photos in Android: (1) use an **Implicit Camera Intent (`MediaStore.ACTION_IMAGE_CAPTURE`)** that borrows the phone's built-in Camera app cleanly (best for profile photos or receipt scans), OR (2) build your own custom in-app viewfinder screen with Jetpack **`CameraX`** or **`Camera2`** APIs (best for live filters or QR scanners).
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Approach 1: Implicit Camera Intent (`MediaStore.ACTION_IMAGE_CAPTURE`) — Recommended for Standard Capture
-- **How It Works:** Rather than building exposure controls, flash logic, and sensor rotation code from scratch, the app launches the OS Camera app via an explicit contract (`ActivityResultContracts.TakePicture` or `TakePicturePreview`) and receives the captured image back asynchronously.
-- **Thumbnail vs. Full-Resolution Storage:**
-  - **`TakePicturePreview`:** Returns a small in-memory `Bitmap` thumbnail directly—zero storage permission or `FileProvider` setup needed.
-  - **`TakePicture` + `FileProvider`:** Saves a crisp **full-resolution JPEG** into a pre-allocated app file URI exposed safely via `<provider>` (`androidx.core.content.FileProvider`), avoiding `FileUriExposedException` on Android 7.0+.
-- **Modern Callback API:** `registerForActivityResult(ActivityResultContracts.TakePicture(), ...)` replaces the deprecated `startActivityForResult()` + `onActivityResult()` pattern cleanly.
+#### Way 1: Built-in Camera Intent (`MediaStore.ACTION_IMAGE_CAPTURE`) — Easiest & Most Reliable
+- **How It Works:** Instead of writing hundreds of lines for flash, autofocus, and sensor rotation yourself, your app opens the phone's built-in Camera app using **`ActivityResultLauncher`** (the modern replacement for old `startActivityForResult()`), and receives the captured photo right back!
+- **Quick Thumbnail vs. Full-Size HD Photo:**
+  - **`TakePicturePreview`:** Gives back a quick small `Bitmap` preview immediately—needs zero extra storage files or `FileProvider`!
+  - **`TakePicture` + `FileProvider`:** Saves a big crisp **full-resolution photo** into an app file URI shared safely via `FileProvider` (Android 7+ blocks raw `file://` links).
 
-#### Approach 2: Direct Custom Camera APIs (`Camera2` & Jetpack `CameraX`)
-- **`Camera2` (`android.hardware.camera2`):** Low-level hardware pipeline giving granular control over manual ISO, shutter speed, RAW capture, and burst frame bursts—ideal for pro photography apps.
-- **Jetpack `CameraX`:** Modern wrapper built atop `Camera2` offering lifecycle-aware preview (`Preview`), high-res photo capture (`ImageCapture`), and real-time barcode/ML frame inspection (`ImageAnalysis`) with minimal boilerplate.
+#### Way 2: Direct Custom Camera APIs (`CameraX` & `Camera2`)
+- **`Camera2` (`android.hardware.camera2`):** Low-level controls for pro camera apps needing manual ISO, shutter speed, and RAW photos.
+- **Jetpack `CameraX`:** Easier modern wrapper around `Camera2` giving live camera previews (`Preview`), photo saving (`ImageCapture`), and QR/AI frame analysis (`ImageAnalysis`) without device-specific bugs.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Comparison Table & Camera Intent Steps
 
-#### Comparison of Android Image Capture Options
-| Method | Best Use Case | Permissions Required | Implementation Complexity |
-| :--- | :--- | :--- | :--- |
-| **Camera Intent (`ACTION_IMAGE_CAPTURE`)** | Profile avatar upload, receipt scan, quick snap | Usually none (`CAMERA` optional unless declared) | **Low** (Uses system Camera app) |
-| **Jetpack `CameraX`** | Custom filters, in-app QR scanner, social camera UI | `CAMERA` runtime permission mandatory | **Medium** (Lifecycle-bound PreviewView) |
-| **`Camera2` API** | Pro manual DSLR mode, RAW capture, high-FPS bursts | `CAMERA` runtime permission mandatory | **High** (Session callbacks & surfaces) |
+| Option | Best Used For | Permissions Needed | Difficulty |
+|---|---|---|---|
+| **Camera Intent (`ACTION_IMAGE_CAPTURE`)** | Profile pics, ID scans, quick snaps | Usually none (uses system Camera app) | **Very Easy** (~20 lines) |
+| **Jetpack `CameraX`** | Custom filters, in-app QR scanner | `CAMERA` runtime permission | Medium |
+| **`Camera2` API** | Pro manual DSLR apps | `CAMERA` runtime permission | Hard |
 
-#### Camera Intent Capture Sequence
 ```text
-[1. User Taps "Capture"] ---> [2. App prepares FileProvider URI]
-                                         |
-                                         v
-[3. ActivityResultLauncher launches MediaStore.ACTION_IMAGE_CAPTURE]
-                                         |
-                                         v
-[4. System Camera App Opens -> User Captures & Confirms Photo]
-                                         |
-                                         v
-[5. Callback fires with result -> ImageView renders captured photo]
+[1. Tap "Take Photo"] -> [2. Launch System Camera via ActivityResultLauncher]
+                                       |
+                                       v
+[4. Show Bitmap in ImageView] <- [3. User Snaps & Confirms Checkmark]
 ```
 
 ---
 
-### 4. Step-by-Step Worked Example (Modern `ActivityResultLauncher` Camera Intent)
+### 4. Step-by-Step Worked Example (Camera Intent with `ActivityResultLauncher`)
 
-#### Step 1: Declare Optional Camera Hardware Feature in `AndroidManifest.xml`
+#### Step 1: Declare Optional Camera Hardware in `AndroidManifest.xml`
 ```xml
-<!-- required="false" ensures non-camera tablets can still install from Play Store -->
+<!-- required="false" lets tablets without a camera still install the app -->
 <uses-feature android:name="android.hardware.camera" android:required="false" />
 ```
-*(If calling direct `CameraX`/`Camera2` or declaring `<uses-permission android:name="android.permission.CAMERA"/>`, request `Manifest.permission.CAMERA` at runtime before launching.)*
 
-#### Step 2: Implement Camera Capture & Thumbnail Display in `CameraActivity.java`
+#### Step 2: Launch Camera & Show Captured Image in `CameraActivity.java`
 ```java
 package com.example.camerademo;
 
@@ -3241,7 +2923,7 @@ public class CameraActivity extends AppCompatActivity {
 
     private ImageView ivCapturedPhoto;
 
-    // 1. Register modern ActivityResultLauncher for camera bitmap capture
+    // 1. Register ActivityResultLauncher to receive captured photo cleanly
     private final ActivityResultLauncher<Void> cameraLauncher =
             registerForActivityResult(
                     new ActivityResultContracts.TakePicturePreview(),
@@ -3263,33 +2945,28 @@ public class CameraActivity extends AppCompatActivity {
         ivCapturedPhoto = findViewById(R.id.ivCapturedPhoto);
         Button btnCapture = findViewById(R.id.btnCapture);
 
-        // 2. Launch system Camera app safely when clicked
+        // 2. Open built-in Camera app on button tap
         btnCapture.setOnClickListener(v -> cameraLauncher.launch(null));
     }
 }
 ```
-*(For full-resolution capture, generate a temporary JPEG in `getExternalFilesDir(Environment.DIRECTORY_PICTURES)`, convert it via `FileProvider.getUriForFile(...)`, and pass that `Uri` into `ActivityResultContracts.TakePicture()`.)*
+*(Note: To save a **full-resolution** photo instead of a thumbnail, create a temp JPEG file, convert it via `FileProvider.getUriForFile(...)`, and pass that `Uri` into `ActivityResultContracts.TakePicture()`!)*
 
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages (Camera Intent):**
-  - **Instant Reliability:** Leverages the OEM's optimized HDR, autofocus, and night-mode camera app immediately with ~20 lines of code.
-  - **Privacy Friendly:** If `CAMERA` permission isn't declared in Manifest, Android handles privacy cleanly via user confirmation inside the system Camera UI.
-- **Disadvantages:**
-  - **App Switch Overhead:** Temporarily backgrounds your Activity, requiring state preservation if memory is tight; cannot place custom watermark buttons over the live preview.
-- **Applications:** Social media profile updates, fintech KYC selfie/ID capture, expense receipt scanning, QR/barcode scanner apps (`CameraX`).
+- **Advantages (Camera Intent):** Takes crisp HDR photos using the phone maker's own Camera app in just ~20 lines of code, and respects user privacy cleanly.
+- **Disadvantages:** Opens a separate camera app briefly over your app, and does not allow custom buttons or filters on top of the live camera screen.
+- **Applications:** Profile photo uploads, shopping bill/receipt uploaders, KYC selfie verification, QR/barcode scanners (`CameraX`).
 
 ---
 
 ### 6. Exam Memory Hook
-- **Standard Intent Action:** **`MediaStore.ACTION_IMAGE_CAPTURE`**.
-- **Modern Result API:** Use **`registerForActivityResult(new ActivityResultContracts.TakePicturePreview(), ...)`** (replaces deprecated `startActivityForResult`).
-- **Full-Resolution URI Rule:** Always generate a `content://` URI via **`FileProvider`** when passing `MediaStore.EXTRA_OUTPUT` (Android 7+ blocks raw `file://` URIs).
-- **Custom Viewfinder API:** Mention Jetpack **`CameraX`** / **`Camera2`** whenever custom overlays or live filters are needed.
-""",
-        "examTip": "Show `MediaStore.ACTION_IMAGE_CAPTURE` with `ActivityResultLauncher` (modern replacement for `startActivityForResult`), and briefly mention **Camera2 / CameraX** for custom camera UIs.",
+- **Standard Action:** **`MediaStore.ACTION_IMAGE_CAPTURE`**.
+- **Modern Result API:** Use **`registerForActivityResult(new ActivityResultContracts.TakePicturePreview(), ...)`** (replaces old `startActivityForResult`).
+- **Full-Res Rule:** Use **`FileProvider`** (`content://` URI) whenever saving full-size photos to disk!
+- **Custom Viewfinder:** Mention **`CameraX` / `Camera2`** for in-app live previews.""",
+        "examTip": "Show `MediaStore.ACTION_IMAGE_CAPTURE` using **`ActivityResultLauncher`** (replacing old `startActivityForResult`), and mention **Camera2 / CameraX** for custom camera screens.",
     },
     {
         "id": "mad-21",
@@ -3301,61 +2978,41 @@ public class CameraActivity extends AppCompatActivity {
             ("Summer 2026", "Q.5 OR (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-Android provides rich multimedia playback frameworks (`android.media` and `android.widget`) to play local resources (`res/raw/`), device files, and network audio/video streams (MP3, AAC, OGG, MP4, WebM). For **audio playback**, developers primarily use **`MediaPlayer`**; for **on-screen video playback**, Android offers **`VideoView`** paired with **`MediaController`** (or Jetpack **Media3 ExoPlayer** for adaptive streaming like HLS/DASH).
+Android gives apps built-in media classes (`android.media` and `android.widget`) to play songs, sound effects, and videos (MP3, AAC, OGG, MP4) saved inside `res/raw/`, phone storage, or online links. For **Audio**, we mainly use **`MediaPlayer`**; for **Video**, we put a **`VideoView`** on screen paired with a **`MediaController`** (play/pause bar)—or Jetpack **Media3 ExoPlayer** for big streaming apps like YouTube!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Part A: Audio Playback Using `MediaPlayer`
-`android.media.MediaPlayer` is a state-machine engine handling audio decoding and playback from raw resources or URLs.
-- **Core Methods:**
-  1. `MediaPlayer.create(context, R.raw.song)` — Convenience factory creating and synchronously preparing a local raw audio file.
-  2. `setDataSource(url)` + `prepareAsync()` — Loads remote HTTP streams asynchronously (requires `OnPreparedListener` so UI doesn't freeze).
-  3. `start()`, `pause()`, `stop()`, `seekTo(ms)`, `setLooping(true)` — Standard transport controls.
-  4. `release()` — **Critical cleanup method** called in `onStop()` / `onDestroy()` to free hardware audio decoders immediately.
+#### Part A: Playing Audio Using `MediaPlayer`
+`MediaPlayer` moves through clean states (`Idle -> Prepared -> Started -> Paused -> Released`):
+- **Important Methods:**
+  1. `MediaPlayer.create(context, R.raw.song)` — Opens and prepares a local audio file saved inside `res/raw/` in one line.
+  2. `setDataSource(url)` + `prepareAsync()` — Loads an online MP3 URL without freezing the UI screen.
+  3. `start()`, `pause()`, `stop()`, `seekTo(ms)`, `setLooping(true)` — Normal play, pause, jump, and repeat controls.
+  4. **`release()`** — Always call inside `onStop()` when the user leaves so the phone's audio chip is freed cleanly!
 
-#### Part B: Video Playback Using `VideoView` & `MediaController`
-- **`VideoView` (`android.widget.VideoView`):** Self-contained UI widget wrapping a `SurfaceView` and internal `MediaPlayer` to render video frames directly in XML layouts.
-  - Key Methods: `setVideoURI(Uri)`, `setVideoPath(String)`, `setMediaController(MediaController)`, `start()`, `pause()`, `stopPlayback()`.
-- **`MediaController` (`android.widget.MediaController`):** Plug-and-play floating transport bar supplying Play, Pause, Rewind, Fast-Forward, and a draggable seek timeline synchronized automatically to the `VideoView`.
-- **Modern Enterprise Choice (`Media3 / ExoPlayer`):** Supports DRM, adaptive bitrate HLS/DASH, playlists, and seamless background audio Continuity beyond basic `VideoView`.
+#### Part B: Playing Video Using `VideoView` + `MediaController`
+- **`VideoView`:** A simple UI box you drag into XML that plays video directly (`setVideoURI()`, `setVideoPath()`, `start()`, `pause()`, `stopPlayback()`).
+- **`MediaController`:** Adds a ready-made floating **Play / Pause / Fast-Forward / Timeline Slider** bar onto `VideoView` automatically (`controller.setAnchorView(videoView)` and `videoView.setMediaController(controller)`).
+- **Modern Streaming Alternative (`Media3 ExoPlayer`):** Used by Netflix/Spotify/YouTube for adaptive HD/4K streaming (HLS/DASH) and DRM protection.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Audio & Video API Comparison Table
 
-#### `MediaPlayer` State Machine Flow
-```text
-[Idle] --(setDataSource)--> [Initialized] --(prepare/prepareAsync)--> [Prepared]
-                                                                          |
-                                                                      start()
-                                                                          v
-[Released] <--(release)-- [Stopped] <--(stop)-- [Paused] <--(pause)-- [Started]
-```
-
-#### Audio vs. Video Playback APIs Comparison
-| Feature | `MediaPlayer` (Audio) | `VideoView` + `MediaController` (Video) | Jetpack Media3 `ExoPlayer` |
-| :--- | :--- | :--- | :--- |
-| **Primary Target** | Background music, sound effects, podcasts | Simple embedded local/MP4 clips | Production streaming (YouTube/Netflix style) |
-| **Built-in Scrubber UI?** | No (Build custom buttons) | Yes (`MediaController` bar) | Yes (`PlayerView` customizable UI) |
-| **Resource Cleanup** | `mediaPlayer.release()` mandatory | `videoView.stopPlayback()` | `exoPlayer.release()` |
-| **Streaming Formats** | Local MP3/OGG, basic HTTP | Local MP4/3GP, basic HTTP | HLS, DASH, SmoothStreaming, DRM |
+| Tool | Best Used For | Has Built-In Play Bar? | Clean Up Call |
+|---|---|---|---|
+| **`MediaPlayer`** | Audio clips, podcasts, alarm sounds | No (add your own Play/Pause buttons) | **`mediaPlayer.release()`** |
+| **`VideoView` + `MediaController`** | Playing local MP4 clips or basic videos | **Yes** (`MediaController` scrubber!) | `videoView.stopPlayback()` |
+| **Jetpack `ExoPlayer`** | Big video streaming apps (HLS/DASH/DRM) | Yes (`PlayerView`) | `exoPlayer.release()` |
 
 ---
 
 ### 4. Step-by-Step Worked Examples
 
-#### Example A: Audio Playback Controller (`AudioPlayerActivity.java`)
-Place `sample_audio.mp3` inside `res/raw/`.
+#### Example A: Audio Player (`AudioPlayerActivity.java` with `sample_audio.mp3` in `res/raw/`)
 ```java
-package com.example.mediademo;
-
-import android.media.MediaPlayer;
-import android.os.Bundle;
-import android.widget.Button;
-import androidx.appcompat.app.AppCompatActivity;
-
 public class AudioPlayerActivity extends AppCompatActivity {
 
     private MediaPlayer mediaPlayer;
@@ -3372,15 +3029,11 @@ public class AudioPlayerActivity extends AppCompatActivity {
         Button btnStop = findViewById(R.id.btnStop);
 
         btnPlay.setOnClickListener(v -> {
-            if (mediaPlayer != null && !mediaPlayer.isPlaying()) {
-                mediaPlayer.start();
-            }
+            if (mediaPlayer != null && !mediaPlayer.isPlaying()) mediaPlayer.start();
         });
 
         btnPause.setOnClickListener(v -> {
-            if (mediaPlayer != null && mediaPlayer.isPlaying()) {
-                mediaPlayer.pause();
-            }
+            if (mediaPlayer != null && mediaPlayer.isPlaying()) mediaPlayer.pause();
         });
 
         btnStop.setOnClickListener(v -> {
@@ -3396,16 +3049,15 @@ public class AudioPlayerActivity extends AppCompatActivity {
     protected void onStop() {
         super.onStop();
         if (mediaPlayer != null) {
-            mediaPlayer.release(); // Free hardware decoder cleanly
+            mediaPlayer.release(); // Always free audio hardware when screen hides!
             mediaPlayer = null;
         }
     }
 }
 ```
 
-#### Example B: Video Playback (`activity_video.xml` + `VideoPlayerActivity.java`)
+#### Example B: Video Player (`activity_video.xml` + Java `VideoView`)
 ```xml
-<!-- res/layout/activity_video.xml -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -3433,24 +3085,17 @@ videoView.start();
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Built into Core OS:** Zero external library dependencies needed for playing local MP3/MP4 media.
-  - **Instant UI Controls:** `MediaController` attaches Play/Pause/Seek scrubbers to `VideoView` in 3 lines of code.
-- **Disadvantages:**
-  - **State Sensitivity:** Calling `MediaPlayer.start()` out of sequence (before `Prepared`) throws `IllegalStateException`.
-  - `VideoView` lacks adaptive streaming bitrate switching and subtitle customization compared to `ExoPlayer`.
-- **Applications:** E-learning lecture players, Meditation soundscapes, Music players (`MediaPlayer` inside a Foreground `Service`), In-app product demo tutorials.
+- **Advantages:** Zero third-party library setup needed for local MP3/MP4 files; `MediaController` attaches Play/Pause/Seek sliders in 3 lines.
+- **Disadvantages:** Calling `MediaPlayer.start()` before preparing crashes (`IllegalStateException`); basic `VideoView` lacks automatic quality switching on slow mobile data (`ExoPlayer` handles that).
+- **Applications:** Music/meditation apps (`MediaPlayer` inside a Foreground `Service`), course video players (`VideoView` / `ExoPlayer`).
 
 ---
 
 ### 6. Exam Memory Hook
-- **Audio Engine:** `MediaPlayer.create(ctx, R.raw.clip)` -> `start()` -> `pause()` -> `stop()` -> **`release()`** (in `onStop()`).
-- **Video Pair:** **`VideoView`** + **`MediaController`** (`setAnchorView()`, `setMediaController()`, `setVideoURI()`).
-- **Raw URI Format:** `"android.resource://" + getPackageName() + "/" + R.raw.filename`.
-- **Streaming Note:** Use `prepareAsync()` + `INTERNET` permission when playing remote MP3/MP4 URLs so the main thread doesn't freeze.
-""",
-        "examTip": "Cover both **`MediaPlayer`** (for audio: `create`, `start`, `pause`, `release`) and **`VideoView` + `MediaController`** (for video).",
+- **Audio Class:** `MediaPlayer.create(ctx, R.raw.clip)` -> `start()` -> `pause()` -> `stop()` -> **`release()`** (in `onStop()`!).
+- **Video Pair:** **`VideoView`** + **`MediaController`** (`setAnchorView`, `setMediaController`, `setVideoURI`, `start`).
+- **Raw Resource URI:** `"android.resource://" + getPackageName() + "/" + R.raw.clip`.""",
+        "examTip": "Include both **`MediaPlayer`** (audio: `create`, `start`, `pause`, `release`) and **`VideoView` + `MediaController`** (video).",
     },
     {
         "id": "mad-22",
@@ -3462,78 +3107,67 @@ videoView.start();
             ("Winter 2025", "Q.5 OR (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**App Monetization** is the strategic process of generating sustainable revenue from an Android application after development and Play Store deployment—recovering engineering costs and funding continuous updates while carefully preserving user satisfaction. Choosing the wrong model (such as overly aggressive ads or upfront paywalls) triggers uninstalls, making alignment between **app category** and **monetization model** essential.
+**App Monetization** is how developers earn steady money from their Android app after publishing it—paying back development time and funding future updates while keeping users happy. If you force annoying pop-up ads or charge too much upfront, users uninstall right away, so matching the **money model** to the **type of app** is key!
 
 ---
 
-### 2. Detailed Explanation
+### 2. Detailed Explanation of Monetization Models
 
-#### Evaluation of Major Android App Monetization Strategies
-1. **Paid Apps (Upfront Purchase):**
-   - Users pay a one-time download fee upfront (e.g., *Tasker*, *Nova Launcher Prime*).
-   - **Pros:** Immediate per-install revenue, clean ad-free experience. **Cons:** Severe barrier to entry since >90% of Play Store users expect free downloads.
-2. **In-App Advertising (IAA via Google AdMob):**
-   - App is free; revenue comes from impressions and clicks across four formats: **Banner** (bottom strips), **Interstitial** (full-screen between transitions), **Native** (blended feed cards), and **Rewarded Video Ads** (voluntary opt-in).
-   - **Pros:** Scales effortlessly with large free traffic; Rewarded Ads boost retention. **Cons:** Excessive banner/interstitial ads irritate users; revenue depends on geography (CPM rates) and fails offline/with ad blockers.
+1. **Paid Apps (Pay Once to Download):**
+   - Users pay a one-time price before installing (e.g., *Tasker*, *Nova Launcher Prime*).
+   - **Pro:** Fast instant income and clean ad-free app. **Con:** Tiny buyer crowd since most Play Store users prefer free downloads!
+2. **In-App Ads (Free App + Google AdMob):**
+   - Free to download; earns money from showing **Banner Ads** (small bottom strip), **Interstitial Ads** (full screen between levels), **Native Ads**, and **Rewarded Video Ads** (watch a short ad for free rewards).
+   - **Pro:** Works great with big free audiences. **Con:** Pushy full-screen ads irritate users; ad blockers reduce earnings.
 3. **In-App Purchases (IAP via Google Play Billing):**
-   - Free download offering digital items inside the app: **Consumables** (coins, gems, energy), **Non-Consumables** (remove ads, pro tool unlock), and **Season Passes**.
-   - **Pros:** Uncapped high revenue ceiling from loyal "whale" buyers. **Cons:** Careful in-game economy balancing required to avoid "pay-to-win" backlash.
+   - Free download where players buy digital items inside: **Consumables** (coins, gems), **Non-Consumables** (Remove Ads forever), and **Passes**.
+   - **Pro:** Highest earning ceiling from dedicated fans. **Con:** Makes non-paying players quit if winning feels strictly "pay-to-win"!
 4. **Freemium & Subscriptions:**
-   - Core features are free; recurring weekly/monthly/yearly fees unlock premium tiers or ad-free cloud services (e.g., *Spotify*, *Dropbox*, *Netflix*).
-   - **Pros:** Predictable Recurring Revenue (MRR) and strong user retention. **Cons:** Free-to-paid conversion rates are typically low (~2–5%) and demand constant new content.
-5. **Sponsorship & Affiliate Marketing:**
-   - Partnering with brands for co-branded content or referral commissions (e.g., price-comparison apps linking to Amazon/Flipkart).
+   - Core features are free; monthly/yearly subscriptions unlock pro features or ad-free streaming (*Spotify*, *Netflix*, *Dropbox*).
+   - **Pro:** Steady predictable monthly income. **Con:** Low free-to-paid upgrade rate (~2–5%) and requires fresh content constantly.
+5. **Sponsorship & Affiliate Links:**
+   - Partnering with brands or earning referral commissions (e.g., a fitness app linking to Amazon workout gear).
 
 #### Best Recommended Strategy for a Gaming App
-- **Recommendation: Hybrid Freemium Model (In-App Purchases + Rewarded Video Ads)**
-- **Justification (Aligned with Top-Grossing Games like *Subway Surfers*, *Free Fire*, *Candy Crush*):**
-  1. **Zero Friction Acquisition:** Making the base game **free** removes download hesitation and maximizes the multiplayer player pool.
-  2. **Monetizing Non-Paying Players Without Annoyance:** Using **Rewarded Video Ads** (*"Watch a 30s ad to revive or earn 2x coins"*) turns free players into revenue generators willingly—players perceive ads as a helpful boost rather than spam.
-  3. **High-Margin Revenue from Engaged Gamers:** Selling **Consumable IAPs** (gems, cosmetic skins, battle passes) and a **"Remove Forced Ads" Non-Consumable** maximizes lifetime value (LTV) from top spenders while keeping gameplay fair.
+- **Winner: Hybrid Freemium Model (In-App Purchases + Rewarded Video Ads)**
+- **Why It Wins for Games (like *Subway Surfers*, *Free Fire*, *PUBG Mobile*):**
+  1. **Zero Download Barrier:** Being **free** brings in millions of players fast!
+  2. **Happy Ad Earnings (Rewarded Ads):** Letting crashed players **choose** to watch a 30s ad for *"1 Free Revive or 2x Coins"* earns ad revenue while making players feel rewarded instead of annoyed.
+  3. **High-Value IAPs:** Selling cosmetic character skins, gem packs (**Consumables**), Battle Passes, and an optional *"Remove Pop-up Ads"* unlock earns big profits from loyal players without ruining fairness!
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Strategy Comparison Table
 
-#### Comprehensive Monetization Comparison Matrix
-| Strategy | Revenue Trigger | Pros | Cons | Best App Category |
-| :--- | :--- | :--- | :--- | :--- |
-| **Paid Apps** | Upfront download fee | Immediate revenue; 100% ad-free | Tiny audience; high marketing hurdle | Specialized utilities (*Tasker*, pro editors) |
-| **In-App Ads (AdMob)** | Views / clicks / rewarded views | Huge user volume; works offline-lite | Irritating if intrusive; ad-blocker risk | Casual tools, hyper-casual games (*Truecaller*) |
-| **In-App Purchases (IAP)** | Buying virtual coins, skins, unlocks | Unlimited revenue ceiling per user | Pay-to-win backlash risk if unbalanced | **Mid-core/hardcore mobile games** (*PUBG*) |
-| **Freemium + Subscriptions** | Recurring monthly/annual billing | Predictable cash flow; high LTV | Requires constant content; high churn risk | OTT streaming, Cloud, Fitness (*Spotify*, *Netflix*) |
-| **Affiliate / Sponsorship** | Brand deals & referral clicks | Non-intrusive user experience | Relies on external brands & conversions | E-commerce deal apps, niche fitness/news |
-
----
-
-### 4. Step-by-Step Worked Example (Hybrid Gaming App Funnel Design)
-
-How a mobile Endless-Runner Game applies the **Hybrid Freemium + Rewarded Ads** strategy:
-1. **Free Entry & Onboarding:** User installs free from Google Play; core 10-level gameplay runs completely distraction-free to build engagement before monetizing (*Value first, monetize later*).
-2. **Rewarded Video Integration (AdMob):** When the player crashes mid-run, show an optional prompt: *"Watch short video for 1 Free Revive!"* -> high opt-in eCPM with positive UX.
-3. **Consumable & Non-Consumable IAPs (Play Billing):** Offer ₹79 *"Starter Coin Pack"*, cosmetic character outfits (non-pay-to-win), and a ₹199 *"Remove Interstitial Ads Forever"* pack.
-4. **Analytics & A/B Tuning (Firebase):** Track Day-7 retention and ARPDAU (Average Revenue Per Daily Active User) to fine-tune ad frequency and regional pricing (₹50–₹200 in India vs. $1–$5 globally).
+| Strategy | How It Earns | Pros | Cons | Best App Type |
+|---|---|---|---|---|
+| **Paid Apps** | Upfront download fee | Instant cash; 100% ad-free | Very few installs | Niche pro tools (*Tasker*) |
+| **In-App Ads (AdMob)** | Ad views & clicks | Huge user reach; free entry | Irritating if overused | Casual tools & mini games |
+| **In-App Purchases (IAP)** | Buying gems, skins, unlocks | Huge income per loyal fan | Pay-to-win risk if unfair | **Mobile Games (*Free Fire*, *PUBG*)** |
+| **Subscriptions / Freemium** | Monthly / yearly fees | Steady predictable income | Users cancel if bored | Streaming, Cloud, Fitness (*Spotify*, *Netflix*) |
+| **Affiliate / Sponsor** | Brand deals & referral clicks | Clean, zero intrusive ads | Depends on buyer clicks | Deal apps, Fitness/News |
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
+### 4. Step-by-Step Practical Gaming Funnel
+1. **Free Entry (`Value First`):** Users download free and enjoy early levels ad-free so they get hooked first.
+2. **Rewarded Video Prompt:** After losing a run, offer a helpful choice: *"Watch 1 video to keep playing!"*
+3. **IAP Shop & Passes:** Offer ₹79 coin bundles, cool character outfits, and ₹199 *"Remove Ads Forever"*.
+4. **Tune with Firebase Analytics:** Adjust prices regionally (₹50–₹200 in India vs. $1–$5 abroad) and track retention!
 
-- **Advantages (Hybrid Model):**
-  - **Dual Revenue Capture:** Earns from 100% of active gamers (even non-spenders via Rewarded Ads) while capturing high margins from VIP IAP buyers.
-  - **Higher Retention:** Non-forced rewarded videos keep players playing longer instead of rage-quitting due to pop-up banners.
-- **Disadvantages:**
-  - Google Play takes a service fee (15%–30%) on digital Play Billing IAPs/subscriptions.
-  - Poorly balanced virtual economies can cause pay-to-win negative Play Store reviews.
-- **Applications:** Mobile games (*Subway Surfers*, *Free Fire*), Fitness & Meditation apps (Freemium + IAP modules + Affiliate gear), Productivity suites (Freemium Subscriptions).
+---
+
+### 5. Advantages & Challenges of the Hybrid Model
+- **Advantages:** Earns money from 100% of players—both free players (via optional Rewarded Ads) and VIP spenders (via IAPs)—while keeping ratings high!
+- **Challenges:** Google Play charges a 15–30% fee on in-app purchases, and games must balance virtual coin economies carefully.
 
 ---
 
 ### 6. Exam Memory Hook
-- **5 Core Models:** **Paid**, **In-App Ads**, **In-App Purchases (IAP)**, **Subscriptions**, **Freemium** (+ **Affiliate/Sponsorship**).
-- **4 Ad Formats:** **Banner**, **Interstitial**, **Native**, **Rewarded Video** (highest gamer satisfaction).
-- **3 IAP Types:** **Consumables** (coins/energy), **Non-Consumables** (remove ads), **Subscriptions** (VIP pass).
-- **Gaming Verdict:** Always recommend **Hybrid Freemium (IAP + Rewarded Video Ads)**—free install for mass reach + voluntary ad revives + cosmetic/consumable IAPs.
-""",
-        "examTip": "Use a 4-strategy Pros/Cons table and explicitly recommend **Hybrid Freemium (IAP + Rewarded Video Ads)** for mobile gaming.",
+- **5 Models:** **Paid**, **In-App Ads**, **In-App Purchases (IAP)**, **Subscriptions**, **Freemium** (+ **Affiliate**).
+- **4 Ad Formats:** **Banner**, **Interstitial**, **Native**, **Rewarded Video** (gamers love this one!).
+- **3 IAP Types:** **Consumables** (coins), **Non-Consumables** (Remove Ads), **Subscriptions** (VIP Pass).
+- **Gaming Verdict:** Always recommend **Hybrid Freemium (IAP + Rewarded Video Ads)**!""",
+        "examTip": "Include a clean Pros/Cons comparison table and clearly recommend **Hybrid Freemium (IAP + Rewarded Video Ads)** for mobile gaming.",
     },
 ]

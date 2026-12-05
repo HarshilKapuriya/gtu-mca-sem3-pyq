@@ -64,90 +64,78 @@ QUESTIONS = [
             ("Summer 2026", "Q.4 OR (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Software Testing** is the dynamic process of executing a program with representative test inputs to achieve two complementary Verification and Validation (V&V) goals defined by Ian Sommerville: (1) **Validation Testing**—demonstrating to developer and customer that the software conforms to its requirements (*"building the right product"*), and (2) **Defect Testing**—uncovering erroneous, undesirable, or crashing behavior before customer deployment (*"building the product right"*).
+**Software Testing** means running a program with test inputs to check two key things: **(1) Validation Testing**—proving the software actually does what the customer wants (*"building the right product"*), and **(2) Defect Testing**—finding bugs, wrong answers, and crashes before users touch it (*"building the product right"*).
 
 ---
 
-### 2. Detailed Explanation
+### 2. Detailed Explanation: 3 Main Stages of Testing (Sommerville)
 
-#### Three Distinct Stages of Software Testing (Sommerville)
-1. **Development Testing (Defect Discovery by Developers):**
-   - Conducted throughout coding by the engineers building the system, encompassing three incremental granularities:
-     - **Unit Testing:** Tests individual functions, methods, or object classes in complete isolation from external modules using test harnesses and mocks/stubs. Full object class coverage requires testing all methods, setting/inspecting all attributes, and exercising every state transition (e.g., *WeatherStation*: `Shutdown -> Running -> Testing -> Transmitting`).
-     - **Component Testing:** Integrates multiple tested units to expose subtle interface parameter mismatches, timing bugs, or parameter-passing errors across component boundaries.
-     - **System Testing:** Combines subsystems into a working whole, focusing on component interactions and **emergent properties** (performance, security, reliability) derived from Use Cases and Sequence Diagrams.
-2. **Release Testing (Independent Black-Box Validation):**
-   - Executed by an **independent QA / Release Testing team** outside the development squad on a candidate customer release.
-   - Treats the software strictly as a **black box** derived from specifications via:
-     - **Requirements-Based Testing:** Writing explicit pass/fail cases for every numbered SRS requirement.
-     - **Scenario Testing:** Crafting realistic end-to-end user stories (e.g., nurse *Kate* visiting mental-health patients offline in MHC-PMS) exercising multiple modules together.
-     - **Performance & Stress Testing:** Steadily ramping user load up to failure thresholds to verify throughput and recovery.
-3. **User Testing (Real-World Validation by Customers):**
-   - Even after flawless system and release testing, real workplace networks, hardware quirks, and human workflows cannot be duplicated in a lab. User testing splits into:
-     - **Alpha Testing:** Selected users test pre-release builds **at the developer's controlled site** alongside engineers.
-     - **Beta Testing:** Near-final releases are shipped to external volunteer users in real customer environments to uncover rare defects.
-     - **Acceptance Testing:** Formal contractual verification where customers decide whether to accept or reject a custom-built system against agreed criteria.
+1. **Development Testing (Bug Hunt by Developers):**
+   - Done by the programmers writing the code across three growing steps:
+     - **Unit Testing:** Tests **one single function, method, or class alone** (isolated using fake test inputs/mocks). For a class, you test all methods, check all attributes, and test every state change (like *WeatherStation*: `Shutdown -> Running -> Testing -> Transmitting`).
+     - **Component Testing:** Joins several units together and tests the **connections/interfaces** between them.
+     - **System Testing:** Puts the whole app together and checks how all modules work together (including speed and reliability using Use Cases & Sequence Diagrams).
+2. **Release Testing (Independent Check by QA Team):**
+   - Done by a **separate QA testing team** (who did not write the code) on a candidate release before shipping.
+   - Always **Black-Box Testing** (testing from outside rules/SRS without peeking inside code):
+     - **Requirements-Based Testing:** Tests every single SRS requirement rule one by one.
+     - **Scenario Testing:** Acts out real user stories (like nurse *Kate* downloading patient records offline in MHC-PMS) across the app.
+     - **Performance & Stress Testing:** Pushes heavy user load slowly upward until seeing how the app handles pressure.
+3. **User Testing (Real Customer Check):**
+   - Even if lab tests pass 100%, real office networks, messy user data, and real habits always expose new issues! Splits into:
+     - **Alpha Testing:** Invited users test the software **at the developer's office** while engineers watch.
+     - **Beta Testing:** Users download a near-final release and test it freely **at their own home/office**.
+     - **Acceptance Testing:** Customer tests a custom system in 6 steps (**Criteria -> Plan -> Write Tests -> Run -> Negotiate Fixes -> Accept/Reject**) to formally buy off on it.
 
-#### Automated Unit Testing Anatomy & Test-Driven Development (TDD)
-- Modern Unit Testing frameworks (**JUnit**, **PyTest**) automate validation using three parts per test case: **Setup** (initialize inputs & expected values) -> **Call** (invoke unit under test) -> **Assertion** (`assertEquals(expected, actual)`).
-- Test suites combine **Normal Operation** cases, **Abnormal Input** cases, **Partition Testing** (equivalence classes), and **Guideline-Based Testing** (zero-length arrays, single-element lists, boundary values).
-- In **Test-Driven Development (TDD)**, developers write a failing unit test *before* production code, implement minimal passing code, and refactor safely.
+#### How Automated Unit Testing Works (`JUnit` / `PyTest`) + TDD
+- Every automated unit test follows 3 clean steps: **Setup** (create inputs) -> **Call** (run method) -> **Assertion** (`assertEquals(expected, actual)`).
+- Test both **Normal inputs** and **Weird/Boundary inputs** (empty arrays, negative numbers). In **TDD (Test-Driven Development)**, programmers write the test *first*, watch it fail, write simple code to pass it, then clean up code.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Comparison Table: Development vs. Release vs. User Testing
 
-#### Comparison of Development, Release & User Testing
-| Dimension | 1. Development Testing | 2. Release Testing | 3. User Testing |
-| :--- | :--- | :--- | :--- |
-| **Who Performs It** | Software development team | Separate dedicated QA / Release team | Actual end-users or customer representatives |
-| **Primary Objective** | **Defect Testing:** expose code bugs and interface mismatches early | **Validation Testing:** prove the release is fit for external shipping | **Environmental Fitness:** validate real usability & business workflow match |
-| **Scope & Techniques** | **Unit Testing** -> **Component Testing** -> **System Testing** (TDD, state transitions) | **Black-box** Requirements-based testing, Scenario testing, Performance/Stress testing | **Alpha Testing**, **Beta Testing**, and 6-stage **Acceptance Testing** |
-| **Visibility & Basis** | White-box + Grey-box (full source code access) | Black-box (derived solely from SRS & scenarios) | Black-box (real operational data & environment) |
+| Feature | 1. Development Testing | 2. Release Testing | 3. User Testing |
+|---|---|---|---|
+| **Who Runs It** | Software developers | Separate QA / Testing team | Actual customers / end-users |
+| **Main Goal** | **Find code bugs early** (Defect Testing) | **Prove release is ready to ship** (Validation Testing) | **Check real-world usability & fit** |
+| **Scope & Levels** | **Unit** -> **Component** -> **System** testing | **Black-box**: Requirements, Scenarios, Performance/Stress | **Alpha**, **Beta**, and **Acceptance** testing |
+| **Sees Source Code?** | Yes (White-box & Grey-box) | No (Black-box — tests from SRS specs) | No (Black-box — real everyday use) |
 
 ---
 
-### 4. Step-by-Step Worked Example (Unit Testing + Acceptance Pipeline)
+### 4. Step-by-Step Worked Example (Patient Management System `MHC-PMS`)
 
-Consider testing a **Mental Health Care Patient Management System (MHC-PMS)** module (`AllergyChecker`):
-1. **Development / Unit Testing (JUnit 5 Example):**
+1. **Unit Test Example (JUnit 5):**
    ```java
    @Test
-   void prescribesAllergicDrug_throwsWarning() {
+   void warnsWhenPrescribingAllergicDrug() {
        // 1. Setup: Patient allergic to Penicillin
        Patient p = new Patient("P101", List.of("Penicillin"));
        PrescriptionService service = new PrescriptionService();
 
-       // 2. Call & 3. Assertion: Prescribing Penicillin triggers allergy flag
+       // 2. Call & 3. Assertion: Must trigger warning!
        PrescriptionResult res = service.prescribe(p, "Penicillin");
-       assertTrue(res.hasAllergyWarning(), "Expected allergy alert to trigger");
+       assertTrue(res.hasAllergyWarning());
    }
    ```
-2. **Release Testing (Requirements & Scenario Verification):** An independent QA team runs an end-to-end nurse home-visit scenario testing login -> encrypted download -> offline allergy check -> clinic upload under simulated concurrent load.
-3. **User Acceptance Testing (6 Steps from Material):** Define acceptance criteria -> Plan acceptance tests -> Derive test suite -> Run tests inside clinic environment -> Negotiate severity of remaining minor UI defects -> Formal **Accept / Reject** sign-off.
+2. **Release Test:** QA team runs nurse *Kate's* full home-visit scenario under busy network load.
+3. **User Acceptance:** Hospital doctors test it inside a real clinic across all 6 acceptance stages before signing off.
 
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Early Defect Localization:** Automated Unit Tests catch bugs seconds after coding at 10x–100x lower fix cost than post-release failures.
-  - **Independent Quality Gate:** Separating Release Testing from developers prevents author confirmation bias.
-  - **Continuous Refactoring Safety (TDD):** Regression suites give developers confidence to improve code design without breaking working features.
-- **Disadvantages:**
-  - Testing demonstrates the *presence* of bugs, never guarantees their *total absence* (must be paired with static **Software Inspections**).
-  - Maintaining brittle UI or mock-heavy tests adds development time when requirements shift rapidly.
-- **Applications:** JUnit regression suites in Agile CI/CD pipelines, clinical healthcare software release validation, open Beta programs in mobile/gaming apps, enterprise UAT contracts.
+- **Advantages:** Catching bugs in Unit Testing costs 10x–100x less than fixing crashes after launch; separate Release Testing stops developer blind spots.
+- **Disadvantages:** Testing only proves bugs *exist* when found—it can never prove 0 bugs exist (pair with static **Inspections**!).
+- **Applications:** Automated JUnit pipelines in Agile, hospital/banking release gates, mobile app open Beta programs.
 
 ---
 
 ### 6. Exam Memory Hook
-- **3 Testing Stages:** **Development** (Developers -> Unit, Component, System; Defect testing) -> **Release** (Separate QA -> Black-box; Validation testing) -> **User** (Users -> Alpha, Beta, Acceptance).
-- **Automated Unit Test Anatomy:** **Setup** -> **Call** -> **Assertion**.
-- **Alpha vs. Beta:** **Alpha** = developer site + guided testing; **Beta** = real customer environment + external feedback.
-- **Golden Truth:** Verification (*"Are we building the product right?"*) vs. Validation (*"Are we building the right product?"*).
-""",
-        "examTip": "Testing appeared **3 times**! Draw the 3-column comparison table (**Development vs Release vs User Testing**) and clearly break Development Testing into **Unit -> Component -> System**.",
+- **3 Testing Stages:** **Development** (Devs: Unit/Component/System) -> **Release** (Separate QA: Black-box) -> **User** (Users: Alpha/Beta/Acceptance).
+- **Unit Test 3 Parts:** **Setup -> Call -> Assertion**.
+- **Alpha vs Beta:** **Alpha** = Developer site; **Beta** = User's own real site!""",
+        "examTip": "Draw the 3-column comparison table (**Development vs Release vs User Testing**) and break Development Testing clearly into **Unit -> Component -> System**.",
     },
     {
         "id": "se-02",
@@ -160,101 +148,86 @@ Consider testing a **Mental Health Care Patient Management System (MHC-PMS)** mo
             ("Summer 2026", "Q.2 (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-The **Waterfall Model** (first formalized by Winston Royce in 1970 and highlighted by Ian Sommerville as the classic **plan-driven software process model**) organizes software development as a linear, cascading sequence of distinct engineering phases. Each phase produces signed-off deliverables before the next phase commences, resembling water flowing sequentially down stepped ledges without jumping backwards easily.
+The **Waterfall Model** (introduced by Winston Royce in 1970) is the classic **step-by-step, plan-driven software development model** where work flows straight downward through separate stages like water over stepped rocks. Each stage must finish cleanly and get signed off before the next stage starts.
 
 ---
 
-### 2. Detailed Explanation
+### 2. Detailed Explanation: 5 Main Phases of the Waterfall Model (Sommerville)
 
-#### Five Core Phases of the Waterfall Model (Sommerville)
-1. **Requirements Analysis and Definition:**
-   - System goals, functional constraints, and user expectations are gathered through stakeholder interviews and formalized completely into a signed **Software Requirements Specification (SRS)** document.
-2. **System and Software Design:**
-   - Partitioning requirements into hardware and software systems, establishing overall **system architecture**, database schemas, component interfaces, and data structures before coding starts.
-3. **Implementation and Unit Testing:**
-   - Translating design specifications into executable source code modules (Java, C++, Python) and verifying each isolated module via **unit testing**.
-4. **Integration and System Testing:**
-   - Combining individually tested units into the complete software package and executing integration, regression, performance, and **acceptance validation** against the original SRS.
-5. **Operation and Maintenance:**
-   - Typically the **longest phase** in the lifecycle: installing the system at customer sites, correcting latent defects missed before delivery, adapting software to new OS/hardware platforms, and adding incremental enhancements.
+1. **Phase 1 — Requirements Analysis & Definition:**
+   - Talk to customers to understand every goal, rule, and feature, then freeze everything inside a signed **SRS (Software Requirements Specification)** document.
+2. **Phase 2 — System & Software Design:**
+   - Plan how the whole software will be built before coding—draw the system architecture, database tables, screens, and module blueprints (**SDD**).
+3. **Phase 3 — Implementation & Unit Testing:**
+   - Programmers write actual source code module by module and run **Unit Tests** on each piece to make sure it works alone.
+4. **Phase 4 — Integration & System Testing:**
+   - Join all modules together into the full app and run complete end-to-end tests against the original SRS requirements before handing it over.
+5. **Phase 5 — Operation & Maintenance:**
+   - Usually the **longest and costliest phase**: install software for users, fix hidden bugs discovered later, update it for new OS hardware, and add needed improvements.
 
-#### Applicability Guidelines
-- Strictly effective for **large systems engineering projects** built across distributed supplier sites (avionics, government infrastructure, defense/medical controllers) where requirements are **well-understood, contractually frozen, and unlikely to change**.
+#### When Does Waterfall Work Well?
+- Works best for **big, strict, well-understood systems** (like airplane controls, government bridges, or fixed medical machines) where rules are crystal clear from Day 1 and **rarely change**!
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Waterfall Diagram & Phase Table
 
-#### Cascading Waterfall Phase Diagram (With Realistic Feedback Loops)
 ```text
 +------------------------------------------+
-| 1. Requirements Analysis & Definition    | ---> Produces SRS Document
+| 1. Requirements Analysis & Definition    | ---> Output: Signed SRS Doc
 +--------------------+---------------------+
-        ^            | (Sign-off gate)
-        | Feedback   v
+        ^            | (Sign-off Gate)
+        | Fix/Update v
 +--------------------+---------------------+
-| 2. System & Software Design              | ---> Produces Architecture & DB Design
-+--------------------+---------------------+
-        ^            |
-        | Feedback   v
-+--------------------+---------------------+
-| 3. Implementation & Unit Testing         | ---> Produces Tested Code Units
+| 2. System & Software Design              | ---> Output: Architecture & DB Plan
 +--------------------+---------------------+
         ^            |
-        | Feedback   v
+        |            v
 +--------------------+---------------------+
-| 4. Integration & System Testing          | ---> Produces Validated Release System
+| 3. Implementation & Unit Testing         | ---> Output: Coded & Tested Units
 +--------------------+---------------------+
         ^            |
-        | Feedback   v
+        |            v
 +--------------------+---------------------+
-| 5. Operation & Maintenance               | ---> Live Production + Bug Fixes
+| 4. Integration & System Testing          | ---> Output: Full Tested Software
++--------------------+---------------------+
+        ^            |
+        |            v
++--------------------+---------------------+
+| 5. Operation & Maintenance               | ---> Output: Live App + Bug Fixes
 +------------------------------------------+
 ```
 
-#### Phase Inputs & Deliverables Summary
-| Phase | Key Engineering Activity | Concrete Deliverable / Exit Gate |
-| :--- | :--- | :--- |
-| **1. Requirements Analysis** | Stakeholder elicitation & feasibility | Signed **SRS** (Software Requirements Specification) |
-| **2. System Design** | Architectural decomposition & DB schema | **SDD** (Software Design Document) & Interface specs |
-| **3. Implementation & Unit Test** | Coding modules & running isolated tests | Verified Source Code + Unit Test Reports |
-| **4. Integration & System Test** | End-to-end validation against SRS | Candidate Release Build + QA Sign-off |
-| **5. Operation & Maintenance** | Production deployment, patches, upgrades | Release Patches & Maintenance Change Logs |
+| Phase | Main Work Done | Deliverable Output |
+|---|---|---|
+| **1. Requirements** | Gather user needs & lock features | **SRS** Document |
+| **2. Design** | Plan modules, UI & DB schema | **SDD** Design Document |
+| **3. Implementation** | Write code & test small units | Working Code Units + Unit Reports |
+| **4. Testing** | Combine everything & test whole system | Final Tested Release |
+| **5. Maintenance** | Deploy live, fix bugs & update | Live Patches & Upgrades |
 
 ---
 
-### 4. Step-by-Step Worked Example (Avionics / Banking Embedded Controller)
-
-Suppose a team builds an **Automated Metro Train Braking Controller**:
-1. **Phase 1 (Months 1–2):** Railway safety authorities freeze deterministic braking curves and sensor signal protocols in an audited SRS.
-2. **Phase 2 (Months 3–4):** Architects design redundant TMR hardware–software partitioning and state machine transition tables.
-3. **Phase 3 (Months 5–7):** Engineers implement safety-critical Ada/C modules alongside exhaustive unit test vectors.
-4. **Phase 4 (Months 8–9):** Hardware-in-the-loop simulation validates full braking response timings against every SRS requirement.
-5. **Phase 5 (Years 1–10):** Deployed across metro lines with rigorous maintenance regression audits for hardware upgrades.
+### 4. Step-by-Step Worked Example (Metro Train Braking Software)
+1. **Requirements:** Railway engineers lock exact safe braking speeds and emergency stop distances in a signed SRS.
+2. **Design:** Architects plan dual-backup hardware sensors and braking controller logic.
+3. **Implementation & Unit Testing:** Programmers code C/Ada modules and test each braking math function.
+4. **System Testing:** Full train simulator runs 1,000+ emergency brake scenarios.
+5. **Maintenance:** Deployed across city metro stations with regular safety inspections for years.
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Crystal-Clear Milestones & Governance:** Rigid sign-off gates and rich documentation make schedule tracking and multi-site contractor coordination straightforward.
-  - **Early Design Discipline:** Forces comprehensive architectural modeling *before* expensive coding begins.
-  - **Ideal for Compliance Audits:** Produces complete traceability artifacts required in regulated safety industries.
-- **Disadvantages:**
-  - **Extreme Difficulty Accommodating Change:** Because design freezes early, mid-project requirement changes require expensive rework back up multiple documentation layers.
-  - **Delayed Working Software & High Integration Risk:** Customers wait until near the end to interact with live working software; late requirements misunderstandings are catastrophic.
-  - **Unrealistic for Dynamic Business Apps:** Few commercial web/mobile apps possess frozen upfront requirements.
-- **Applications:** Safety-critical avionics, railway signaling, medical firmware, government/banking fixed-scope contracts, construction/civil engineering embedded control software.
+### 5. Advantages & Disadvantages
+- **Advantages:** Very clear deadlines and checkpoints, clean full documentation, easy to manage large multi-city teams, and great for safety audits.
+- **Disadvantages:** **Very hard to handle late changes** (changing 1 requirement means redoing earlier docs, designs, and code!), customers wait until the very end to see working software, and fails on fast-changing business apps!
 
 ---
 
 ### 6. Exam Memory Hook
-- **5 Exact Phases:** **Requirements** -> **Design** -> **Implementation & Unit Test** -> **Integration & System Test** -> **Operation & Maintenance**.
-- **Core Limitation:** "**Plan-driven rigidity**" — poor at accommodating changing customer requirements after coding begins.
-- **When to Choose Waterfall:** Requirements are **stable, unambiguous, and regulated** across multi-team contracts; **avoid** for evolving startups or interactive UI apps.
-- **Cost Reality:** Maintenance (Phase 5) is almost always longer and more expensive than initial development.
-""",
-        "examTip": "Draw the 5-step cascading diagram and emphasize its **plan-driven rigidity**—great for stable requirements, poor when requirements change frequently.",
+- **5 Exact Phases:** **Requirements -> Design -> Implementation & Unit Test -> Integration & System Test -> Operation & Maintenance**.
+- **Main Drawback:** **Rigid plan** — hates late requirement changes!
+- **Best Use:** Frozen, clear, safety/government projects; **Bad Use:** Startups & fast-changing web apps.""",
+        "examTip": "Draw the 5-step downward diagram and clearly stress its **plan-driven rigidity** (great for fixed rules, bad when customer changes mind).",
     },
     {
         "id": "se-03",
@@ -267,97 +240,81 @@ Suppose a team builds an **Automated Metro Train Braking Controller**:
             ("Summer 2026", "Q.1 (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Agile Software Development** (formalized by the 2001 **Agile Manifesto**) is an iterative, incremental software engineering philosophy built to handle rapidly changing business requirements and eliminate heavy bureaucratic overhead. Rather than spending months on upfront documentation like Waterfall, Agile delivers small, working software increments every 1–4 weeks through continuous customer collaboration, cross-functional self-organizing teams, and rapid adaptation to change.
+**Agile Software Development** (created in the 2001 **Agile Manifesto**) is a fast, flexible, step-by-step way to build software in short 1–4 week cycles (**Sprints**). Instead of wasting months writing giant rulebooks like Waterfall before writing any code, Agile works closely with customers every week, ships working features fast, and gladly welcomes changing needs!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### The 4 Core Values of the Agile Manifesto (Sommerville Lecture 3)
-1. **Individuals and interactions** over processes and tools.
-2. **Working software** over comprehensive documentation.
-3. **Customer collaboration** over contract negotiation.
-4. **Responding to change** over following a plan.
+#### The 4 Core Values of the Agile Manifesto
+1. **People and talking together** over strict rules and tools.
+2. **Working software** over huge piles of paperwork.
+3. **Working with the customer** over arguing over legal contracts.
+4. **Adjusting to changes** over sticking stubbornly to an old plan.
 
-*(Supporting agile principles highlighted by Sommerville: Customer involvement, Incremental delivery, People not process, Embrace change, and Maintain simplicity.)*
+#### The 12 Agile Principles (Grouped into 4 Easy Sets!)
 
-#### The 12 Official Agile Principles (Grouped for Easy Recall)
+**Set 1 — Customer Value & Changing Needs (Principles 1–4):**
+1. **Make Customers Happy Early:** Keep shipping useful working software early and continuously.
+2. **Welcome Changes Anytime:** Even late changes are welcome if they give the customer a business edge.
+3. **Deliver Often:** Ship working updates every couple of weeks (shorter cycles are better!).
+4. **Work Together Daily:** Business people and programmers must talk and collaborate every day.
 
-**Group A — Customer Value & Embracing Change (Principles 1–4):**
-1. **Early & Continuous Delivery:** Highest priority is satisfying the customer through early and continuous delivery of valuable software.
-2. **Welcome Changing Requirements:** Harness changing requirements—even late in development—to provide the customer a competitive advantage.
-3. **Frequent Working Releases:** Deliver working software frequently (from every couple of weeks to a couple of months), favoring shorter timescales.
-4. **Daily Business–Developer Collaboration:** Business stakeholders and developers must collaborate daily throughout the project.
+**Set 2 — People & Open Talk (Principles 5–6):**
+5. **Trust Motivated People:** Pick good people, give them tools and support, and trust them to get the work done.
+6. **Talk Face-to-Face:** The fastest, clearest way to solve questions is talking directly face-to-face instead of long email chains.
 
-**Group B — Motivated Teams & Human Communication (Principles 5–6):**
-5. **Motivated Individuals & Trust:** Build projects around motivated individuals; give them the right environment and support, and trust them to finish the job.
-6. **Face-to-Face Conversation:** The most efficient and effective method of conveying information inside a development team is direct face-to-face conversation.
+**Set 3 — Clean Working Code & Steady Speed (Principles 7–10):**
+7. **Measure Progress by Working Code:** Working software—not slide decks or %.done charts—shows real progress!
+8. **Steady Healthy Pace:** Teams should keep a steady pace forever without exhausting weekend crunches.
+9. **Focus on Clean Design:** Writing clean code and testing continuously makes future changes much easier.
+10. **Keep It Simple:** Don't build complicated extra features nobody asked for yet—maximize work *not* needed!
 
-**Group C — Working Product & Engineering Excellence (Principles 7–10):**
-7. **Working Software as Progress Metric:** Working software (not slide decks or status percentages) is the primary measure of progress.
-8. **Sustainable Development Pace:** Agile processes promote sustainable development; sponsors, developers, and users should be able to maintain a constant pace indefinitely (avoiding burnout crunches).
-9. **Continuous Technical Excellence & Good Design:** Continuous attention to clean code, refactoring, and sound architecture enhances future agility.
-10. **Simplicity (Maximize Work Not Done):** Keep designs simple—build only features actually needed now rather than speculative complexity.
-
-**Group D — Autonomy & Continuous Improvement (Principles 11–12):**
-11. **Self-Organizing Teams:** The best architectures, requirements, and designs emerge spontaneously from empowered, self-organizing teams.
-12. **Regular Reflection & Adaptation (Retrospectives):** At regular intervals, the team reflects on how to become more effective and tunes its behavior accordingly.
+**Set 4 — Self-Managing Teams & Improving (Principles 11–12):**
+11. **Self-Organizing Teams:** Empowered small teams build the best designs on their own without micromanagers.
+12. **Reflect & Improve Regularly:** After every sprint, pause (**Retrospective**) to discuss how the team can work even better next time!
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Sprint Loop & Agile vs. Waterfall Table
 
-#### Agile Iterative Sprint Cycle
 ```text
-[Prioritized Product Backlog] ---> [Sprint Planning (2 Weeks)]
-                                              |
-                                              v
-     +-----------------------> [Daily Standup + Build + TDD/CI]
-     |                                        |
-     | Feed Back Changes                      v
-[Sprint Retrospective] <--- [Sprint Review / Working Increment Demo to Customer]
+[Prioritized To-Do List] ---> [Sprint Plan (2 Weeks)]
+                                        |
+                                        v
+     +-------------------> [Daily 15-min Talk + Code + Test]
+     |                                  |
+     | Pick Improvements                v
+[Retrospective] <--- [Demo Working App to Customer (Sprint Review)]
 ```
 
-#### Agile vs. Plan-Driven (Waterfall) Contrast
-| Dimension | Agile Software Development | Plan-Driven (Waterfall) |
-| :--- | :--- | :--- |
-| **Primary Progress Measure** | Live working software increment | Signed specification & milestone docs |
-| **Change Handling** | Welcomed even late in development | Resisted; requires formal change board |
-| **Customer Role** | Embedded continuously throughout sprints | Involved mainly at start & final UAT |
-| **Ideal Team & Project Size** | Small/medium co-located teams (< 12 per squad) | Very large, distributed regulated systems |
+| Feature | Agile Development | Waterfall (Plan-Driven) |
+|---|---|---|
+| **Progress Check** | Live working app features | Signed documents & charts |
+| **Customer Changes** | Welcomed anytime | Resisted; expensive to redo |
+| **Customer Contact** | Talks daily / every 2 weeks | Talks mainly at Start & End |
+| **Best Team Size** | Small / medium teams (< 12) | Huge distributed government teams |
 
 ---
 
-### 4. Step-by-Step Worked Example (Applying Agile Principles in an E-Commerce App)
-
-A 6-person team builds an **Online Bookstore** using 2-week Scrum sprints:
-1. **Sprint 1 (Principles 1, 3, 7, 10):** Instead of spending 2 months documenting every future loyalty coupon, the team delivers live Book Search + Cart + Checkout using minimal clean UI—giving stakeholders working value in 14 days.
-2. **Sprint 2 (Principles 2, 4):** After seeing Sprint 1's demo, the customer adds *"UPI QR Payment"* because competitors launched it. Instead of quoting contract change fees, the Product Owner swaps lower-priority wishlist features out of Sprint 2.
-3. **Ongoing Hygiene (Principles 6, 8, 9, 12):** Team holds brief 15-min standups, maintains automated JUnit tests + CI refactoring without weekend crunch, and uses Sprint Retrospectives to fix slow code reviews.
+### 4. Step-by-Step Practical Example (Online Bookstore App)
+1. **Sprint 1 (Principles 1, 3, 7, 10):** Instead of planning 50 future screens on paper, the 6-person team builds just **Book Search + Cart + Checkout** cleanly in 14 days and shows a live working app to the client!
+2. **Sprint 2 (Principles 2, 4):** Seeing the demo, the client asks for *"UPI QR Payment"*. Because Agile welcomes change, they simply swap out a lower-priority wishlist task from Sprint 2's list.
+3. **Team Habits (Principles 6, 8, 9, 12):** Team holds quick daily 15-min standups, keeps automated tests clean without overtime burnout, and fixes slow code-review delays during their Sprint Retrospective!
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Faster Time-to-Market & ROI:** Customers benefit from highest-priority features months before full system completion.
-  - **Dramatically Lower Risk of Building the Wrong Product:** Continuous feedback corrects misunderstandings early.
-  - **Higher Code Quality & Morale:** Pair programming, TDD, and sustainable pace reduce technical debt.
-- **Disadvantages (Sommerville Problems):**
-  - **Customer Availability Bottleneck:** Difficult to keep busy customer representatives engaged continuously across sprints.
-  - **Scaling & Contract Friction:** Hard to apply cleanly to huge multi-vendor safety-critical projects or rigid fixed-price legal contracts.
-  - **Maintenance Risks:** Over-minimal documentation can hurt long-term maintenance once original agile developers leave.
-- **Applications:** SaaS web platforms, mobile apps, startups, e-commerce portals, internal enterprise tools delivered via **Scrum** or **Extreme Programming (XP)**.
+### 5. Advantages & Challenges (Sommerville)
+- **Advantages:** Users get helpful features months sooner, far less wasted code, happy motivated teams, and easy adaptation to market shifts.
+- **Challenges:** Busy customers sometimes stop attending demos, huge multi-company teams struggle to coordinate without docs, and fixed-price contracts clash with changing scopes.
 
 ---
 
 ### 6. Exam Memory Hook
-- **4 Manifesto Values:** **Individuals/Interactions** > Processes/Tools; **Working Software** > Comprehensive Docs; **Customer Collaboration** > Contract Negotiation; **Responding to Change** > Following a Plan.
-- **12 Principles Shortcut (4 Groups):** **1–4** Customer/Delivery/Change -> **5–6** People/Face-to-Face -> **7–10** Working Code/Pace/Clean Design/Simplicity -> **11–12** Self-Organization/Retrospective.
-- **Famous Line (Principle 10):** *"Simplicity—the art of maximizing the amount of work not done—is essential."*
-- **Applicability Caveat:** Works best for small–medium teams; struggles on heavily regulated multi-site contracts unless adapted.
-""",
-        "examTip": "Group the 12 principles mentally into **Customer (1–4)**, **People/Team (5–6, 11–12)**, and **Product/Engineering (7–10)** so you never blank out on any of the 12!",
+- **4 Values:** **People** > Rules; **Working App** > Docs; **Customer Help** > Contracts; **Adapting** > Old Plan.
+- **12 Principles in 4 Groups:** **1–4** Customer & Change -> **5–6** Trust & Face-to-Face -> **7–10** Working Code, Healthy Pace, Clean Design, Simplicity -> **11–12** Self-Organizing & Retrospectives.
+- **Principle 10 Catchphrase:** *"Simplicity—do only what is truly needed!"*""",
+        "examTip": "Group the 12 principles cleanly into **Customer (1–4)**, **People (5–6, 11–12)**, and **Product/Engineering (7–10)** so you easily recall all 12 in the exam!",
     },
     {
         "id": "se-04",
@@ -370,87 +327,70 @@ A 6-person team builds an **Online Bookstore** using 2-week Scrum sprints:
             ("Summer 2026", "Q.3 (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Requirements Engineering (RE)** is the systematic, iterative process of **discovering, analyzing, negotiating, documenting, validating, and managing** the services a software system must deliver (**Functional Requirements**) and the operational constraints under which it must execute (**Non-Functional Requirements**). Because requirements errors are the single costliest source of software failure, structured RE establishes an unambiguous contract between customers and engineers.
+**Requirements Engineering (RE)** is the structured step-by-step process of **finding out, analyzing, agreeing on, writing down, checking, and tracking** what a software system must do (**Functional Requirements**) and what rules/limits it must follow like speed and safety (**Non-Functional Requirements**). Doing RE carefully stops teams from building the wrong app!
 
 ---
 
-### 2. Detailed Explanation
+### 2. Detailed Explanation: Pressman's 7 Distinct Tasks of RE
 
-#### Roger Pressman's 7 Distinct Tasks of Requirements Engineering
-1. **Inception:**
-   - Establishes a basic shared understanding of the problem, identifies key **stakeholders**, determines initial **feasibility** (business, technical, economic), and aligns communication channels before deep analysis starts.
-2. **Elicitation (Requirements Discovery):**
-   - Actively extracts customer needs via interviews, workshops, **User Stories / Scenarios**, **Ethnography** (observing real work practices), and Use Cases—overcoming challenges like *"scope creep"*, unclear goals, and volatile needs.
-3. **Elaboration:**
-   - Refines raw elicitation notes into precise **technical analysis models** containing detailed functional flows, domain class models, state diagrams, and behavioral constraints (identifying actors, classes, attributes, and collaborations).
-4. **Negotiation:**
-   - Resolves inevitable stakeholder conflicts regarding priorities, budgets, schedules, and hardware constraints using collaborative *"win–win"* trade-off compromises so unrealistic wishes are pruned or deferred cleanly.
-5. **Specification:**
-   - Formalizes agreed requirements into a clear, unambiguous **Software Requirements Specification (SRS)** (combining natural language, structured forms, graphical UML diagrams, or mathematical notation) tailored for both non-technical clients (*User Requirements*) and engineers (*System Requirements*).
-6. **Validation:**
-   - Formally audits the SRS to confirm requirements truly reflect customer needs and satisfy 5 quality checks (Sommerville): **Validity** (true needs?), **Consistency** (no contradictions?), **Completeness** (all functions covered?), **Realism** (achievable within budget/tech?), and **Verifiability** (testable?).
-7. **Requirements Management:**
-   - Tracks, versions, prioritizes, and evaluates the **impact and cost of changing requirements** continuously throughout development and post-delivery evolution (maintaining a **Requirements Traceability Matrix**).
-
-*(Sommerville complements this with a **Spiral RE Process View** showing that Feasibility, Elicitation/Analysis, Specification, Validation, and Management interleave iteratively rather than running strictly once.)*
+1. **Task 1 — Inception (Getting Started):**
+   - Ask the basic opening questions: *Why are we building this? Who will use it? Is it even possible and worth the budget?* Identify stakeholders and open communication.
+2. **Task 2 — Elicitation (Gathering User Needs):**
+   - Collect real requirements through interviews, workshops, **User Stories / Scenarios**, **Use Cases**, and **Ethnography** (watching users work silently at their desks!).
+3. **Task 3 — Elaboration (Refining into Clear Models):**
+   - Take messy interview notes and turn them into clean visual models (**UML Use Case, Class, Sequence & Activity diagrams**) showing users, actions, data, and rules clearly.
+4. **Task 4 — Negotiation (Settling Clashes):**
+   - Users always ask for more features than budget or deadlines allow! Settle conflicts with friendly *"win–win"* trade-offs—ranking must-have features for Release 1 and moving extras to Release 2.
+5. **Task 5 — Specification (Writing the Formal SRS):**
+   - Write down all agreed features and constraints clearly inside a **Software Requirements Specification (SRS)** using clear simple English, tables, and UML diagrams for both clients and coders.
+6. **Task 6 — Validation (Checking SRS Quality):**
+   - Double-check the written SRS against **5 Sommerville checks**: **Validity** (is this what users really need?), **Consistency** (do two rules clash?), **Completeness** (anything missing?), **Realism** (can our budget/tech build it?), and **Verifiability** (can QA actually test it?).
+7. **Task 7 — Requirements Management (Tracking Changes):**
+   - Rules always evolve during a project! Keep version control, trace which code implements which requirement (**Traceability Matrix**), and calculate the cost before approving late changes.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Pipeline & 7-Task Summary Table
 
-#### End-to-End 7-Task RE Pipeline
 ```text
 [1. Inception] ---> [2. Elicitation] ---> [3. Elaboration] ---> [4. Negotiation]
                                                                        |
                                                                        v
-[7. Requirements Management] <--- [6. Validation] <--- [5. Specification (SRS)]
-   (Traceability & Change Control)   (Checks: Valid,        (User + System Specs)
-                                      Consistent, Complete,
-                                      Realistic, Verifiable)
+[7. Req. Management] <--- [6. Validation] <--- [5. Specification (SRS Document)]
+ (Track late changes)     (5 SRS Checks!)      (Clear Contract + UML Diagrams)
 ```
 
-#### Pressman's 7 RE Tasks Summary Table
-| Task | Core Question Answered | Primary Technique / Output |
-| :--- | :--- | :--- |
-| **1. Inception** | *Why build this & who cares?* | Stakeholder identification & Feasibility study |
-| **2. Elicitation** | *What do users really need?* | Interviews, Questionnaires, Ethnography, Scenarios |
-| **3. Elaboration** | *How do entities interact formally?* | UML Use Case, Class & Activity models |
-| **4. Negotiation** | *How do we settle cost vs. priority clashes?* | Prioritized win–win feature scope |
-| **5. Specification** | *What is the formal baseline document?* | Written & modeled **SRS Document** |
-| **6. Validation** | *Are we building the right product?* | Formal SRS reviews, Prototyping, Test-case drafting |
-| **7. Management** | *How do we control evolving needs?* | Version control, Traceability Matrix, Impact analysis |
+| RE Task | Simple Question Asked | Key Output / Tool |
+|---|---|---|
+| **1. Inception** | *Why build this & who are the users?* | Project scope & Feasibility check |
+| **2. Elicitation** | *What do users actually need?* | Interviews, Scenarios, Ethnography |
+| **3. Elaboration** | *How do parts and users interact?* | UML Use Case, Class & Activity Diagrams |
+| **4. Negotiation** | *What fits our time & money?* | Ranked priority list (`Release 1` vs `2`) |
+| **5. Specification** | *What is our official blueprint?* | Formal **SRS Document** |
+| **6. Validation** | *Is the SRS error-free & testable?* | Reviews against 5 SRS quality checks |
+| **7. Management** | *How do we handle changing requests?* | Version tracking & Change Impact Log |
 
 ---
 
-### 4. Step-by-Step Worked Example (University Hospital Patient System — MHC-PMS)
-
-1. **Inception & Elicitation:** Analysts meet clinic doctors and run **ethnographic observations**, discovering nurses conduct offline home visits with laptops—revealing a crucial hidden requirement for offline record encryption.
-2. **Elaboration & Negotiation:** Conflict arises: hospital directors want real-time cloud video streaming (high cost), while nurses need fast offline sync. Stakeholders negotiate delivering encrypted offline sync in Release 1 and deferring cloud video to Release 2.
-3. **Specification & Validation:** Written into IEEE SRS format (*"The system shall warn prescribers if any drug conflicts with logged patient allergies"*). During **Validation**, reviewers verify **Verifiability** by writing concrete allergy test cases.
-4. **Management:** Later data-protection laws mandate audit logs; Requirements Management traces impacted DB/UI components and estimates change cost cleanly.
+### 4. Step-by-Step Worked Example (Hospital Patient System — `MHC-PMS`)
+1. **Inception & Elicitation:** Watching clinic nurses (`Ethnography`) reveals they visit homes offline without Wi-Fi—exposing a hidden requirement to encrypt records on laptops!
+2. **Elaboration & Negotiation:** Directors want live video streaming (too costly right now), while nurses urgently need encrypted offline access. They agree on offline sync in Release 1 and video in Release 2.
+3. **Specification & Validation:** Written into SRS (*"Warn doctor immediately if prescribed drug clashes with logged patient allergies"*), validated by writing clear pass/fail test cases.
+4. **Management:** When privacy laws add audit logging mid-year, Traceability tracks exactly which DB tables must update.
 
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Dramatic Defect Cost Reduction:** Fixing a missing requirement during Specification costs a tiny fraction of rewriting deployed software later.
-  - **Stakeholder Alignment:** Negotiation prevents silent scope explosion and budget overruns.
-  - **Verifiable Test Basis:** Clear specifications turn directly into Release & Acceptance Test cases.
-- **Disadvantages:**
-  - **Analysis Paralysis Risk:** Spending excessive months perfecting a massive paper SRS before customer demos fails in volatile markets.
-  - **Tacit Domain Knowledge:** Users struggle to explain intuitive daily workflows verbally (requiring prototyping or ethnography).
-- **Applications:** Hospital/healthcare IT systems (MHC-PMS), banking compliance projects, bespoke enterprise ERPs, Agile Product Backlog refinement.
+- **Advantages:** Fixes missing requirements early when changes cost peanuts instead of rewriting live software later; prevents budget scope blowups.
+- **Disadvantages:** Spending too long polishing giant paper SRS docs before showing any prototype hurts fast-moving businesses.
+- **Applications:** Hospital software (`MHC-PMS`), banking systems, government contracts, Agile Backlog grooming.
 
 ---
 
 ### 6. Exam Memory Hook
 - **7 Tasks Acronym ("I-E-E-N-S-V-M"):** **I**nception -> **E**licitation -> **E**laboration -> **N**egotiation -> **S**pecification -> **V**alidation -> **M**anagement.
-- **5 SRS Validation Checks (Sommerville):** **V-C-C-R-V** (**V**alidity, **C**onsistency, **C**ompleteness, **R**ealism, **V**erifiability).
-- **Functional vs. Non-Functional:** *What* the system does vs. *how well/constrained* it operates (Reliability, Security, Speed).
-- **Management Reality:** Requirements change inevitably—Requirements Management is about controlling change impact safely.
-""",
-        "examTip": "Memorize all **7 Pressman RE tasks** in order (**Inception, Elicitation, Elaboration, Negotiation, Specification, Validation, Management**) plus the **SRS validation checks**.",
+- **5 SRS Checks ("V-C-C-R-V"):** **V**alid, **C**onsistent, **C**omplete, **R**ealistic, **V**erifiable!""",
+        "examTip": "List all **7 Pressman RE tasks** in order (**Inception, Elicitation, Elaboration, Negotiation, Specification, Validation, Management**) plus the **5 SRS checks**.",
     },
     {
         "id": "se-05",
@@ -463,31 +403,28 @@ A 6-person team builds an **Online Bookstore** using 2-week Scrum sprints:
             ("Summer 2026", "Q.2 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-A **UML Sequence Diagram** is a dynamic **Interaction Diagram** (Sommerville Lecture 5 & `SE MODEL.pdf`) that models the **time-ordered exchange of messages** among actors and software objects to accomplish a specific use case or system scenario. Objects and actors are arranged horizontally along the top, **vertical dashed lifelines** represent object existence over time (reading top to bottom), and labeled arrows denote synchronous calls, return values, and optional/alternative fragments.
+A **UML Sequence Diagram** is an easy-to-follow interaction diagram showing **who talks to whom, and in what exact step-by-step time order** for one task (use case). Objects and actors sit across the top, dotted vertical lines (**lifelines**) drop straight down showing time passing from top to bottom, and labeled arrows show method calls and replies passing back and forth!
 
 ---
 
-### 2. Detailed Explanation
+### 2. Detailed Explanation: Main Symbols to Know
+1. **Top Boxes (Actors & Objects):** Drawn side-by-side at the top (`:User`, `:ControlPanel`, `:DoorSensor`).
+2. **Lifelines (`|` Dotted Vertical Lines):** Drop down underneath each object showing time passing downwards.
+3. **Activation Bar:** Tall thin box drawn on a lifeline when that object is actively busy running a function.
+4. **Messages & Replies:**
+   - **Solid Arrow (`----->`):** Sends a request / calls a function (`isDoorClosed()`).
+   - **Dashed Arrow (`< - - -`):** Sends an answer back (`true` or `receipt`).
+5. **Conditional Frames (`alt` / `loop`):** Boxes showing *if/else* checks (`[doorClosed == true]`) or repeating loops!
 
-#### Core Notations in a UML Sequence Diagram
-1. **Actors & Object Instances (Top Boxes):** Written as `:ClassName` or `objectName : ClassName` (e.g., `:User`, `:OvenController`, `:BookingManager`).
-2. **Lifelines (`|` Dashed Vertical Lines):** Descend downward showing the object's lifetime during the interaction.
-3. **Activation Bars (Execution Specifications):** Narrow vertical rectangles along a lifeline indicating when an object is actively executing a method.
-4. **Messages & Returns:**
-   - **Synchronous Call (`----->` Solid Arrow):** Sender waits until receiver finishes executing (e.g., `checkAvailability()`).
-   - **Return Message (`< - - -` Dashed Arrow):** Returns control/result data back to caller (`true / roomAvailable`).
-   - **Self-Message:** Object invokes its own internal helper method (`validateDoor()`).
-5. **Combined Fragments (`alt`, `opt`, `loop`):** Guarded frames (`[doorClosed == true]`) showing conditional branching or repetition cleanly.
-
-#### Logic Overview for Both Exam Systems
-- **(a) Microwave Oven Process:** Models a user setting cooking power & timer, pressing Start, the controller verifying safety (**door must be closed** via `alt [isClosed]` check), energizing the magnetron emitter, ticking down the timer loop, and sounding the completion chime while switching off power.
-- **(b) Hotel Management System (Room Booking Workflow):** Models a Guest searching rooms by date/type, the UI forwarding availability queries to `RoomCatalog`, validating room availability, creating a `Reservation` upon payment authorization via `PaymentGateway`, marking room status Occupied, and returning confirmation receipt.
+#### How Both Exam Systems Work
+- **(a) Microwave Oven:** User sets power & timer -> presses Start -> Oven checks **is door closed?** (`alt [isClosed]`). If closed, turns on Magnetron heater, counts timer down to `0`, shuts off, and beeps! If door is open, stays safe and tells User *"Close Door"*.
+- **(b) Hotel Management System:** Guest searches available dates -> UI asks `RoomManager` -> DB returns free rooms -> Guest books room -> `PaymentGateway` confirms payment -> DB saves booking & locks room -> Guest receives booking slip!
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Sequence Diagrams
 
-#### (a) UML Sequence Diagram: Microwave Oven Process
+#### (a) Sequence Diagram: Microwave Oven Process
 ```text
  :User          :ControlPanel       :DoorSensor       :Magnetron/Timer
    |                  |                  |                   |
@@ -508,7 +445,7 @@ A **UML Sequence Diagram** is a dynamic **Interaction Diagram** (Sommerville Lec
    |<- -"Close Door"- |                                      |
 ```
 
-#### (b) UML Sequence Diagram: Hotel Management System (Room Booking)
+#### (b) Sequence Diagram: Hotel Management System (Room Booking)
 ```text
  :Guest           :BookingUI       :RoomManager       :PaymentGateway     :Database
    |                  |                 |                    |               |
@@ -528,38 +465,25 @@ A **UML Sequence Diagram** is a dynamic **Interaction Diagram** (Sommerville Lec
 
 ---
 
-### 4. Step-by-Step Walkthrough of Interactions
-
-#### Walkthrough A: Microwave Oven Process
-1. **Input Configuration:** User selects desired wattage (`High`) and duration (`120s`) via `:ControlPanel`.
-2. **Safety Interlock Check:** Upon pressing Start, `:ControlPanel` queries `:DoorSensor.isDoorClosed()`. If `false`, heating aborts immediately and displays `"Close Door"` warning.
-3. **Heating & Completion Loop:** When safe (`true`), `:Magnetron/Timer` activates microwave power for the duration loop, decrements seconds to zero, shuts down power cleanly, and notifies `:ControlPanel` to emit completion beep alerts.
-
-#### Walkthrough B: Hotel Management System
-1. **Availability Lookup:** Guest enters check-in/check-out dates in `:BookingUI`, delegating to `:RoomManager.checkAvail()` which queries persistent `:Database` inventory.
-2. **Reservation & Payment Confirmation:** After selecting a room, `:RoomManager` invokes external `:PaymentGateway.processPay()`. Only upon receiving `paySuccess()` does it lock room inventory (`updateStatus()`) in `:Database` and return a confirmed booking receipt to `:Guest`.
+### 4. Step-by-Step Walkthrough
+- **Microwave Safety Check:** Before heating food, `:ControlPanel` *always* asks `:DoorSensor.isDoorClosed()`. Only if `true` does `:Magnetron/Timer` turn on for 120 seconds, then turn off and beep!
+- **Hotel Payment Order:** Only *after* `:PaymentGateway` returns `paySuccess()` does `:RoomManager` lock the room in `:Database` and send a booking confirmation slip back to `:Guest`!
 
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Crystal-Clear Execution Order:** Instantly reveals exactly *which component calls whom* and in *what chronological sequence*.
-  - **Exposes Missing Error/Safety Paths:** Forces architects to handle failure checks (like open microwave door or declined hotel card payments) explicitly using `alt` frames.
-  - **Bridges Requirements to Code Methods:** Directly dictates Java/Python method signatures and test case steps (`Unit4` System Testing uses Sequence Diagrams!).
-- **Disadvantages:**
-  - **Clutters Easily:** Complex systems with dozens of objects become unreadable unless split per individual Use Case.
-- **Applications:** Documenting REST/Microservice API calls, embedded IoT safety protocols, payment gateway checkouts, use-case-driven system integration test design.
+- **Advantages:** Shows exact step-by-step call order clearly, spots missing safety checks (like open doors or failed card payments), and maps directly into code methods and QA test steps.
+- **Disadvantages:** Gets wide and messy if too many objects sit on one page (draw 1 Sequence Diagram per single Use Case!).
+- **Applications:** Documenting API calls, hardware controllers, login/checkout flows, and QA integration tests.
 
 ---
 
 ### 6. Exam Memory Hook
-- **Axes Rule:** **Horizontal = Participating Objects/Actors**; **Vertical (top -> bottom) = Passing Time**.
-- **2 Core Arrows:** Solid line (`--->`) = **Call / Request**; Dashed line (`<- - -`) = **Return / Response**.
-- **Microwave Safety Key:** Must check `DoorSensor.isDoorClosed()` inside an **`alt`** block *before* starting the Magnetron!
-- **Hotel Payment Rule:** Update room status in DB **only after** `PaymentGateway` confirms payment success.
-""",
-        "examTip": "Include labeled lifelines, top-to-bottom time ordering, synchronous calls (`-->`), return arrows (`<--`), and safety/validation checks (`isClosed()`, `checkAvail()`).",
+- **Reading Direction:** **Left <-> Right = Objects**, **Top -> Bottom = Time**!
+- **Arrows:** Solid (`--->`) = Request; Dashed (`<- - -`) = Reply.
+- **Microwave Trap:** Must include **`isDoorClosed()`** safety check inside `alt`!
+- **Hotel Trap:** Lock room in DB **only after** `PaymentGateway` confirms payment!""",
+        "examTip": "Draw vertical dashed lifelines, top-to-bottom time ordering, solid calls (`-->`), dashed returns (`<--`), and safety/payment checks (`isDoorClosed()`, `checkAvail()`).",
     },
     {
         "id": "se-06",
@@ -572,41 +496,38 @@ A **UML Sequence Diagram** is a dynamic **Interaction Diagram** (Sommerville Lec
             ("Summer 2026", "Q.3 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-A **UML Class Diagram** is the primary **static structural model** in object-oriented software engineering (`Lecture 5` & `SE MODEL.pdf`). It models the system's blueprint by depicting **classes** (rectangular 3-compartment templates specifying attributes and operations), **visibility scopes**, **multiplicity constraints**, and the structural **relationships** (Association, Aggregation, Composition, Inheritance) connecting classes across the application domain.
+A **UML Class Diagram** is the main **structural blueprint** in Object-Oriented software design (`Lecture 5` & `SE MODEL.pdf`). It shows every **Class** in the software (drawn as a 3-part rectangle with its name, data fields, and methods), access rules (**visibility**), count rules (**multiplicity**), and how classes connect to each other (**Association, Aggregation, Composition, Inheritance**).
 
 ---
 
-### 2. Detailed Explanation
+### 2. Detailed Explanation: 4 Key Components of a Class Diagram
 
-#### Key Structural Components of a Class Diagram
-1. **3-Compartment Class Box:**
-   - **Top Compartment:** Class Name (centered, bold; *italicized* if abstract, or `<<interface>>` stereotype).
-   - **Middle Compartment (Attributes):** Data properties formatted as `[visibility] name : Type` (e.g., `- orderId : String`).
-   - **Bottom Compartment (Methods/Operations):** Behavior signatures formatted as `[visibility] methodName(param: Type) : ReturnType` (e.g., `+ trackStatus() : String`).
+1. **The 3-Part Class Box:**
+   - **Top Box:** Class Name (e.g., `Order`).
+   - **Middle Box (Attributes):** Data variables (`- orderId: int`).
+   - **Bottom Box (Methods):** Functions (`+ calculateFee(): float`).
 2. **Visibility Symbols (`SE MODEL.pdf` Table 5-2):**
-   - **`+` Public:** Accessible from any class in the system.
-   - **`-` Private:** Accessible strictly within the declaring class (encapsulation).
-   - **`#` Protected:** Accessible inside the class and its subclasses.
-   - **`~` Package:** Accessible within classes sharing the same package.
-3. **Multiplicity Indicators (`SE MODEL.pdf` Table 5-3):**
-   - Placed at association endpoints to constrain instance counts: **`1`** (exactly one), **`0..1`** (zero or one), **`*` or `0..*`** (zero or many), **`1..*`** (one or more).
-4. **Four Essential Inter-Class Relationships:**
-   - **Association (`───`):** General structural link (*"Customer places Order"*).
-   - **Aggregation (`◇──` Hollow Diamond):** Weak *"has-a"* container relationship where parts can outlive the container (*"Warehouse stores Vehicles"*).
-   - **Composition (`◆──` Filled Diamond):** Strong *"owns-a"* lifecycle dependency where deleting the whole destroys its parts (*"Shipment owns TrackingItems"*).
-   - **Generalization / Inheritance (`───▷` Hollow Triangle):** *"is-a"* hierarchy passing attributes and methods from superclass to subclass (*`AirVehicle` and `TruckVehicle` extend `Vehicle`*).
+   - **`+` Public:** Any class can read/call it.
+   - **`-` Private:** Locked inside this class only.
+   - **`#` Protected:** Visible inside this class and its child subclasses.
+   - **`~` Package:** Visible inside the same package folder.
+3. **Multiplicity Numbers (`SE MODEL.pdf` Table 5-3):**
+   - Placed at line ends to show counts: **`1`** (exactly one), **`0..1`** (optional 0 or 1), **`*` or `0..*`** (zero or many), **`1..*`** (at least one).
+4. **4 Ways Classes Connect:**
+   - **Association (`───`):** Normal link (*"Customer places Order"*).
+   - **Aggregation (`◇──` Hollow Diamond):** Loose *"has-a"* group where parts live on even if the group closes (*"Warehouse stores Shipments"*).
+   - **Composition (`◆──` Filled Diamond):** Tight *"owns-a"* bond where deleting the parent destroys the parts (*"Order owns Shipment"*).
+   - **Inheritance / Generalization (`───▷` Hollow Arrow):** *"is-a"* parent–child reuse (*`Truck` and `CargoPlane` extend `Vehicle`*).
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Quick Symbols Table & Logistic Management Class Diagram
 
-#### Visibility & Multiplicity Reference Table (`SE MODEL.pdf`)
-| Class Element | Symbol / Notation | Formal Meaning |
-| :--- | :--- | :--- |
-| **Public / Private** | `+` / `-` | Open to all vs. strictly encapsulated inside class |
-| **Protected / Package** | `#` / `~` | Subclasses allowed vs. same-package classes only |
-| **Multiplicity** | `1`, `0..1`, `1..*`, `0..*` | Exact 1, optional, one-or-more, zero-or-more |
-| **Composition vs. Aggregation** | `◆──` vs. `◇──` | Strong ownership (cascade delete) vs. shared container |
+| Item | Symbol | Simple Meaning |
+|---|---|---|
+| **Visibility** | `+`, `-`, `#`, `~` | Public (`+`), Private (`-`), Protected (`#`), Package (`~`) |
+| **Counts** | `1`, `0..1`, `1..*`, `*` | Exact 1, optional, 1 or more, 0 or more |
+| **Composition vs Aggregation** | `◆──` vs `◇──` | Strong ownership (dies together) vs Loose group |
 
 #### UML Class Diagram: Logistic Management System
 ```text
@@ -621,7 +542,7 @@ A **UML Class Diagram** is the primary **static structural model** in object-ori
 | + trackOrder(): String|                          | + cancelOrder(): void  |
 +-----------------------+                          +-----------+------------+
                                                                | 1
-                                                               | contains (Composition)
+                                                               | owns (Composition)
                                                                ◆
 +-----------------------+        uses    *   1     +-----------+------------+
 |        Vehicle        |<-------------------------|        Shipment        |
@@ -632,10 +553,10 @@ A **UML Class Diagram** is the primary **static structural model** in object-ori
 | + dispatch(): void    |                          | - status: String       |
 +-----------+-----------+                          +------------------------+
             ^                                      | + updateStatus(): void |
-            | Generalization (Is-A)                | + assignDriver(): void |
+            | Inheritance (Is-A)                   | + assignDriver(): void |
      +------+------+                               +-----------+------------+
      |             |                                           | *
-+----+----+  +-----+-------+                                   | routed via (Aggregation)
++----+----+  +-----+-------+                                   | stored in (Aggregation)
 |  Truck  |  | CargoPlane  |                                   ◇
 +---------+  +-------------+                       +-----------+------------+
 | - plate |  | - flightNo  |                       |       Warehouse        |
@@ -649,37 +570,26 @@ A **UML Class Diagram** is the primary **static structural model** in object-ori
 
 ---
 
-### 4. Step-by-Step Worked Explanation (Logistic Management Classes)
-
-1. **Order Placement (`Customer` -> `Order`):** One `Customer` (`1`) initiates zero or many `Order`s (`1..*`). Attributes remain private (`-`) while operations are exposed publicly (`+`).
-2. **Lifecycle Ownership (`Order` ◆── `Shipment`):** Every confirmed `Order` owns its physical `Shipment` packages via **Composition (`◆`)**—if an order is canceled permanently, its tracking manifest is removed with it.
-3. **Fleet Polymorphism (`Vehicle` ◁── `Truck`, `CargoPlane`):** Using **Generalization**, specialized transport modes inherit protected (`#`) `vehicleId` and `capacityKg` from base `Vehicle` while extending specialized fields (`plate`, `flightNo`).
-4. **Hub Routing (`Warehouse` ◇── `Shipment`):** `Warehouse` acts as an **Aggregation (`◇`)** hub holding temporary shipments cleanly—if a shipment leaves, the warehouse continues operating independently.
+### 4. Step-by-Step Walkthrough of the Logistics Diagram
+1. **Customer -> Order (`1` to `1..*`):** One `Customer` can place 1 or many `Order`s. Data stays private (`-`) while actions stay public (`+`).
+2. **Order ◆── Shipment (Composition):** Every `Order` tightly owns its `Shipment`—if an order is deleted forever, its shipment entry goes away too.
+3. **Vehicle ◁── Truck / CargoPlane (Inheritance):** Both `Truck` and `CargoPlane` inherit `vehicleId` and `capacityKg` from parent `Vehicle` and add their own fields (`plate`, `flightNo`).
+4. **Warehouse ◇── Shipment (Aggregation):** A `Warehouse` temporarily holds many `Shipment`s—when parcels ship out, the warehouse still stays!
 
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Direct OOP Translation:** Maps 1-to-1 into Java, C++, Python, or C# class skeletons and relational database foreign keys.
-  - **Enforces Good Design Principles:** Visually exposes excessive coupling, missing encapsulation, and shared base abstractions early.
-- **Disadvantages:**
-  - **Zero Runtime Behavior View:** Cannot illustrate execution order, loops, or concurrency (must be paired with Sequence and Activity diagrams).
-  - Massive monolithic class diagrams become unreadable without modular splitting.
-- **Applications:** Generating database schemas and JPA entities, designing E-Commerce, Banking, Logistics, and Hospital object-oriented architectures.
+- **Advantages:** Turns straight into Java/Python classes and SQL database foreign keys; exposes bad design early before coding starts.
+- **Disadvantages:** Only shows static structure—does not show time order or loops (use Sequence/Activity diagrams for behavior!).
+- **Applications:** Designing Java/C++ software, database ER planning, E-Commerce, Banking, and Logistics systems.
 
 ---
 
 ### 6. Exam Memory Hook
-- **3 Box Rows:** Top = **Name**, Middle = **`- attributes: Type`**, Bottom = **`+ methods(): Return`**.
-- **Visibility Symbols:** `+` Public, `-` Private, `#` Protected, `~` Package.
-- **ArrowCheat Sheet:**
-  - **Composition** = **Filled** diamond `◆──` (strong death dependency).
-  - **Aggregation** = **Hollow** diamond `◇──` (weak container).
-  - **Inheritance** = **Hollow triangle** `───▷` pointing to parent class.
-- **Logistics Core Entities:** `Customer -> Order -> Shipment -> Vehicle (Truck/CargoPlane) & Warehouse`.
-""",
-        "examTip": "Always show **3-compartment boxes**, **visibility prefixes (`-`, `+`)**, **multiplicity numbers (`1`, `0..*`)**, and distinguish **Association, Aggregation, Composition, and Inheritance**.",
+- **3 Box Rows:** Top = **Name**, Middle = **`- data: Type`**, Bottom = **`+ method(): Return`**.
+- **Visibility Cheat:** `+` Public, `-` Private, `#` Protected, `~` Package.
+- **Diamond Cheat:** **Filled `◆`** = Strong **Composition** (dies together); **Hollow `◇`** = Loose **Aggregation** (lives on).""",
+        "examTip": "Draw **3-part class boxes**, **visibility signs (`-`, `+`)**, **multiplicity counts (`1`, `1..*`)**, and clearly show **Association, Aggregation, Composition, and Inheritance**.",
     },
     {
         "id": "se-07",
@@ -692,47 +602,45 @@ A **UML Class Diagram** is the primary **static structural model** in object-ori
             ("Summer 2026", "Q.3 OR (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-A **Design Pattern** (pioneered by the Gang of Four — Gamma, Helm, Johnson, Vlissides — and taught in Sommerville `Lecture 7`) is a general, **reusable abstract solution template** to a commonly occurring architectural or object-oriented design problem within a given context. Rather than copy-pasting concrete library code, design patterns package proven engineering wisdom—typically leveraging OOP **inheritance and polymorphism**—so teams build flexible, maintainable systems faster.
+A **Design Pattern** (from the famous Gang of Four book and Sommerville `Lecture 7`) is a **proven, reusable blueprint** for solving a common software design problem cleanly. Instead of copying ready-made code line-for-line, a design pattern gives you a tested structural recipe (often using OOP inheritance and interfaces) that you can adapt across different apps!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### The 4 Essential Elements of Every Design Pattern (`Lecture 7`)
-1. **Pattern Name:** A meaningful vocabulary identifier enabling developers to communicate complex structural ideas concisely (e.g., *"Use Observer here"*).
-2. **Problem Description:** Explains *when* to apply the pattern, detailing symptoms, forces, and constraints in context.
-3. **Solution Description:** An abstract blueprint of cooperating classes, interfaces, and responsibilities (not rigid source code).
-4. **Consequences:** Trade-offs, benefits, performance implications, and flexibility gains resulting from applying the pattern.
+#### 4 Essential Elements of Any Design Pattern (`Lecture 7`)
+1. **Name:** A clear short nickname so developers communicate fast (e.g., *"Use Singleton here"*).
+2. **Problem:** Explains *when* this trouble shows up and why a naive fix fails.
+3. **Solution:** The abstract blueprint of classes and interfaces that fixes it cleanly.
+4. **Consequences:** Good gains and trade-offs of using this pattern.
 
-#### Why Design Patterns Are Crucial in Software Engineering
-- **Proven Reuse of Design Knowledge:** Prevents teams from reinventing brittle ad-hoc solutions for known problems.
-- **Shared Architectural Vocabulary:** Shrinks design review discussions drastically across global teams.
-- **Promotes Loose Coupling & Extensibility:** Supports SOLID principles (Open–Closed Principle), easing long-term software maintenance.
+#### Why Design Patterns Are Important in Software Engineering
+- **No Reinventing the Wheel:** Reuses battle-tested designs instead of fragile hacks.
+- **Shared Team Language:** Saying *"Observer"* instantly tells a teammate the whole setup in one word!
+- **Easy Maintenance:** Keeps classes loosely connected so changing one part doesn't break everything else.
 
-#### Three Gang of Four (GoF) Pattern Categories
-| Category | Purpose | Canonical Examples |
-| :--- | :--- | :--- |
-| **1. Creational** | Control object creation cleanly without tight class coupling | **Singleton**, Factory Method, Builder, Prototype |
-| **2. Structural** | Compose classes and objects into larger flexible structures | Adapter, Decorator, Facade, Proxy |
-| **3. Behavioral** | Manage object communication, algorithms, and state propagation | **Observer**, Strategy, Command, Iterator |
+#### Three Pattern Groups (Gang of Four)
+| Group | What It Helps With | Famous Examples |
+|---|---|---|
+| **1. Creational** | Creating objects cleanly & safely | **Singleton**, Factory, Builder |
+| **2. Structural** | Joining classes into neat shapes | Adapter, Facade, Decorator |
+| **3. Behavioral** | Smooth messaging between objects | **Observer**, Strategy, Command |
 
-#### Two Examples in Detail: **Observer** (from `Lecture 7`) & **Singleton**
+#### Two Detailed Examples: **Observer** (`Lecture 7`) & **Singleton**
 
-##### Pattern 1: Observer Pattern *(Behavioral — `Lecture 7` Core Pattern)*
-- **Problem:** A single data object (e.g., spreadsheet cell data or stock prices) needs multiple synchronized visual displays (Pie Chart, Table, Live Ticker) without hardcoding specific UI classes inside the core model.
-- **Solution (`Subject` & `Observer`):** Defines an abstract `Subject` maintaining a dynamic subscriber list (`attach`, `detach`, `notifyObservers`) and an `Observer` interface declaring `update()`. Whenever `ConcreteSubject` changes state, it automatically broadcasts `update()` to all registered `ConcreteObserver` displays.
-- **Consequences:** Achieves **minimal coupling** between model and views, though cascaded notifications can trigger redundant UI refreshes if poorly filtered.
+1. **Observer Pattern *(Behavioral — Watch & Notify)*:**
+   - **Problem:** Imagine a stock price or weather sensor that needs to update a **Bar Graph**, **Pie Chart**, and **Phone Widget** automatically whenever the number changes—without hardcoding UI widgets inside the data class!
+   - **Solution:** Keep a list of `Observer` displays inside `Subject`. Whenever `ConcreteSubject` updates its value, it loops and calls `update()` on every attached observer automatically!
+   - **Trade-off:** Keeps data and screens completely separate (**low coupling**), though lots of fast updates can trigger extra UI redraws.
 
-##### Pattern 2: Singleton Pattern *(Creational)*
-- **Problem:** Critical shared resources—such as a Database Connection Pool, Logger, or App Configuration Manager—must exist as **strictly one global instance** across the entire JVM process to avoid race conditions or wasted connections.
-- **Solution:** Declare the constructor **`private`**, hold a **`private static`** self-instance field, and expose a single **`public static synchronized getInstance()`** access point (using double-checked locking with `volatile` for thread safety).
-- **Consequences:** Guarantees controlled shared access and lazy memory allocation, though excessive global singletons complicate isolated Unit Testing unless injected properly.
+2. **Singleton Pattern *(Creational — Only One Copy Allowed)*:**
+   - **Problem:** A **Database Connection Pool** or **App Logger** should only exist **once** across the whole app—making 10 copies wastes memory and clashes!
+   - **Solution:** Make the constructor **`private`** (so nobody can call `new`), keep one **`private static`** variable holding the single copy, and give one **`public static getInstance()`** method!
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Observer Pattern Diagram (`Lecture 7`)
 
-#### UML Structure of the Observer Pattern (`Lecture 7`)
 ```text
 +-----------------------+              * +-----------------------+
 |  <<abstract>> Subject |--------------->| <<interface>> Observer|
@@ -751,20 +659,19 @@ A **Design Pattern** (pioneered by the Gang of Four — Gamma, Helm, Johnson, Vl
 
 ---
 
-### 4. Step-by-Step Worked Examples (Java Implementations)
+### 4. Step-by-Step Worked Examples (Clean Java Code)
 
 #### Example A: Thread-Safe Singleton (`DatabaseManager.java`)
 ```java
 public class DatabaseManager {
-    // 1. volatile ensures safe cross-thread visibility
     private static volatile DatabaseManager instance;
 
-    // 2. Private constructor prevents direct instantiation via 'new'
+    // 1. Private constructor blocks calling 'new DatabaseManager()' from outside
     private DatabaseManager() {
-        System.out.println("Initialized single DB connection pool.");
+        System.out.println("Created single DB Manager.");
     }
 
-    // 3. Double-checked locking guarantees thread safety with low overhead
+    // 2. Global access point creating just ONE object safely
     public static DatabaseManager getInstance() {
         if (instance == null) {
             synchronized (DatabaseManager.class) {
@@ -778,7 +685,7 @@ public class DatabaseManager {
 }
 ```
 
-#### Example B: Observer Pattern (`StockTicker` notifying Views)
+#### Example B: Observer (`StockSubject` Updating Views)
 ```java
 interface Observer {
     void update(double newPrice);
@@ -791,13 +698,13 @@ class StockSubject {
     public void attach(Observer o) { observers.add(o); }
     public void setPrice(double price) {
         this.price = price;
-        for (Observer o : observers) o.update(this.price); // Notify all views
+        for (Observer o : observers) o.update(this.price); // Tell every screen!
     }
 }
 
 class MobilePriceView implements Observer {
     public void update(double newPrice) {
-        System.out.println("Mobile UI updated price: " + newPrice);
+        System.out.println("Phone UI updated price: " + newPrice);
     }
 }
 ```
@@ -805,25 +712,18 @@ class MobilePriceView implements Observer {
 ---
 
 ### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - Eliminates fragile spaghetti dependencies (**MVC** relies directly on Observer separating Model from Views).
-  - Accelerates onboarding because junior developers recognize standard structural blueprints immediately.
-- **Disadvantages:**
-  - **Over-Engineering Risk:** Forcing complex Factory/Observer hierarchies into trivial scripts adds needless classes and indirection.
-- **Applications:**
-  - **Observer:** Java Swing listeners, Android `LiveData`, EventBus, Excel chart updates (`Lecture 7`).
-  - **Singleton:** `Room` database instances in Android, Application Logger, Thread Pools, Spring default beans.
+- **Advantages:** Clean modular code (**MVC** relies on Observer!), fast team communication, easier future updates.
+- **Disadvantages:** Using fancy patterns in tiny simple scripts adds needless extra classes.
+- **Applications:** **Observer:** Excel charts, Android `LiveData`, YouTube channel subscribe alerts; **Singleton:** SQLite `DBHelper` instance, Logger, Settings manager.
 
 ---
 
 ### 6. Exam Memory Hook
-- **4 Mandatory Pattern Elements (`Lecture 7`):** **Name**, **Problem**, **Solution**, **Consequences**.
-- **3 GoF Groups:** **Creational** (Singleton, Factory), **Structural** (Adapter, Facade), **Behavioral** (Observer, Strategy).
-- **Observer Essence:** `1 Subject` notifies `Many Observers` automatically via `update()` -> **Minimal Coupling**.
-- **Singleton Formula:** **`private`** constructor + **`private static`** instance + **`public static getInstance()`**.
-""",
-        "examTip": "Explain the 4 essential elements of a pattern (**Name, Problem, Solution, Consequences**), list the 3 GoF categories, and code/diagram **Singleton** + **Observer**.",
+- **4 Pattern Parts:** **Name, Problem, Solution, Consequences**.
+- **3 GoF Groups:** **Creational** (Singleton), **Structural** (Adapter), **Behavioral** (Observer).
+- **Singleton 3 Rules:** `private` constructor + `private static` instance + `public static getInstance()`.
+- **Observer Idea:** `1` Subject calls `update()` on `many` subscribed Observers!""",
+        "examTip": "State the **4 parts (Name, Problem, Solution, Consequences)**, list the **3 GoF categories**, and show **Singleton + Observer** code/UML.",
     },
     {
         "id": "se-08",
@@ -836,94 +736,78 @@ class MobilePriceView implements Observer {
             ("Summer 2026", "Q.3 (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-An **Architectural Style** (also called an **Architectural Pattern** in Sommerville `Lecture 6`) is a stylized, reusable structural blueprint describing how a software system's components, connectors, data exchanges, and runtime control topology are organized globally. Architectural styles capture domain-independent best practices—such as **MVC, Layered, Repository, Client–Server, and Pipe-and-Filter**—to guide teams toward predictable non-functional qualities like scalability, security, and maintainability.
+An **Architectural Style** (or **Architectural Pattern** in Sommerville `Lecture 6`) is a **standard big-picture layout plan** describing how the main parts of a software system are organized and how data moves between them. Just like buildings have distinct architectural styles (skyscrapers vs. ranch houses), software uses styles like **MVC, Layered, Client–Server, Repository, and Pipe-and-Filter** so apps stay organized, scalable, and easy to maintain.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Five Major Software Architectural Styles (`Lecture 6`)
-1. **Model–View–Controller (MVC):** Separates presentation (**View**), user input handling (**Controller**), and domain data/logic (**Model**), enabling multiple simultaneous views over shared data.
-2. **Layered Architecture:** Organizes system capabilities into hierarchical horizontal tiers (UI -> Application Logic -> Core Services -> Database) where each layer relies exclusively on services from the layer directly beneath it (ideal for incremental refactoring and porting).
-3. **Repository Architecture:** Centralizes all shared system state inside a unified shared database (**Repository**) accessed by independent tool sub-systems (e.g., an IDE where compiler, debugger, and editor operate over a common project syntax repository).
-4. **Client–Server Architecture:** Splits distributed systems into standalone **Servers** offering dedicated services (print, web, film streaming) and **Clients** invoking those services over a network.
-5. **Pipe-and-Filter Architecture:** Organizes functional data transformations sequentially along streams connecting independent processing filters.
+#### 5 Common Architectural Styles (`Lecture 6`)
+1. **Model–View–Controller (MVC):** Splits an app into 3 parts—**Model** (data/rules), **View** (UI display), and **Controller** (user clicks)—so UI and logic stay cleanly separate.
+2. **Layered Architecture:** Stacks code into neat horizontal layers (UI -> Business Rules -> Data Access -> Database) where each layer talks *only* to the layer right beneath it (easy to swap layers safely!).
+3. **Repository Architecture:** Puts all shared data into one central database (**Repository**) so many tools (like an IDE's editor, compiler, and debugger) work together over the same files.
+4. **Client–Server Architecture:** Splits work between **Servers** (offering web, print, or movie streaming services) and **Clients** asking for them over a network.
+5. **Pipe-and-Filter Architecture:** Sends raw data step-by-step through a chain of independent worker stages (**Filters**) connected by data streams (**Pipes**).
 
-#### Deep Dive: Pipe-and-Filter Architecture (`Lecture 6`, Fig. 6.13)
-- **Core Components:**
-  - **Filters (Transformations):** Discrete, stateless, self-contained processing units that read input streams, apply a single well-defined transformation (parse, sort, compress, validate), and emit output streams without needing to know what happens upstream or downstream.
-  - **Pipes (Data Connectors):** Unidirectional streaming buffers passing outputs of one filter seamlessly as inputs into the next filter (modeled famously by the **UNIX shell `|` operator**).
-- **Operational Variants:**
-  - **Batch Sequential:** Entire dataset finishes Filter 1 before Pipe triggers Filter 2 (classic payroll/billing batch runs).
-  - **Concurrent Streaming:** Filters run simultaneously in parallel threads/processes over incremental token chunks, maximizing multi-core throughput.
-- **Limitation on Interactive Systems:** Because pipe-and-filter flows run linearly from source input to sink output without user feedback loops, it is **unsuitable for rich interactive GUIs**.
+#### Deep Dive: Pipe-and-Filter Architecture (`Lecture 6` Fig. 6.13)
+- **Two Simple Parts:**
+  - **Filters (Workers):** Independent processing blocks—each Filter reads incoming data, does **one focused job** (filter, sort, format, calculate), and passes output along without knowing who sits before or after it!
+  - **Pipes (Tubes):** One-way data channels carrying output from one Filter straight into the next Filter (just like the **`|`** symbol in Linux/UNIX commands!).
+- **Two Ways to Run:** Either **Batch Sequential** (finish Filter 1 on *all* bills before Filter 2 starts) OR **Streaming Parallel** (Filters work simultaneously as data flows through).
+- **Important Limit (`Lecture 6`):** Because data flows one-way straight through, Pipe-and-Filter is **NOT good for interactive button-clicking GUI apps**.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Pipeline & Architectural Style Table
 
-#### Pipe-and-Filter Conceptual & Invoice-Processing Pipeline (`Lecture 6` Fig. 6.13)
 ```text
-Generic Topology:
+Simple Concept:
 +--------+   Pipe   +----------+   Pipe   +----------+   Pipe   +------+
 | Source | -------> | Filter 1 | -------> | Filter 2 | -------> | Sink |
 +--------+          +----------+          +----------+          +------+
 
-Sommerville Invoice-Processing Pipe-and-Filter Example:
-[Issued Invoices] ---> (Read Issued Invoices) ---> (Identify Payments) ---> [Receipts]
-                                                          |
-                                                          +---> (Find Payments Due) ---> [Send Reminders]
+Sommerville Invoice Example (Lecture 6 Fig. 6.13):
+[Issued Invoices] ---> (Read Invoices) ---> (Check Payments) ---> [Print Receipts]
+                                                   |
+                                                   +---> (Find Unpaid Due) ---> [Send Reminders]
 ```
 
-#### Comparison of Major Architectural Styles
-| Architectural Style | Core Structural Principle | Ideal Use Case | Major Strength |
-| :--- | :--- | :--- | :--- |
-| **Layered** | Hierarchical tiers (each uses layer below) | Enterprise web apps, OS network stacks | Swappable layers & inner-core security |
-| **Client–Server** | Distributed service providers & consumers | Web APIs, Cloud DBs, Film libraries | Centralized data & clean remote scaling |
-| **Repository** | Shared central data store for all tools | IDEs, CAD tools, Compiler toolchains | Zero duplicate data transfer across tools |
-| **MVC** | Decouples Model, View & Controller | Interactive web & mobile GUIs | Parallel UI & logic evolution |
-| **Pipe-and-Filter** | Independent filters connected by data pipes | Compilers, UNIX CLI, Billing ETL batch | Easy filter reuse & concurrent streaming |
+| Architectural Style | How Parts Are Organized | Best Real-Life Use |
+|---|---|---|
+| **Layered** | Horizontal tiers (`UI -> Logic -> DB`) | Web backends, OS network layers |
+| **Client–Server** | Central Servers + many Clients over internet | Web browsers, Cloud APIs, Netflix |
+| **Repository** | 1 central shared store accessed by tools | IDEs (VS Code), CAD tools |
+| **MVC** | Separates Model, View & Controller | Interactive web & Android GUIs |
+| **Pipe-and-Filter** | Chain of Filters joined by 1-way Pipes | **UNIX commands, Compilers, Billing batch jobs** |
 
 ---
 
-### 4. Step-by-Step Worked Example (UNIX Shell & Compiler Pipeline)
+### 4. Step-by-Step Worked Examples
 
-#### Example A: UNIX Shell Pipe-and-Filter Chain
-Finding the top 5 most frequent error entries in a raw server log file:
+#### Example A: UNIX Shell Pipe-and-Filter Command
+Finding the top 5 error lines in a huge server log file:
 ```bash
 cat server.log | grep "ERROR" | sort | uniq -c | sort -nr | head -n 5
 ```
-1. `cat`: Acts as **Source** emitting raw log lines into the first **Pipe (`|`)**.
-2. `grep "ERROR"`: **Filter 1** discards non-error lines.
-3. `sort` & `uniq -c`: **Filters 2 & 3** group and count duplicates independently.
-4. `head -n 5`: Final **Filter** truncates to top 5 results for **Sink** (`stdout`).
+- `cat` emits lines -> `grep` filters errors -> `sort` orders them -> `uniq -c` counts repeats -> `head` outputs top 5! Each small tool does **one clean job** and passes data via **`|`** pipes!
 
-#### Example B: Compiler Pipe-and-Filter Architecture (`Lecture 6`)
-`Source Code` -> **[Lexical Analysis]** -> *(Tokens)* -> **[Syntax Parsing]** -> *(AST)* -> **[Semantic Check]** -> *(IR)* -> **[Code Generation]** -> `Machine Object Code`. Each compiler stage upgrades or swaps independently provided the intermediate format contract stays intact!
+#### Example B: Compiler (`Lecture 6`)
+`Source Code` -> **[Scanner]** -> *(Tokens)* -> **[Parser]** -> *(Syntax Tree)* -> **[Checker]** -> **[Code Generator]** -> `Machine Code`.
 
 ---
 
-### 5. Advantages, Disadvantages & Applications (`Lecture 6` Slide 34)
-
-- **Advantages:**
-  - **Easy Comprehension & Business Fit:** Directly mirrors natural sequential data workflows (ETL, billing, text streams).
-  - **High Reusability & Straightforward Evolution:** Individual filters can be reordered, upgraded, or inserted without modifying neighboring filters.
-  - **Parallelizable:** Supports sequential batch execution or concurrent pipeline multithreading seamlessly.
-- **Disadvantages:**
-  - **Parsing/Unparsing Overhead:** Every filter must parse incoming bytes into internal objects and serialize back to the agreed pipe format—hurting CPU efficiency.
-  - **Incompatible Data Format Friction:** Cannot reuse filters easily if two tools disagree on stream schemas.
-  - **Unsuitable for Interactive Systems:** Poor support for back-and-forth user dialog loops.
-- **Applications:** Compilers, UNIX/Linux text pipelines, Big-Data ETL streams, Audio/Video transcoding pipelines (FFmpeg), Batch invoice reconciliation.
+### 5. Advantages & Disadvantages (`Lecture 6` Slide 34)
+- **Advantages:** Easy to understand, matches natural step-by-step office workflows, Filters are super easy to reuse or add later, and runs fast in parallel.
+- **Disadvantages:** Every Filter wastes some CPU parsing text/data in and turning it back out into the agreed pipe format; **cannot handle interactive GUI click loops**.
+- **Applications:** Compilers, UNIX/Linux terminal commands, Billing/ETL data cleanup, Video/Audio converters (`FFmpeg`).
 
 ---
 
 ### 6. Exam Memory Hook
-- **Architecture Style Definition:** Reusable template structuring system **components**, **connectors**, and **communication rules**.
-- **5 Standard Styles:** **MVC**, **Layered**, **Repository**, **Client–Server**, **Pipe-and-Filter**.
-- **Pipe-and-Filter Mantra:** **Filter** = stateless data transformer; **Pipe** = data conduit (`Source -> Filter -> Pipe -> Filter -> Sink`).
-- **Don't Forget Slide 33 Caveat:** Pipe-and-Filter is **not suitable for interactive UI applications**, and parses/unparses at every filter boundary!
-""",
-        "examTip": "Define Architectural Style cleanly, compare 4–5 standard styles, and draw the `Source -> Filter -> Pipe -> Filter -> Sink` diagram with the UNIX shell example.",
+- **5 Architectural Styles:** **MVC, Layered, Repository, Client–Server, Pipe-and-Filter**.
+- **Pipe-and-Filter Formula:** **Source -> Filter -> Pipe -> Filter -> Sink** (just like UNIX `|`).
+- **Caveat from Slides:** **Not suitable for interactive GUI apps**, and has extra parsing work between filters!""",
+        "examTip": "Compare 4–5 standard styles in a table, draw **`Source -> Filter -> Pipe -> Filter -> Sink`** + Sommerville's invoice example, and give the UNIX shell command.",
     },
     {
         "id": "se-09",
@@ -936,78 +820,70 @@ cat server.log | grep "ERROR" | sort | uniq -c | sort -nr | head -n 5
             ("Summer 2026", "Q.4 (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Reliability** and **Availability** are two core dependability dimensions defined by Ian Sommerville (`Unit 4` / Ch. 11). **Reliability** is the probability of **failure-free software operation** over a specified period within a given operating environment, whereas **Availability** is the probability that a system is **up, operational, and ready to deliver useful services** at the exact instant a user makes a demand—factoring in both how often failures happen *and* how fast repairs occur.
+**Reliability** and **Availability** measure how dependable a software system is (`Unit 4` / Sommerville Ch. 11). **Reliability** asks *"Does the software keep running smoothly **without breaking or giving wrong answers**?"*, whereas **Availability** asks *"When a user opens the system right now, **is it awake and ready to serve**?"*
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Understanding the Distinction (`Unit4_Study_Material.pdf` & `Unit_4_Part_2.pdf`)
-- **Reliability Focuses on Correctness & Zero Failure:** Can the system execute its task from start to finish without producing corrupted results or crashing?
-- **Availability Focuses on Uptime & Repair Speed:** Even if a system suffers minor glitches, if it restarts cleanly in milliseconds without losing critical data, end-users experience high availability.
-- **Repair Time & Timing Insight (Sommerville Example):**
-  - *System A* crashes only **once per year**, taking **6 hours** to restart (`360 min/year` downtime).
-  - *System B* crashes **once per month** (12x more failures — *less reliable*), but auto-restarts in **5 minutes** (`12 × 5 = 60 min/year` downtime).
-  - Result: *System A* has higher **Reliability**, while *System B* achieves **6x better Availability**! Furthermore, failure timing matters (1 hour offline at 3 AM impacts far fewer users than 10 minutes during peak workday hours).
+#### The Crucial Difference: Repair Speed!
+- **Reliability** counts only *how often* failures happen.
+- **Availability** cares about **how often it fails AND how fast it repairs itself (`MTTR`)** AND *what time of day* it fails!
+- **Sommerville's Famous System A vs. System B Example (`Unit 4`):**
+  - **System A** fails only **once a year**, but takes **6 hours** to fix (`360 minutes downtime/year`).
+  - **System B** fails **once a month** (12x more often — *less reliable*), but restarts in **5 minutes** (`12 × 5 = 60 minutes downtime/year`)!
+  - Result: **System A is more Reliable**, while **System B is 6x more Available**! (Also, 1 hour offline at 3 AM bothers few people, whereas 10 minutes down at 2 PM hurts thousands!)
 
-#### Quantitative Reliability & Availability Metrics (`Unit 4` Ch. 11)
-1. **POFOD (Probability of Failure on Demand):** Probability that a single user request fails (e.g., $\text{POFOD} = 0.001$ means 1 failure per 1,000 demands). Ideal for critical **infrequent safety demands** like chemical reactor shutdown systems.
-2. **ROCOF (Rate of Occurrence of Failures) & MTTF:** Expected failure count per unit time (e.g., 2 failures/hour $\implies \text{MTTF} = 30\text{ min}$). Ideal for high-volume **continuous transaction** systems.
-3. **AVAIL (Availability):** Steady-state probability the system is ready when needed, calculated mathematically using Mean Time To Failure ($\text{MTTF}$) and Mean Time To Repair ($\text{MTTR}$):
+#### Three Important Metrics Used (`Unit 4` Ch. 11)
+1. **POFOD (Probability of Failure on Demand):** Chance that 1 user demand fails (e.g., $\text{POFOD} = 0.001$ = 1 failure per 1,000 requests). Best for **rare critical safety checks** like factory emergency shutoffs.
+2. **ROCOF (Rate of Occurrence of Failures) & MTTF:** How many failures occur per hour/day (e.g., 2 failures/hour $\implies$ Mean Time To Failure $\text{MTTF} = 30\text{ min}$). Best for **high-volume steady requests**.
+3. **AVAIL (Availability Formula):** Percentage of total time the system is ready and working:
    $$A = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}$$
+   *(Where $\text{MTTF}$ = Mean Time To Failure, $\text{MTTR}$ = Mean Time To Repair.)*
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Direct Comparison Table & Uptime Reference Table
 
-#### Direct Comparison: Availability vs. Reliability
-| Criterion | Software Reliability | Software Availability |
-| :--- | :--- | :--- |
-| **Core Definition** | Probability of **failure-free continuous operation** | Probability the system is **operational at any random instant** |
-| **Primary Question** | *"Does it fail or calculate wrongly?"* | *"Is it up and answering requests right now?"* |
-| **Repair Time (MTTR)?** | Ignores repair time; measures only time *until* failure | **Heavily dependent on MTTR** (fast recovery boosts availability) |
-| **Primary Metrics** | **POFOD**, **ROCOF**, **MTTF** | **AVAIL** ($A = \frac{\text{MTTF}}{\text{MTTF}+\text{MTTR}}$) & Annual Downtime |
-| **Priority Domain Examples** | Flight control software, Medical radiation controller | E-commerce storefront, Telephone switch, Bank ATM network |
+| Point | Software Reliability | Software Availability |
+|---|---|---|
+| **Plain Question** | *"Does it crash or compute wrongly?"* | *"Is it UP and answering users right now?"* |
+| **Definition** | Probability of **failure-free running** over time | Probability of being **ready to work** at any moment |
+| **Counts Repair Time (`MTTR`)?** | **No** (only measures up until failure) | **Yes!** Fast restarts raise Availability dramatically |
+| **Main Metrics** | **POFOD**, **ROCOF**, **MTTF** | **AVAIL** ($A = \frac{\text{MTTF}}{\text{MTTF}+\text{MTTR}}$) |
+| **Where #1 Priority** | Flight Control, Medical radiation doses | Telecom switches, Bank ATM network, Online shops |
 
-#### Availability Targets & Allowed Daily Downtime (Sommerville Fig. 11.4)
-| Availability (`AVAIL`) | Uptime Percentage | Allowed Downtime per 24 Hours (1,440 min) |
-| :--- | :--- | :--- |
+#### What Availability Numbers Mean in Real Life (Sommerville Fig. 11.4)
+| Availability (`AVAIL`) | Uptime % | Maximum Downtime Allowed Per 24 Hours |
+|---|---|---|
 | **0.9** | 90% | 144 minutes (~2.4 hours/day) |
 | **0.99** | 99% | 14.4 minutes/day |
-| **0.999** | 99.9% | ~84 seconds/day (exact: `86.4 s`) |
-| **0.9999** | 99.99% ("Four Nines") | ~8.4 seconds/day (~1 minute/week) |
+| **0.999** | 99.9% | ~84 seconds/day (`86.4 s`) |
+| **0.9999** | 99.99% ("Four Nines") | ~8.4 seconds/day (~1 minute per week!) |
 
 ---
 
-### 4. Step-by-Step Worked Examples (Contrasting Real-World Systems)
-
-1. **System Where Reliability > Availability (Medical Diagnostics / Avionics Control):**
-   - In a patient radiotherapy dosage machine or aircraft flight-control computer, an erroneous calculation can cost human lives. If internal checks conflict, the system deliberately **shuts down safely** (sacrificing Availability) rather than producing a wrong result—making **Reliability ($\text{POFOD} \le 10^{-5}$)** paramount.
-2. **System Where Availability > Reliability (Telephone Exchange Switch / E-Commerce Site):**
-   - In a telecom switch (`Unit 4` text example), if a minor signaling fault drops a call setup, the switch auto-resets in 200ms and retries silently without harming users. Even with occasional minor hiccups, **Availability (`99.99%`)** dominates business success.
-3. **Numeric Calculation Check:** If a web API has $\text{MTTF} = 99\text{ hours}$ and $\text{MTTR} = 1\text{ hour}$, then:
-   $$A = \frac{99}{99 + 1} = 0.99 \text{ (99\% Availability = 14.4 mins downtime/day)}$$
+### 4. Step-by-Step Worked Examples
+1. **When Reliability Matters More Than Availability (Airplane / Medical Machine):**
+   - If a plane's flight computer or radiation dosage system detects a math glitch, delivering a *wrong* calculation kills people—so it prefers shutting down safely rather than risking a wrong output (**Reliability comes first!**).
+2. **When Availability Matters More Than Reliability (Telephone Exchange / Online Store):**
+   - In a telephone switch (`Unit 4`), if a tiny glitch drops a connection setup, the switch resets and retries in 0.2 seconds automatically—users barely even notice (**Availability comes first!**).
+3. **Quick Math Check:** If a web server runs $\text{MTTF} = 99\text{ hours}$ before failing and takes $\text{MTTR} = 1\text{ hour}$ to fix:
+   $$A = \frac{99}{99 + 1} = 0.99 \text{ (99\% Availability = 14.4 mins down/day)}$$
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Practical Engineering Value:**
-  - **Clear SLA Contracts:** Translates vague claims (*"highly dependable"*) into testable quantitative SLAs (`POFOD`, `ROCOF`, `AVAIL`).
-  - **Targeted Cost Allocation:** Prevents wasting safety-critical budgets on non-critical apps (e.g., an individual ATM machine's software only needs moderate uptime if cash runs out faster physically, whereas the bank's central network database requires extreme `0.9999` availability).
-- **Trade-off Challenges:**
-  - Extreme reliability often demands slow N-version voting/verification steps or failsafe halts, competing directly with sub-second high availability unless engineered via **replicated parallel servers**.
-- **Applications:** Banking SLA engineering, AWS/Cloud multi-region 99.99% uptime architecture, Aerospace/Medical dependability specification.
+### 5. Practical Value
+- Helps teams write clear measurable SLA contracts (`0.9999` uptime) instead of vague promises (*"always fast"*), and stops wasting money over-engineering non-critical tools.
 
 ---
 
 ### 6. Exam Memory Hook
-- **Golden Formula:** $A = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}$ (**Repair Speed = Higher Availability**!).
-- **Reliability Metrics Trio:** **POFOD** (per demand), **ROCOF** (failures per hour/1000 tx), **MTTF** (mean time to failure).
-- **Downtime Table Shortcut:** `0.9` = **144 min/day**, `0.99` = **14.4 min/day**, `0.999` = **84 s/day**, `0.9999` = **8.4 s/day**.
-- **Contrast Pair:** **Flight Control / Medical** = Reliability First vs. **Telecom Switch / ATM Network** = Availability First.
-""",
-        "examTip": "Always include the **$A = \\text{MTTF}/(\\text{MTTF}+\\text{MTTR})$** formula and the **Flight Control (Reliability)** vs **Web Storefront (Availability)** contrast.",
+- **Golden Formula:** $A = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}$ (**Faster Repair = Higher Availability!**).
+- **3 Metrics:** **POFOD** (per request), **ROCOF** (per hour), **AVAIL** (uptime ratio).
+- **Uptime Shortcuts:** `0.9` = **144 min/day**, `0.99` = **14.4 min/day**, `0.999` = **84 s/day**, `0.9999` = **8.4 s/day**.
+- **Best Contrast:** **Airplane / Medical** = Reliability First vs **Telecom Switch / Amazon Shop** = Availability First.""",
+        "examTip": "Include **$A = \\text{MTTF}/(\\text{MTTF}+\\text{MTTR})$**, the 24-hour downtime table, and **Flight Control (Reliability)** vs **Telecom/Web Shop (Availability)**.",
     },
     {
         "id": "se-10",
@@ -1020,89 +896,78 @@ cat server.log | grep "ERROR" | sort | uniq -c | sort -nr | head -n 5
             ("Summer 2026", "Q.5 (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Software Risk Management** (Sommerville Ch. 22 & Pressman) is the proactive project management discipline of **identifying potential adverse events early, assessing their likelihood and business impact, formulating containment plans, and tracking warning indicators** before threats escalate into missed deadlines, budget overruns, or cancelled products. A **risk** is defined by uncertainty (*probability < 100%*) combined with potential loss across schedule, technical quality, or business viability.
+**Software Risk Management** (Sommerville Ch. 22) means **spotting future trouble early, checking how likely and dangerous it is, preparing backup plans, and keeping watch** so problems don't wreck your deadline, budget, or software quality! A **risk** is anything uncertain that *might* go wrong and cause loss.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Three Core Software Risk Categories (Sommerville)
-1. **Project Risks:** Threaten project schedule or resources (e.g., experienced lead developer resigning, staff illness, late hardware delivery).
-2. **Product Risks:** Threaten delivered software quality or performance (e.g., third-party SDK failing performance benchmarks, undetected memory leaks).
-3. **Business Risks:** Threaten the organization or product market fit (e.g., competitor releasing superior features earlier, sudden corporate budget cuts).
+#### 3 Main Types of Software Risks (Sommerville)
+1. **Project Risks:** Threaten schedule or staff (e.g., senior developer quits mid-project, hardware arrives late).
+2. **Product Risks:** Threaten software quality or speed (e.g., third-party database library runs too slowly or has bugs).
+3. **Business Risks:** Threaten company survival or sales (e.g., a rival launches a better app first, budget gets cut).
 
 #### The 4 Continuous Steps of Risk Management
-1. **Step 1 — Risk Identification:**
-   - Systematically uncovers potential project, product, and business threats using checklists, team brainstorming, and past failure logs—covering **Technology, People, Organizational, Tools, Requirements, and Estimation risks**.
-2. **Step 2 — Risk Analysis (Assessment & Prioritization):**
-   - Evaluates every identified risk on two axes:
-     - **Probability (Likelihood):** Very Low (<10%), Low (10–25%), Moderate (25–50%), High (50–75%), Very High (>75%).
-     - **Effects / Impact (Consequences):** Catastrophic, Serious, Tolerable, Insignificant.
-   - Calculates **Risk Exposure** ($R_{\text{exp}} = P \times C$) to rank the **Top-10 highest-exposure risks** requiring urgent management focus.
-3. **Step 3 — Risk Planning (Response Strategies):**
-   - Crafts actionable strategies for every severe risk using three distinct responses:
-     - **Avoidance Strategies:** Reduce risk probability completely (e.g., reject unproven beta libraries in favor of mature LTS frameworks).
-     - **Minimization (Mitigation) Strategies:** Reduce failure impact or frequency proactively (e.g., cross-training backups for critical codebases so no single resignation halts progress).
-     - **Contingency (Fallback) Plans:** Pre-prepare a standby action plan if the worst occurs (e.g., pre-approved overtime budget or backup cloud region).
-4. **Step 4 — Risk Monitoring:**
-   - Continuously tracks early warning indicators (**key risk indicators**) during every weekly status meeting and Sprint Review to check whether probabilities have risen or subsided—updating the **Risk Register** throughout the project.
+1. **Step 1 — Risk Identification (List Possible Problems):**
+   - Use checklists and team brainstorming to list everything that could go wrong across **Staff, Technology, Tools, Requirements, Schedule Estimates, and Organization**.
+2. **Step 2 — Risk Analysis (Score & Rank Top Risks):**
+   - Rate each risk on two scales:
+     - **Probability (How likely?):** Very Low (<10%) up to Very High (>75%).
+     - **Impact / Consequence (How bad if it hits?):** Insignificant, Tolerable, Serious, or Catastrophic.
+   - Compute **Risk Exposure ($R_{\text{exp}} = \text{Probability} \times \text{Impact}$)** and pick the **Top 10 biggest risks** to focus on!
+3. **Step 3 — Risk Planning (Make Action Plans):**
+   - For each major risk, write one of three clear plans:
+     - **Avoidance Plan (Stop it from happening):** e.g., reject an unstable beta library and use a proven stable library instead.
+     - **Minimization / Mitigation Plan (Make damage smaller):** e.g., cross-train 2 developers on critical modules so if one gets sick or quits, work keeps moving!
+     - **Contingency Plan (Plan B backup):** Keep emergency budget or a backup cloud server ready just in case it strikes!
+4. **Step 4 — Risk Monitoring (Keep Watching Every Week):**
+   - Re-check warning signs at every weekly meeting or Sprint Review—lowering risks that fade away and escalating new threats inside the **Risk Register**.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Cycle & Sample Risk Register Table
 
-#### Cyclic 4-Stage Risk Management Process
 ```text
 +---------------------+     Risk List      +----------------------+
 | 1. Risk             | -----------------> | 2. Risk Analysis     |
-|    Identification   |                    | (Prob x Consequence) |
+|    Identification   |                    | (Chance x Impact)    |
 +---------------------+                    +----------+-----------+
           ^                                           |
-          |                                           | Prioritized Risks
-          | Re-evaluate Continually                   v
-+---------+-----------+    Action Plans    +----------+-----------+
+          | Keep Checking Every Week                  v
++---------+-----------+    Backup Plans    +----------+-----------+
 | 4. Risk Monitoring  | <----------------- | 3. Risk Planning     |
-| (Track Indicators)  |                    | (Avoid / Mitigate /  |
-+---------------------+                    |  Contingency Plans)  |
+| (Watch Warning Signs|                    | (Avoid / Mitigate /  |
++---------------------+                    |  Plan B Contingency) |
                                            +----------------------+
 ```
 
-#### Sample Project Risk Register Matrix
-| Risk ID | Risk Description | Category | Probability | Impact | Mitigation / Contingency Plan |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **R-01** | Senior Android dev leaves mid-project | Project | Moderate (40%) | Serious | **Mitigate:** Pair-programming & docs.<br>**Contingency:** Agency contractor standby. |
-| **R-02** | Payment gateway API latency > 3s | Product | Low (20%) | Serious | **Avoid/Mitigate:** Early load prototype & async timeout queue. |
-| **R-03** | Frequent client requirement changes | Project/Product | High (65%) | Serious | **Mitigate:** Adopt 2-week Agile sprints & backlog freeze per sprint. |
+| Risk ID | Risk Example | Type | Chance | Impact | Simple Action Plan |
+|---|---|---|---|---|---|
+| **R-01** | Senior Android developer quits | Project | Medium (40%) | Serious | **Mitigate:** Pair coding + docs.<br>**Plan B:** Freelancer backup. |
+| **R-02** | Payment gateway API too slow | Product | Low (20%) | Serious | **Avoid:** Test load early & add timeout queue. |
+| **R-03** | Client keeps changing features | Project | High (65%) | Serious | **Mitigate:** Run 2-week Agile sprints & lock sprint tasks. |
 
 ---
 
-### 4. Step-by-Step Worked Example (FinTech Mobile Banking App)
-
-1. **Identify:** Brainstorming reveals **R-02**: the selected third-party Biometric KYC SDK fails low-light accuracy tests on budget phones.
-2. **Analyze:** Team assigns **Probability = High (60%)** and **Impact = Catastrophic** (regulatory rejection delays launch by 3 months).
-3. **Plan:** **Avoidance:** Evaluate two competing KYC vendors during Sprint 1 spike; **Contingency:** Include manual Aadhaar OTP + document review fallback pipeline if biometric fails >10% of attempts.
-4. **Monitor:** Track false-rejection percentage every Friday in QA dashboards; when Sprint 2 benchmarks stabilize at <1.5%, downgrade R-02 status to Low.
+### 4. Step-by-Step Real-World Example (Banking KYC App)
+1. **Identify:** Team spots a risk that the Face-Scan KYC library struggles in dim room lighting.
+2. **Analyze:** **Probability = High (60%)**, **Impact = Serious** (banks will reject release!).
+3. **Plan:** **Avoid:** Test 2 backup vendors during Week 1; **Plan B (Contingency):** Add quick OTP + photo upload fallback if camera scan fails!
+4. **Monitor:** Track lighting accuracy weekly in QA—once accuracy beats 98%, mark the risk safely Low!
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Shifts From Crisis Firefighting to Prevention:** Resolves fatal architectural or staffing risks weeks before delivery deadlines.
-  - **Transparent Stakeholder Trust:** Realistic Risk Registers avoid fake "100% green" executive dashboards.
-- **Disadvantages:**
-  - Excessive administrative risk paperwork on small teams wastes coding capacity; needs proportional focus solely on high-exposure Top-10 risks.
-- **Applications:** Enterprise ERP migrations, Fintech/Healthcare releases, Waterfall fixed-price bids, Agile Sprint risk reviews.
+### 5. Advantages & Limitations
+- **Advantages:** Solves fatal project/tech disasters months early instead of panicking right before deadlines; keeps clients informed honestly.
+- **Limitations:** Writing giant risk spreadsheets for tiny low-exposure issues wastes time—focus only on your Top 10 biggest risks!
 
 ---
 
 ### 6. Exam Memory Hook
-- **4 Core Stages:** **Identify** -> **Analyze** ($P \times \text{Impact}$) -> **Plan** -> **Monitor**.
-- **3 Risk Categories:** **Project** (schedule/people), **Product** (quality/tech), **Business** (market/org).
-- **3 Planning Responses:** **Avoidance** (prevent occurrence), **Minimization / Mitigation** (lessen damage), **Contingency** (Plan B ready if it strikes).
-- **Risk Exposure Formula:** $R_{\text{exp}} = \text{Probability} \times \text{Cost/Impact}$.
-""",
-        "examTip": "Cover the **4 stages (Identify -> Analyze -> Plan -> Monitor)**, give examples of **Project/Product/Business risks**, and mention **Avoidance vs Mitigation vs Contingency**.",
+- **4 Steps:** **Identify -> Analyze ($P \times \text{Impact}$) -> Plan -> Monitor**.
+- **3 Categories:** **Project** (schedule/people), **Product** (quality/tech), **Business** (market/budget).
+- **3 Plans:** **Avoid** (prevent), **Mitigate** (lessen damage), **Contingency** (Plan B backup)!""",
+        "examTip": "Explain all **4 stages (Identify -> Analyze -> Plan -> Monitor)**, give examples of **Project/Product/Business risks**, and distinguish **Avoid vs Mitigate vs Contingency**.",
     },
     {
         "id": "se-11",
@@ -1115,85 +980,71 @@ cat server.log | grep "ERROR" | sort | uniq -c | sort -nr | head -n 5
             ("Summer 2026", "Q.5 (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Software Quality** (Pressman & IEEE 610 / ISO 9126 / ISO 25010) is defined as **conformance to explicitly stated functional and performance requirements, explicitly documented development standards, and implicit operational characteristics expected of all professionally engineered software**. In practical terms, high-quality software delivers genuine user value (`"fitness for purpose"`), operates dependably without crashes, and remains economical to maintain across its lifespan.
+**Software Quality** (Pressman & ISO/IEC 25010) means building software that satisfies **three promises**: (1) **explicit user requirements** written in the SRS, (2) **official coding & design standards**, and (3) **implicit everyday expectations** (even if not written down, users naturally expect software to be safe, fast, and crash-free!). In short: good quality means **"fitness for purpose"**.
 
 ---
 
-### 2. Detailed Explanation
+### 2. Detailed Explanation: 8 Main Attributes of High-Quality Software (ISO 25010 & Sommerville)
 
-#### Three Perspectives of Software Quality (McCall's Triangle & Modern Standards)
-1. **Product Operation:** How well it executes daily (Correctness, Reliability, Efficiency, Integrity, Usability).
-2. **Product Revision:** How easily engineers can modify it (Maintainability, Flexibility, Testability).
-3. **Product Transition:** How well it adapts to new environments (Portability, Reusability, Interoperability).
+*(McCall organizes software quality across **Product Operation** [how it runs today], **Product Revision** [how easy to fix tomorrow], and **Product Transition** [moving to new platforms], while modern **ISO/IEC 25010** lists 8 crisp attributes:)*
 
-#### Eight Core Attributes of High-Quality Software (ISO/IEC 25010 & Sommerville)
-1. **Functional Suitability (Correctness):** The degree to which functions completely and accurately satisfy stated user needs without calculation errors.
-2. **Reliability:** The ability to maintain consistent failure-free performance over time and recover cleanly from invalid inputs or network drops.
-3. **Security (Integrity):** Protects sensitive data, enforces authentication/authorization, and resists unauthorized breaches or tampering.
-4. **Usability & Accessibility:** Intuitive UI, low learning curve, informative error feedback, and compliance with screen-reader / localization needs.
-5. **Performance Efficiency:** Fast response times, optimal CPU/RAM/battery utilization, and graceful scaling under high concurrent load.
-6. **Maintainability (Modularity & Readability):** Clean code structure, low coupling, strong documentation, and high test coverage enabling developers to diagnose bugs and add new features safely.
-7. **Portability:** Ability to transfer and execute cleanly across different operating systems, browsers, cloud providers, or device form factors.
-8. **Compatibility (Interoperability):** Seamless exchange of data via standard APIs (JSON, REST, SQL) alongside other enterprise software tools.
+1. **Correctness / Functional Fit:** Actually performs every job users asked for without wrong math or missing steps.
+2. **Reliability:** Keeps running smoothly without crashing and recovers safely if a file is missing or internet drops.
+3. **Security:** Protects private user passwords/money from hackers and blocks unauthorized users.
+4. **Usability & Accessibility:** Easy to learn, clean screens, helpful error messages (*"Wrong password"* instead of *"Error 502"*), and readable fonts.
+5. **Performance / Efficiency:** Responds quickly, avoids lagging, and doesn't drain phone battery or waste server RAM.
+6. **Maintainability:** Clean modular code with comments and tests so developers can easily fix bugs or add new features later!
+7. **Portability:** Easy to move and run on Windows, Linux, Android, iOS, or different cloud providers.
+8. **Compatibility:** Works smoothly alongside other apps and APIs (JSON, REST, SQL databases).
 
-*(Important Sommerville Caution: Maximizing every attribute simultaneously is impossible due to trade-offs—strict Security encryption slows down Performance slightly, so architects prioritize quality attributes per domain!)*
+*(Important Trade-Off Tip: You cannot max out everything at 100% simultaneously—strong Security checks add tiny delays to Performance, so good architects balance what matters most for each project!)*
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Tree & Quality Trade-Off Table
 
-#### ISO/IEC 25010 Quality Model Breakdown
 ```text
                         [ SOFTWARE QUALITY ]
                                   |
      +----------------------------+----------------------------+
      |                            |                            |
      v                            v                            v
-[User-Facing]               [System Dependability]       [Long-Term Evolution]
-- Functional Suitability    - Reliability (MTBF/AVAIL)   - Maintainability
-- Usability / UX            - Security & Privacy         - Testability
-- Performance Efficiency    - Compatibility / APIs       - Portability
+[For End-Users Today]      [Safety & Uptime]            [For Developers Tomorrow]
+- Functional Correctness   - Reliability (Low crashes)  - Maintainability
+- Usability / Clean UI     - Security & Privacy         - Testability
+- Fast Performance         - Compatibility (APIs)       - Portability
 ```
 
-#### Quality Attribute Trade-Off Matrix
-| Quality Attribute | Metric / How Measured | Domain Where Top Priority | Conflict / Trade-Off |
-| :--- | :--- | :--- | :--- |
-| **Reliability** | POFOD, ROCOF, MTTF | Aviation, Pacemakers, Banking | Heavy verification slows release speed |
-| **Performance** | Latency (ms), Throughput (RPS) | High-frequency trading, Games | Aggressive caching can complicate consistency |
-| **Security** | Encryption strength, Audit score | Defense, Payments, Healthcare | Multi-layer auth slightly reduces speed/UX |
-| **Maintainability** | Cyclomatic complexity, Refactor cost | Long-lived SaaS & Enterprise ERPs | Over-abstraction adds minor runtime overhead |
-| **Usability** | Task completion time, Error rate | Consumer Mobile & E-Commerce apps | Rich animations may raise battery usage |
+| Quality Attribute | Simple Meaning | Top Priority In | Trade-Off Watchout |
+|---|---|---|---|
+| **Reliability** | Rarely crashes; accurate results | Airplanes, Pacemakers, Banks | Deep testing takes longer upfront |
+| **Performance** | Super fast response & low RAM | Games, Stock Trading | Heavy caching can risk stale data |
+| **Security** | Blocks hackers & leaks | Banking, Healthcare, Gov | Extra logins/encryption slow things slightly |
+| **Maintainability** | Easy to read, fix & upgrade | Long-life SaaS & Enterprise apps | Splitting too many tiny files adds structure work |
+| **Usability** | Easy & pleasant for users | Mobile & Shopping apps | Fancy animations can use more battery |
 
 ---
 
-### 4. Step-by-Step Worked Example (Prioritizing Quality Attributes for Online Exam Portal)
-
-When designing a **University Online Exam System** serving 50,000 concurrent students:
-1. **Security & Integrity (Critical):** Enforce TLS encryption, role-based access, proctoring checks, and tamper-proof audit logs so exam questions never leak.
-2. **Availability & Reliability (Critical):** Auto-save MCQ answers every 10 seconds to local browser storage + replicated servers so transient Wi-Fi drops never erase student work.
-3. **Usability & Performance:** Crisp zero-clutter interface with sub-second page load across low-end budget phones.
-4. **Maintainability:** Modular microservice structure allowing faculty to introduce new question formats without rewriting core authentication.
+### 4. Step-by-Step Worked Example (University Online Exam Portal)
+Suppose 50,000 students log in together for an online exam:
+1. **Security:** Encrypts exam papers and verifies student identity so questions don't leak.
+2. **Reliability & Availability:** Auto-saves MCQ answers every 10 seconds to browser storage + replicated servers so Wi-Fi drops never lose answers!
+3. **Usability & Performance:** Clean distraction-free layout opening rapidly even on cheap budget phones.
+4. **Maintainability:** Clean modular backend so teachers can add new question types next semester without breaking grading!
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages (Investing in Quality Upfront):**
-  - **Slashes Total Maintenance Costs:** Since maintenance exceeds initial build cost (`Lecture 1`), high maintainability saves enormous long-term money.
-  - **Higher Customer Trust & Retention:** Secure, fast, crash-free apps dominate market adoption.
-- **Disadvantages:**
-  - **Upfront Cost & Time Trade-off:** Achieving extreme 99.999% reliability or formal security certifications demands deeper testing and slower initial delivery.
-- **Applications:** Writing non-functional sections of an IEEE SRS, defining Quality Assurance (SQA) audit checklists, ISO 9001 / ISO 25010 product certifications.
+### 5. Advantages & Practical Balance
+- **Benefits:** Since fixing messy software later costs far more than building it initially (`Lecture 1`), clean quality slashes future maintenance bills and builds massive user trust!
+- **Trade-Off:** Over-engineering extreme 99.999% nuclear-grade safety into a simple college event app wastes budget and slows launch—always tailor quality targets to real risk!
 
 ---
 
 ### 6. Exam Memory Hook
-- **Definition 3 Pillars (Pressman):** Conformance to **(1) Explicit Requirements**, **(2) Development Standards**, and **(3) Implicit Professional Expectations**.
-- **6–8 Quality Attributes Mnemonic — "F-R-U-S-P-M-P":** **F**unctional, **R**eliable, **U**sable, **S**ecure, **P**erformant, **M**aintainable, **P**ortable (+ Compatible).
-- **McCall's 3 Axes:** **Operation** (today), **Revision** (tomorrow's fixes), **Transition** (new platforms).
-- **Trade-off Insight:** Quality attributes compete—you always balance Security vs. Performance vs. Usability per application domain.
-""",
-        "examTip": "Define quality using **both explicit SRS conformance and implicit user expectations**, then explain 6+ **ISO 25010 quality attributes**.",
+- **Definition 3 Promises:** **Written SRS rules** + **Coding Standards** + **Unwritten user expectations** (fast, safe, crash-free).
+- **7–8 Attributes Mnemonic — "F-R-U-S-P-M-P":** **F**unctional, **R**eliable, **U**sable, **S**ecure, **P**erformant, **M**aintainable, **P**ortable (+ Compatible).
+- **McCall's 3 Axes:** **Operation** (today), **Revision** (fixing), **Transition** (moving platforms).""",
+        "examTip": "Define quality via **written SRS + standards + unwritten user expectations**, then clearly list and explain 6+ **ISO 25010 quality attributes**.",
     },
     {
         "id": "se-12",
@@ -1205,87 +1056,73 @@ When designing a **University Online Exam System** serving 50,000 concurrent stu
             ("Summer 2026", "Q.1 (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Software Engineering** (Sommerville `Lecture 1` & Pressman) is an engineering discipline concerned with all aspects of software production—applying systematic **theories, structured methods, processes, and automated tools** to build high-quality, cost-effective, maintainable software systems. Roger Pressman famously models Software Engineering as a **4-layer concentric technology stack** rooted in an organizational **Quality Focus**.
+**Software Engineering** (Sommerville `Lecture 1` & Pressman) is a disciplined engineering field that uses systematic **theories, clear methods, step-by-step processes, and automated tools** to build reliable, affordable, easy-to-maintain software. Roger Pressman draws Software Engineering cleanly as a **4-layer technology stack**, built from the ground up on a solid base of **Quality**.
 
 ---
 
-### 2. Detailed Explanation
+### 2. Detailed Explanation: Why & How the 4 Layers Work
 
-#### Why Software Engineering Goes Beyond Mere Coding
-As noted in Sommerville (`Lecture 1`), modern developed economies rely heavily on software, and **software maintenance costs typically surpass initial development costs several times over**. Ad-hoc "code-and-fix" programming produces brittle, unmaintainable software; professional software engineering imposes structured engineering discipline across **four interdependent layers** (bottom to top):
+Just hacking code together randomly creates messy, fragile software that costs huge money to fix later (**maintenance costs far more than first-time coding** — `Lecture 1`). Pressman's 4 stacked layers fix this (from **Bottom Foundation -> Top**):
 
-#### Pressman's 4 Layers of Software Engineering
-1. **Layer 1 (Bedrock Foundation) — A Quality Focus:**
-   - Every engineering endeavor must rest upon an organizational commitment to **quality management** (Total Quality Management, Six Sigma, Continuous Process Improvement).
-   - Without a quality culture, fancy tools or processes merely produce buggy software faster.
+1. **Layer 1 (Bottom Bedrock) — A Quality Focus:**
+   - Every strong engineering team starts with a commitment to **quality** (clean reviews, zero shortcuts, continuous improvement). Without caring about quality, fancy tools just produce buggy apps faster!
 2. **Layer 2 — Process Layer:**
-   - The **glue** holding all technology layers together and enabling rational, timely product delivery.
-   - Defines an overarching **Process Framework** covering five core activities: **Communication** (requirements), **Planning** (estimation/risk), **Modeling** (design), **Construction** (coding/testing), and **Deployment** (delivery/feedback)—governed by umbrella activities like Risk Management and SCM.
+   - Acts as the **"glue"** holding everything together so projects finish on time.
+   - Sets the overall game plan (`Waterfall` or `Agile Scrum`) covering 5 core tasks: **Communication -> Planning -> Modeling -> Construction -> Deployment**, plus tracking risks and versions.
 3. **Layer 3 — Methods Layer:**
-   - Provides the **technical *"how-to"*** knowledge for actually building software across every process step.
-   - Encompasses Communication techniques, Requirements Analysis, **UML Design Modeling** (Class/Sequence diagrams), structured/OOP programming, and Testing methodologies (**Unit, Integration, Black-box/White-box**).
+   - Gives engineers the actual **technical *"how-to"*** skills inside each stage!
+   - Includes interviewing users, writing SRS docs, drawing **UML Diagrams** (`Class`, `Sequence`), clean OOP coding, and testing (**Unit, Integration, Black-Box/White-Box**).
 4. **Layer 4 (Top Layer) — Tools Layer:**
-   - Supplies **automated or semi-automated CASE/IDE software** supporting Processes and Methods effortlessly.
-   - Includes IDEs (Android Studio, VS Code), Version Control (Git/GitHub), UML diagramming tools, automated test runners (JUnit, Selenium), and CI/CD pipelines (Jenkins, Docker).
+   - Provides **automated software helpers** that speed up Processes and Methods!
+   - Includes IDEs (**Android Studio**, VS Code), Version Control (**Git / GitHub**), **JUnit**, **Docker**, and **Jenkins / GitHub Actions**.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual 4-Layer Stack & Summary Table
 
-#### Pressman's Layered Software Engineering Stack
 ```text
 +-------------------------------------------------------------------+
 |                   4. TOOLS LAYER (Top Automation)                 |
-|      IDEs (Android Studio), Git, Docker, JUnit, Jenkins CI/CD     |
+|      Android Studio, Git/GitHub, JUnit, Docker, Jenkins CI/CD     |
 +-------------------------------------------------------------------+
 |                   3. METHODS LAYER (Technical How-To)             |
-|   Requirements Elicitation, UML Modeling, OOP, Unit/Sys Testing   |
+|    Requirements Elicitation, UML Models, OOP, Unit/Sys Testing    |
 +-------------------------------------------------------------------+
-|                   2. PROCESS LAYER (The Glue / Framework)         |
-|  Waterfall / Agile Scrum (Comm -> Plan -> Model -> Build -> Deploy)|
+|                   2. PROCESS LAYER (The Glue / Schedule Plan)     |
+|     Agile Scrum / Waterfall (Comm -> Plan -> Model -> Build)      |
 +-------------------------------------------------------------------+
-|               1. A QUALITY FOCUS LAYER (Solid Bedrock)            |
-|        TQM, ISO Standards, Defect Prevention, Code Reviews        |
+|               1. A QUALITY FOCUS LAYER (Solid Foundation)         |
+|          ISO Standards, Peer Reviews, Defect Prevention           |
 +-------------------------------------------------------------------+
 ```
 
-#### Layer Roles & Real-World Mapping
-| Layer | Role in Stack | Failure Consequence If Missing | Concrete Example |
-| :--- | :--- | :--- | :--- |
-| **1. Quality Focus** | Philosophical foundation | Chaotic bug-ridden hacks; sky-high tech debt | Mandatory Peer Code Reviews & SQA |
-| **2. Process** | Schedule & governance glue | Missed deadlines & uncontrolled feature creep | 2-Week Agile Scrum Sprints |
-| **3. Methods** | Engineering blueprints & logic | Unmaintainable architecture; untested edge cases | UML Class Diagrams & TDD Unit Tests |
-| **4. Tools** | Productivity multiplier | Slow manual builds & human deployment errors | Git + Gradle + JUnit + GitHub Actions |
+| Layer (Bottom -> Top) | Simple Role | Real Example |
+|---|---|---|
+| **1. Quality Focus** | Base culture of doing things right | Peer Code Reviews & ISO Standards |
+| **2. Process** | Game plan & schedule glue | 2-Week Agile Scrum Sprints |
+| **3. Methods** | Technical engineering skills | UML Class Diagrams & Unit Testing |
+| **4. Tools** | Automated software productivity helpers | Git, VS Code, Gradle, JUnit |
 
 ---
 
-### 4. Step-by-Step Worked Example (Building an Android Banking App via the 4 Layers)
-
-How a mobile development team executes Pressman's layered model sequentially from bottom up:
-1. **Quality Focus Foundation:** Management mandates <=0.1% crash rate, OWASP mobile security audits, and mandatory peer pull-request reviews before any merge.
-2. **Process Execution:** The squad operates under **Agile Scrum**, organizing 2-week sprints spanning backlog refinement, design, coding, QA, and stakeholder demos.
-3. **Applying Technical Methods:** Requirements analysts create Use Cases & SRS; architects design MVC + Observer UML diagrams; QA writes partition & JUnit test suites.
-4. **Automating via Tools:** Developers implement in **Android Studio**, track changes with **Git**, execute automated **JUnit + Espresso** tests via **GitHub Actions CI**, and monitor crash metrics via Firebase Crashlytics.
+### 4. Step-by-Step Worked Example (Mobile Banking App)
+1. **Quality Focus:** Company rules state zero merge without peer check + OWASP security testing.
+2. **Process:** Squad works in 2-week **Agile Scrum** sprints from planning to user demo.
+3. **Methods:** Analysts draw UML Use Cases & Sequence flows; engineers code clean OOP classes and write JUnit tests.
+4. **Tools:** Built in **Android Studio**, tracked on **GitHub**, auto-tested via **GitHub Actions** and **Firebase Crashlytics**!
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Coherent Alignment:** Ensures automated tools serve real engineering methods inside a predictable process rooted in quality.
-  - **Scales Across Team Sizes:** Both 4-person Agile squads and 200-person enterprise programs share clear structural separation of concerns.
-- **Disadvantages:**
-  - **Over-Bureaucratization Risk:** Over-emphasizing Process documentation while neglecting agile adaptability or clean engineering Methods slows teams down.
-- **Applications:** Setting up new engineering organizations, software project proposals, CMMI/ISO process audits, explaining SE principles cleanly in academia.
+### 5. Advantages & Caution
+- **Advantages:** Keeps every tool serving real engineering steps inside a predictable quality-first schedule.
+- **Caution:** Never forget **Quality Focus** is at the **bottom foundation**—if you ignore quality and just throw tools around, projects fail!
 
 ---
 
 ### 6. Exam Memory Hook
-- **Layered Order (Bottom -> Top):** **Quality Focus** -> **Process** -> **Methods** -> **Tools**.
-- **Important Trap:** **Quality Focus** is at the **BOTTOM (foundation)**, NOT Tools! **Tools** sit at the **TOP** empowering Methods & Process.
-- **Pressman Phrase:** **Process** is *"the glue that holds the technology layers together."*
-- **Sommerville Key Fact (`Lecture 1`):** Maintenance costs exceed development costs; SE applies theories, methods, and tools for **cost-effective** reliability.
-""",
+- **Exact Order (Bottom -> Top):** **1. Quality Focus -> 2. Process -> 3. Methods -> 4. Tools**.
+- **Common Exam Trap:** Students accidentally swap Tools and Quality—always put **Quality Focus at the BOTTOM base**, and **Tools at the TOP**!
+- **Glue Phrase (Pressman):** **Process** is the *"glue holding the layers together."*""",
         "examTip": "Draw Pressman's exact 4-layer stack (**Quality Focus at bottom -> Process -> Methods -> Tools at top**)!",
     },
     {
@@ -1298,85 +1135,73 @@ How a mobile development team executes Pressman's layered model sequentially fro
             ("Winter 2025", "Q.5 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-The **Prototyping Model** (Sommerville `Lecture 2`) is an iterative SDLC approach centered on rapidly building an **initial working model (prototype)** of a system to demonstrate concepts, clarify ambiguous user requirements, and experiment with UI/design choices *before* investing heavily in full-scale production coding. As Sommerville emphasizes, prototypes aid **requirements elicitation, UI design exploration, and back-to-back testing**.
+The **Prototyping Model** (Sommerville `Lecture 2`) is an iterative development model where engineers quickly build a **working sample model (prototype)** of an app early on—letting real users click through screens and discover what they truly want **before** spending months building the full production software!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Two Distinct Approaches to Prototyping
-1. **Throwaway (Exploratory) Prototyping *(Sommerville Preferred for Requirements)*:**
-   - Focuses exclusively on **poorly understood requirements or complex UI layouts**, intentionally omitting full error-checking, database optimization, and non-functional tuning.
-   - Once stakeholders validate the true requirements, the quick prototype is **discarded completely** and production software is engineered cleanly from scratch to meet organizational quality standards.
-2. **Evolutionary Prototyping:**
-   - Builds a solid core prototype around well-understood architecture and refines it iteratively alongside user feedback until it matures into the final shipped product.
+#### 2 Types of Prototypes
+1. **Throwaway (Exploratory) Prototype *(Sommerville Best Practice for Unclear Ideas)*:**
+   - Quickly mocks up **confusing or risky screens** while skipping heavy security, database tuning, and error handling.
+   - Once users click through and confirm exact requirements, **throw the rough prototype away completely** and build the real production software cleanly from scratch!
+2. **Evolutionary Prototype:**
+   - Starts with a solid clean foundation for well-understood core features and keeps growing and improving that same codebase until it becomes the live product.
 
-#### Five Sequential Steps in the Prototyping Process (`Lecture 2` Slide 35)
-1. **Establish Prototype Objectives:** Explicitly define what needs exploration (e.g., dashboard navigation flow or search speed).
-2. **Define Prototype Functionality:** Decide what core features to include and what complex non-functional features (logging, full security, recovery) to leave out temporarily.
-3. **Develop Rapid Prototype:** Assemble the executable mockup rapidly using UI wireframers, high-level scripting, or low-code visual tools.
-4. **Evaluate with End-Users:** Real users test-drive the prototype, exposing vague assumptions, missing fields, and workflow pain points immediately.
-5. **Refine or Rebuild:** Either iterate the prototype based on feedback, OR freeze the finalized SRS specification, discard the throwaway prototype, and commence robust production development.
+#### 5 Clear Steps of the Prototyping Process (`Lecture 2` Slide 35)
+1. **Set Goals (Establish Objectives):** Decide what part needs testing (e.g., testing the dashboard screens or mobile checkout flow).
+2. **Pick What Goes In (Define Functionality):** Choose which quick screens to build now and skip slow things like backup/error logs temporarily.
+3. **Build Quick Prototype:** Rapidly create clickable screens or scripts using UI design tools or fast frameworks.
+4. **Let Users Try It (Evaluate):** Watch customers test-drive the sample—they immediately point out missing buttons or confusing flows!
+5. **Refine or Rebuild Properly:** Update the requirements list; either refine the demo once more OR **discard the throwaway mockup** and start clean production engineering!
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Process Flow & Comparison Table
 
-#### Sommerville's Prototyping Process Diagram (`Lecture 2`)
 ```text
 +-----------------------+     +-----------------------+     +--------------------+
-| 1. Establish Prototype| --> | 2. Define Prototype   | --> | 3. Develop         |
-|    Objectives         |     |    Functionality      |     |    Prototype       |
+| 1. Set Objectives     | --> | 2. Pick Features      | --> | 3. Build Fast      |
+| (What to explore)     |     | (Skip heavy extras)   |     |    Prototype       |
 +-----------------------+     +-----------------------+     +---------+----------+
                                                                       |
-         +---------------- Iterate if unclear ------------------------+
+         +---------------- Repeat if still unclear -------------------+
          |                                                            v
 +--------+--------------+     +-----------------------+     +--------------------+
-| Production Engineering| <-- | Freeze Requirements & | <-- | 4. User Evaluation |
-| (Discard Throwaway)   |     | Refine Specification  |     | (Discover Real Needs)
+| Clean Final Build     | <-- | Freeze Final SRS      | <-- | 4. User Evaluation |
+| (Discard Throwaway!)  |     | Specification         |     | (Fix Real Needs!)  |
 +-----------------------+     +-----------------------+     +--------------------+
 ```
 
-#### Throwaway vs. Evolutionary Prototyping Comparison
-| Dimension | Throwaway (Exploratory) Prototype | Evolutionary Prototype |
-| :--- | :--- | :--- |
-| **Primary Goal** | Clarify ambiguous requirements & validate UI fast | Deliver initial working core product early and grow it |
-| **Non-Functional Quality** | Low (omits error recovery, security, performance tuning) | Built carefully on clean, scalable architecture from Day 1 |
-| **Fate of Prototype Code** | **Discarded completely** after SRS sign-off | **Kept & refactored** into final production release |
-| **Core Danger** | Management forces shipping rough demo straight to users | Frequent scope changes still strain poorly planned codebases |
+| Point | Throwaway Prototype | Evolutionary Prototype |
+|---|---|---|
+| **Main Goal** | Discover unclear customer wishes fast | Deliver early working core & grow it |
+| **Code Quality** | Rough & messy (no error/security tuning) | Clean structured architecture from Day 1 |
+| **What Happens Next** | **Thrown away** after SRS locks | **Refined** straight into live final app |
+| **Biggest Risk** | Boss forces shipping rough demo straight live! | Constant changes strain early structure |
 
 ---
 
-### 4. Step-by-Step Worked Example (Smart College Attendance App)
-
-A university wants an attendance dashboard for professors, but requirements on swipe gestures and late-mark rules are vague:
-1. **Objectives & Scoping:** Focus solely on *3-tap Attendance Marking UI* and *Weekly Defaulter Alerts*; stub out live LDAP SSO authentication.
-2. **Rapid Build (5 Days):** Build interactive Figma/HTML prototype + mock student JSON list.
-3. **User Evaluation:** Three professors test it between live lectures—discovering that tapping 60 students individually is far too slow; they need a *"Mark All Present, Tap Only Absentees"* toggle!
-4. **Rebuild Properly:** Analysts update the formal SRS with the inverse selection toggle, **discard the throwaway mockup**, and build the real secure Android/SQLite production app cleanly.
+### 4. Step-by-Step Worked Example (College Attendance App)
+1. **Goal:** Professors aren't sure how marking attendance on a phone should look.
+2. **Quick Demo (4 Days):** Team makes a clickable screen with fake student lists (no real DB or login yet).
+3. **User Evaluation:** Three teachers try it in class and realize clicking 60 present checkboxes takes forever—they want a **"Mark All Present, Tap Only Absentees"** button!
+4. **Clean Rebuild:** Analysts update the SRS with that inverse toggle, **throw away the fake demo**, and build the real secure Android/SQLite app cleanly!
 
 ---
 
-### 5. Advantages, Disadvantages & Applications (`Lecture 2` Slides 34 & 37)
-
-- **Advantages:**
-  - **Closer Match to Real User Needs:** Visual screens spark concrete user feedback far better than reading 100-page text SRS documents.
-  - **Improved System Usability & Design Quality:** Catches awkward workflows in days instead of months.
-  - **Reduced Rework & Higher Maintainability:** Ambiguous requirements are settled early before expensive production coding.
-- **Disadvantages (`Lecture 2` Slide 37 Warning):**
-  - **Production Code Temptation:** Clients seeing a working UI often demand shipping the prototype immediately—despite undocumented code, degraded structure, un-tuned performance, and missing error handling.
-  - **Extra Upfront Time/Cost:** Building throwaway models adds visible time before official production coding begins.
-- **Applications:** High-interaction mobile/web UX flows, bespoke client portals with fuzzy upfront goals, validating new algorithmic feasibility.
+### 5. Advantages & Disadvantages (`Lecture 2` Slides 34 & 37)
+- **Advantages:** Matches real user needs far better than reading 100-page text docs, improves UI comfort, and catches wrong assumptions in days instead of months!
+- **Disadvantages (`Slide 37` Warning):** Clients seeing a working mockup often pressure teams to ship that rough prototype straight to customers—leaving undocumented, slow, buggy code with missing security checks! Also adds small upfront demo time.
+- **Applications:** Interactive mobile/web apps, startups with fuzzy early ideas, checking UI layouts.
 
 ---
 
 ### 6. Exam Memory Hook
-- **5 Prototyping Steps (`Lecture 2`):** **Objectives** -> **Define Functionality** -> **Develop** -> **User Evaluation** -> **Discard/Rebuild or Evolve**.
-- **2 Variants:** **Throwaway** (fast mockup -> **must discard**!) vs. **Evolutionary** (production foundation -> grow continuously).
-- **4 Reasons Throwaway Must Be Discarded (`Lecture 2` Slide 37):** Fails non-functional tuning, normally undocumented, degraded internal structure, violates quality standards.
-- **Key Difference vs. Waterfall:** Waterfall assumes requirements are frozen *upfront*; Prototyping **discovers** unclear requirements through tactile evaluation.
-""",
-        "examTip": "Distinguish **Throwaway (Exploratory)** vs **Evolutionary** prototyping and warn against shipping quick-and-dirty prototype code into production.",
+- **5 Steps:** **Set Goals -> Pick Features -> Build Quick -> User Evaluates -> Freeze SRS & Discard/Rebuild**.
+- **2 Types:** **Throwaway** (*build fast -> learn -> throw away!*) vs **Evolutionary** (*build clean -> keep growing*).
+- **Slide 37 Warning:** **Never ship a throwaway prototype live**—it lacks error checking, docs, security, and speed tuning!""",
+        "examTip": "Separate **Throwaway** vs **Evolutionary** prototyping clearly and emphasize the danger of shipping undocumented prototype code to production.",
     },
     {
         "id": "se-14",
@@ -1388,83 +1213,67 @@ A university wants an attendance dashboard for professors, but requirements on s
             ("Winter 2025", "Q.3 (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**User Stories** and **Scenarios** are complementary, user-centric requirements elicitation techniques taught in Sommerville (`Lecture 3` & `Lecture 4`). A **User Story** is a brief, conversational statement describing *who* needs a capability, *what* they want to accomplish, and *why* it delivers value—acting as a lightweight planning card in Agile sprints. A **Scenario** expands that story into a detailed **real-life step-by-step usage episode**, capturing normal flows, concurrent events, failure paths, and final state.
+**User Stories** and **Scenarios** are two friendly, people-focused ways to capture what users need during Requirements Engineering (`Lecture 3` & `Lecture 4`). A **User Story** is a short 1-sentence wish card explaining *who* wants something, *what* they want, and *why*. A **Scenario** expands that story into a full **step-by-step real-life usage walkthrough**, showing what goes right, what might go wrong, and how it finishes!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### User Stories (Lightweight Requirement Units — XP / Scrum)
-- Written collaboratively on index cards or Jira tickets following the canonical template:
-  > **"As a `[Role]`, I want `[Capability / Goal]`, so that `[Business Benefit]`."**
-- **INVEST Quality Criteria:** A good User Story is **I**ndependent, **N**egotiable, **V**aluable, **E**stimable, **S**mall (fits inside one Sprint), and **T**estable (backed by clear **Acceptance Criteria**).
-- Encourages face-to-face discussion instead of dense upfront SRS jargon.
+#### 1. User Stories (Short Agile Planning Cards)
+- Written cleanly in one simple template:
+  > **"As a `[Role]`, I want `[Feature / Goal]`, so that `[Reason / Benefit]`."**
+- **Good Story Rule (`INVEST`):** Keep stories **I**ndependent, **N**egotiable, **V**aluable, **E**stimable, **S**mall (fits in 1 Sprint), and **T**estable (paired with clear pass/fail rules).
 
-#### Structured Scenarios (Sommerville `Lecture 4` Slide 61)
-People naturally explain software better through real workplace examples than abstract feature lists. Per Sommerville, every comprehensive Scenario must document **five explicit elements**:
-1. **Initial Assumption (Starting Situation):** System state and user context before interaction begins.
-2. **Normal Flow of Events:** Exact happy-path chronological interaction steps.
-3. **What Can Go Wrong (Exception Paths):** How errors, invalid inputs, or network failures are detected and handled gracefully.
-4. **Information About Other Concurrent Activities:** Parallel background updates or system constraints occurring simultaneously.
-5. **Completion State (State When Scenario Finishes):** Exact verified post-conditions once the episode ends.
+#### 2. Structured Scenarios (Sommerville `Lecture 4` Slide 61)
+People explain real work far better through stories than dry abstract lists! According to Sommerville, a complete Scenario describes **5 parts**:
+1. **Starting Situation:** What state the user and system are in before starting.
+2. **Normal Flow (Happy Path):** Step-by-step normal actions when everything works cleanly.
+3. **What Can Go Wrong (Exceptions):** Errors, invalid clicks, or network failures and how the system warns or saves safely.
+4. **Concurrent Activities:** Anything else happening in the background at the same time (like locking a record or syncing).
+5. **End State:** Exact final state after the task finishes!
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Quick Comparison Table & Flow Bridge
 
-#### Comparing User Stories vs. Scenarios
-| Dimension | User Story | Scenario |
-| :--- | :--- | :--- |
-| **Format & Length** | 1–2 concise sentences (`As a... I want... so that...`) | Detailed structured step-by-step narrative |
-| **Primary Purpose** | Sprint prioritization, estimation & conversation prompt | Deep elicitation, edge-case discovery & Release Test design |
-| **Detail Level** | High-level goal & business rationale | Covers **Normal flow**, **Exceptions**, **Concurrency**, **End State** |
-| **Primary Method Usage** | Agile methodologies (Scrum, XP) | Both Agile & Structured RE (pairs with UML Use Cases/Sequence) |
+| Feature | User Story | Scenario |
+|---|---|---|
+| **Size & Look** | Short 1-sentence card (`As a... I want...`) | Full detailed step-by-step story |
+| **Main Job** | Sprint backlog planning & starting conversations | Finding hidden edge cases & QA **Scenario Tests** |
+| **Covers Errors & Edges?** | Usually just brief acceptance notes | **Yes** — explicitly shows *What can go wrong* & *End state* |
 
-#### Relationship Bridge: Story -> Scenario -> Acceptance Tests
 ```text
-[User Story Card]  "As a Doctor, I want allergy warnings..."
-        |
-        +---> [Detailed Scenario]  (Start -> Normal -> Allergy Error -> Concurrent -> End)
-                    |
-                    +---> [Use Case / Sequence Diagram & Automated Test Cases]
+[User Story Card]  --> Expands into --> [5-Part Scenario Walkthrough]  --> Creates --> [Use Case / Sequence & QA Tests]
 ```
 
 ---
 
-### 4. Step-by-Step Worked Example (E-Health Clinic Medication Prescription — MHC-PMS)
+### 4. Step-by-Step Worked Example (Clinic Doctor Prescribing Medicine — `MHC-PMS`)
 
 #### Part A: User Story Card
-> **Story ID:** `US-14`
-> *"As a **Clinic Doctor**, I want the system to **cross-check newly prescribed drugs against a patient's recorded allergy profile**, so that **patients never suffer accidental adverse drug reactions**."*
-> **Acceptance Criteria:** Block auto-save and display high-visibility warning if ingredient matches allergy table; require typed override reason if bypassed.
+> **Story `US-14`:** *"As a **Clinic Doctor**, I want the app to **check new medicines against a patient's saved allergies**, so that **patients never suffer accidental drug reactions**."*
 
-#### Part B: Expanded 5-Part Sommerville Scenario
-1. **Starting Situation (Initial Assumption):** Dr. Nair is logged into the clinic workstation with patient **Meera Shah's** digital chart open; Meera has `"Penicillin Allergy"` logged in her medical history.
-2. **Normal Flow of Events:** Dr. Nair opens *"New Prescription"*, selects *"Amoxicillin 500mg"*, enters dosage `"1 tab TDS for 5 days"`, and clicks *"Issue Prescription"*.
-3. **What Can Go Wrong (Exception Flow):** The system detects `"Amoxicillin"` belongs to the Penicillin drug family and raises a red modal alert: *"ALLERGY WARNING: Patient is allergic to Penicillin!"* Dr. Nair either swaps to *"Azithromycin"* OR clicks *"Override Warning"* and records a mandatory clinical justification.
-4. **Other Concurrent Activities:** Simultaneously, background sync checks clinic pharmacy stock counts and updates Meera's medication timeline lock so another nurse doesn't edit her file concurrently.
-5. **State When Scenario Finishes:** Safe validated prescription is saved cleanly, digitally timestamped with doctor ID, printed/transmitted to pharmacy, and Meera's audit log updates permanently.
+#### Part B: Full 5-Part Sommerville Scenario
+1. **Starting Situation:** Dr. Nair is logged into the clinic computer viewing patient **Meera Shah's** file, which lists `"Penicillin Allergy"`.
+2. **Normal Flow:** Dr. Nair opens *"New Prescription"*, picks `"Amoxicillin 500mg"`, sets dosage `"1 tab 3x/day"`, and hits *"Save"*.
+3. **What Can Go Wrong (Exception Flow):** The system recognizes *"Amoxicillin"* is a Penicillin drug and pops up a red warning: *"ALLERGY ALERT: Patient is allergic to Penicillin!"* Dr. Nair either swaps to *"Azithromycin"* OR clicks *"Override Warning"* and types a required medical reason.
+4. **Concurrent Activities:** While editing, the app locks Meera's chart against duplicate edits by a nurse and updates clinic pharmacy inventory.
+5. **End State:** The safe checked prescription saves with timestamp and doctor ID, prints for pharmacy pickup, and logs in Meera's audit history.
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Domain Alignment:** Clinicians, bankers, and clerks spot realistic workflow gaps immediately in scenarios that would stay invisible inside abstract tables.
-  - **Direct QA Test Derivation:** As shown in `Unit 4`, Sommerville derives **Scenario Testing** cases directly from detailed usage scenarios.
-- **Disadvantages:**
-  - Relying solely on individual stories without holistic architectural diagrams can miss cross-cutting **non-functional requirements** (security compliance, peak concurrency limits).
-- **Applications:** Agile Sprint planning, Healthcare & ERP requirements workshops, User Acceptance Test (UAT) script creation.
+### 5. Advantages & Limitations
+- **Advantages:** Real doctors, cashiers, or teachers spot missing rules immediately in real-life Scenarios; scenarios also turn directly into **QA Release Tests** (`Unit 4`).
+- **Disadvantages:** Relying solely on individual story cards without high-level diagrams can miss system-wide goals like total concurrent user load or global security rules.
+- **Applications:** Agile Sprint planning, Healthcare & ERP design workshops, writing User Acceptance Tests (UAT).
 
 ---
 
 ### 6. Exam Memory Hook
-- **Exact User Story Formula:** `"As a [role], I want [goal], so that [benefit]."`
-- **Sommerville's 5 Scenario Sections:** **(1) Starting Situation**, **(2) Normal Flow**, **(3) What Can Go Wrong (Exceptions)**, **(4) Concurrent Activities**, **(5) End State**.
-- **Complementary Roles:** **Stories** = brief goal + business *why* (for Sprint backlog); **Scenarios** = complete step-by-step operational walkthrough (for validation & testing).
-- **Unit 4 Connection:** Well-written scenarios directly generate end-to-end **Scenario Testing** suites!
-""",
-        "examTip": "Always give the exact **As a [role], I want [goal], so that [reason]** template for Stories and a **4-part structured Scenario (Start, Normal, Exception, End)**.",
+- **User Story Formula:** `"As a [Role], I want [Goal], so that [Benefit]."`
+- **Sommerville's 5 Scenario Parts:** **Start Situation** -> **Normal Flow** -> **What Can Go Wrong** -> **Concurrent Tasks** -> **End State**.
+- Remember: **Stories** tell *who & why*; **Scenarios** walk through *every step + errors*!""",
+        "examTip": "Write the exact **`As a [role], I want [goal], so that [reason]`** template for Stories and a **4–5 part Scenario (Start, Normal, Exception, End)**.",
     },
     {
         "id": "se-15",
@@ -1476,27 +1285,25 @@ People naturally explain software better through real workplace examples than ab
             ("Summer 2026", "Q.2 (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-A **UML Use Case Diagram** (`Lecture 4/5` & `SE MODEL.pdf` Fig. 5-11) is a high-level behavioral model capturing the **functional scope of a system from an external user's perspective**. It visualizes **Actors** (external humans or external third-party systems), **Use Cases** (discrete functional tasks enclosed inside ovals within a **System Boundary** rectangle), and key relationships—**Association**, **`<<include>>`** (mandatory sub-task), and **`<<extend>>`** (optional/conditional behavior).
+A **UML Use Case Diagram** (`Lecture 4/5` & `SE MODEL.pdf` Fig. 5-11) is a high-level diagram showing **what a software system does from an outsider's view**. It puts stick-figure **Actors** outside a **System Boundary** box, draws **Use Cases** (features inside ovals) inside the box, and connects them with lines plus optional **`<<include>>`** and **`<<extend>>`** dashed arrows!
 
 ---
 
-### 2. Detailed Explanation
+### 2. Detailed Explanation: 4 Key Symbols
 
-#### Core UML Use Case Notations (`SE MODEL.pdf` Page 26)
-1. **System Boundary (`[ System Name ]` Rectangle):** Encloses all internal Use Cases, separating what the software *implements* from external actors interacting with it.
-2. **Actors (Stick Figures / Stereotyped Boxes Outside Boundary):**
-   - **Primary Actors (Left):** Initiate goals (`Passenger / Registered User`, `Railway Admin`).
-   - **Secondary Actors (Right):** External supporting systems invoked by the software (`Payment Gateway`).
-3. **Use Cases (Ovals Inside Boundary):** Concise verb–noun capabilities representing meaningful system value (`Search Trains`, `Book Ticket`, `Cancel Ticket`).
-4. **Inter-Use-Case Dependencies (`<<include>>` vs. `<<extend>>`):**
-   - **`<<include>>` (Dashed Arrow -> Required Sub-Task):** Base use case **cannot complete without** invoking the included use case (e.g., `Book Ticket` **always** includes `Authenticate User` and `Process Payment`).
-   - **`<<extend>>` (Dashed Arrow -> Optional Extension):** Enhances a base use case **only when specific conditions occur** (e.g., `Apply Senior/Student Concession` optionally extends `Book Ticket`; arrow points *from* extension *toward* base use case!).
+1. **System Boundary Box (`[ Online Train Booking ]`):** Big rectangle enclosing all system tasks—anything inside is built by our app, actors stay outside!
+2. **Actors (Outside Stick Figures / Boxes):**
+   - **Primary Actors (Left):** People who initiate tasks (`Passenger`, `Railway Admin`).
+   - **Secondary Actors (Right):** Outside third-party helpers our app calls (`Payment Gateway`).
+3. **Use Cases (Ovals Inside Box):** Verb–noun actions (`Search Trains`, `Book Ticket`, `Cancel Ticket`).
+4. **Dashed Relationships (`<<include>>` vs. `<<extend>>`):**
+   - **`<<include>>` (Always Required):** Base task *must* run this subtask every time (e.g., `Book Ticket` **always includes** `Authenticate User` and `Process Payment` — arrow points **toward** the included subtask!).
+   - **`<<extend>>` (Optional / Conditional):** Only runs sometimes when a special option is picked (e.g., `Apply Senior/Student Discount` optionally extends `Book Ticket` — arrow points **toward** the main base Use Case!).
 
 ---
 
-### 3. Visual / Structured Element
+### 3. UML Use Case Diagram: Online Train Ticket Booking System
 
-#### UML Use Case Diagram: Online Train Ticket Booking System
 ```text
                          +-------------------------------------------------------+
                          |         Online Train Ticket Booking System            |
@@ -1509,7 +1316,7 @@ A **UML Use Case Diagram** (`Lecture 4/5` & `SE MODEL.pdf` Fig. 5-11) is a high-
 | (Primary)    |         |   +-----+------+------+   ( Process Payment )         |    | (Secondary Actor) |
 +------+-------+         |         |      ^                                      |    +-------------------+
        |                 |         |      | <<extend>>                           |
-       |                 |         v      |  [If concession/quota chosen]        |
+       |                 |         v      |  [If concession/quota picked]        |
        |                 |  <<include>>   +------ ( Apply Discount/Quota )       |
        |                 |  ( Authenticate User )                                |
        |                 |                                                       |
@@ -1522,45 +1329,36 @@ A **UML Use Case Diagram** (`Lecture 4/5` & `SE MODEL.pdf` Fig. 5-11) is a high-
 +--------------+         +-------------------------------------------------------+
 ```
 
-#### Actor & Relationship Breakdown Table
-| Element | Role / Classification | Connected Use Cases & Rationale |
-| :--- | :--- | :--- |
-| **`Passenger`** | Primary Actor (Human) | Searches trains, logs in, books tickets, cancels reservations |
-| **`Railway Admin`** | Primary Actor (Staff) | Updates train schedules, coach seat layouts, and base fares |
-| **`Payment Gateway`** | Secondary Actor (External API) | Authorizes UPI / Card payments during `Process Payment` |
-| **`<<include>>` Arrow** | Mandatory Dependency | `Book Ticket` **--->** `Authenticate User` & `Process Payment` |
-| **`<<extend>>` Arrow** | Optional Conditional Extension | `Apply Discount/Quota` **--->** `Book Ticket` *(only if eligible)* |
+| Part | Type | Connected Tasks |
+|---|---|---|
+| **`Passenger`** | Primary Actor | Searches trains, logs in, books tickets, cancels tickets |
+| **`Railway Admin`** | Primary Actor | Updates train schedules, routes, and ticket fares |
+| **`Payment Gateway`** | Secondary Actor | External bank/UPI API running `Process Payment` |
+| **`<<include>>`** | Mandatory Step | `Book Ticket` ---> `Authenticate User` & `Process Payment` |
+| **`<<extend>>`** | Optional Add-On | `Apply Discount/Quota` ---> `Book Ticket` *(only if eligible)* |
 
 ---
 
-### 4. Step-by-Step Worked Explanation of Booking Interaction
-
-1. **Discovery (`Search Trains`):** Passenger queries source, destination, date, and class (`3AC / Sleeper`) without mandatory payment; views real-time seat availability.
-2. **Mandatory Security & Payment (`<<include>>`):** When clicking *Book Ticket*, the system automatically enforces `Authenticate User` (mandatory login/OTP check) and invokes `Process Payment` via the external `Payment Gateway` before issuing a confirmed PNR ticket.
-3. **Conditional Pricing (`<<extend>>`):** If the passenger checks *"Senior Citizen / Student Quota"*, the optional `Apply Discount/Quota` flow runs dynamically to recalculate fare before final payment.
-4. **Cancellation & Admin Control:** Passenger triggers `Cancel Ticket` (computing refund deductions), while `Railway Admin` independently updates train schedules and dynamic fares inside the same System Boundary.
+### 4. Step-by-Step Walkthrough
+1. **Search Trains:** Any `Passenger` browses train schedules and seat counts first.
+2. **Book Ticket (`<<include>>`):** Tapping Book forces `Authenticate User` (login/OTP check) and calls `Process Payment` with the outside `Payment Gateway` before issuing a PNR!
+3. **Apply Discount (`<<extend>>`):** If the user checks *"Senior Citizen / Student"*, the optional `Apply Discount/Quota` flow runs to lower the ticket fare.
+4. **Cancel & Admin:** Passengers can run `Cancel Ticket`, while `Railway Admin` updates train timetables cleanly inside the same system!
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Effortless Stakeholder Communication:** Non-technical clients immediately grasp exact boundaries, actors, and scope without code jargon.
-  - **Drives Requirements & Test Planning:** Every Use Case oval feeds directly into textual Scenario descriptions, Sequence diagrams, and System Test scripts (`Lecture 5`).
-- **Disadvantages:**
-  - **Lacks Ordering & Timing:** Shows *what* interactions exist, NOT step sequence or concurrency—must be supplemented with Sequence or Activity diagrams.
-- **Applications:** IRCTC-style ticket booking portals, E-commerce checkouts, Hospital Management Systems (MHC-PMS), Banking ATM feature scoping.
+### 5. Advantages & Limitations
+- **Advantages:** Non-technical clients understand boundaries and actors immediately; turns directly into Scenarios, Sequence Diagrams, and QA tests (`Lecture 5`).
+- **Limitations:** Does not show chronological step order or if/else branching—pair with Sequence or Activity diagrams!
 
 ---
 
 ### 6. Exam Memory Hook
-- **4 Mandatory Elements to Draw:** **(1) Boundary Box** around ovals, **(2) Actors Outside**, **(3) Ovals Inside**, **(4) Dashed `<<include>>` & `<<extend>>` Arrows**.
-- **Arrow Direction Trap (Critical for Full Marks!):**
-  - `Base  ----<<include>>---->  Mandatory Subtask` (`Book Ticket` -> `Payment`).
-  - `Optional Extension  ----<<extend>>---->  Base` (`Apply Discount` -> `Book Ticket`).
-- **Secondary Actor Rule:** Place external APIs (`Payment Gateway`, `SMS Gateway`) on the **right side** of the boundary rectangle.
-""",
-        "examTip": "Always draw the **System Boundary rectangle**, stick-figure/labeled **Actors outside**, oval **Use Cases inside**, and use **`<<include>>` / `<<extend>>`** properly.",
+- **4 Mandatory Items:** **System Box**, **Actors Outside**, **Ovals Inside**, **Dashed `<<include>>` & `<<extend>>`**.
+- **Arrow Direction Trap (Don't Flip It!):**
+  - `Book Ticket  ----<<include>>---->  Process Payment` (Always needed!)
+  - `Apply Discount  ----<<extend>>---->  Book Ticket` (Optional extra points *to* base!)""",
+        "examTip": "Draw the **System Boundary rectangle**, **Actors outside**, **Use Case ovals inside**, and check arrow directions on **`<<include>>` vs `<<extend>>`**!",
     },
     {
         "id": "se-16",
@@ -1572,28 +1370,25 @@ A **UML Use Case Diagram** (`Lecture 4/5` & `SE MODEL.pdf` Fig. 5-11) is a high-
             ("Summer 2026", "Q.5 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-A **UML Activity Diagram** (`Lecture 5` & `SE MODEL.pdf` Table 5-4) is a dynamic behavioral workflow diagram—similar to an enhanced structured flowchart—that models the **step-by-step control flow and data processing** across business operations or system use cases. Crucially, unlike classic flowcharts, Activity Diagrams support **conditional branching with guard conditions (`[Yes]/[No]`)**, **Swimlanes** (department responsibility partitions), and **concurrent parallel execution** via **Fork and Join bars**.
+A **UML Activity Diagram** (`Lecture 5` & `SE MODEL.pdf` Table 5-4) works like a **smart flowchart** showing the exact step-by-step flow of actions from Start to Finish. Unlike a basic flowchart, Activity Diagrams also show **Yes/No decision guards (`[Yes]/[No]`)** AND **parallel tasks running at the exact same time** using **Fork and Join bars**!
 
 ---
 
-### 2. Detailed Explanation
-
-#### Standard UML Activity Diagram Notations (`SE MODEL.pdf` Table 5-4)
-1. **Initial Node (Solid Black Circle `●`):** Marks the entry point starting execution.
-2. **Action / Activity State (Rounded Rectangle):** Represents an atomic step or operation (e.g., `Search Book Catalog`, `Verify Member Eligibility`).
-3. **Decision & Merge Nodes (Diamond `◇`):** Evaluates boolean **Guard Conditions** in square brackets (e.g., `[Book Available]` vs. `[Out of Stock]`) to route execution down mutually exclusive paths.
-4. **Fork & Join Synchronization Bars (`==========` Thick Horizontal Bar):**
-   - **Fork Bar:** Splits one incoming flow into **2+ concurrent parallel activities** executed simultaneously (e.g., *Update Book Inventory* + *Print Issue Slip & Notify Member*).
-   - **Join Bar:** Waits until **all incoming parallel branches finish** before resuming unified workflow.
-5. **Activity Final Node (Circled Black Bullseye `◎`):** Marks successful workflow termination.
+### 2. Detailed Explanation: 5 Standard Shapes (`SE MODEL.pdf` Table 5-4)
+1. **Start Node (Solid Black Circle `●`):** Where the whole workflow begins.
+2. **Action Box (Rounded Rectangle):** One task step (`Scan Library Card`, `Search Book Catalog`).
+3. **Decision Diamond (`◇`):** Checks a condition and splits paths using brackets (`[Valid Member]` vs. `[Invalid]`).
+4. **Fork & Join Thick Bars (`==========`):**
+   - **Fork Bar:** Splits 1 arrow into **2+ tasks running simultaneously** (e.g., *Update DB Stock* **AND** *Calculate Due Date + Print Receipt* at the same time!).
+   - **Join Bar:** Waits for **all parallel branches to finish** before moving onward.
+5. **End Node (Bullseye Circle `◎`):** Where the workflow stops cleanly.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual UML Activity Diagram: Library Management System
 
-#### UML Activity Diagram: Library Management System (Book Search & Issue Flow)
 ```text
-                         (●) Initial Node
+                         (●) Start
                           |
                           v
              +--------------------------+
@@ -1602,7 +1397,7 @@ A **UML Activity Diagram** (`Lecture 5` & `SE MODEL.pdf` Table 5-4) is a dynamic
                           |
                           v
                    /--------------\
-                  / [Valid Member?] \---- [No] ---> [Display Card Invalid / Blocked] ---> (◎) End
+                  / [Valid Member?] \---- [No] ---> [Show "Card Invalid / Fine Due"] ---> (◎) End
                   \----------------/
                           | [Yes]
                           v
@@ -1612,7 +1407,7 @@ A **UML Activity Diagram** (`Lecture 5` & `SE MODEL.pdf` Table 5-4) is a dynamic
                           |
                           v
                    /--------------\
-                  / [Book in Stock?]\---- [No] ---> [Option to Place Hold / Reserve] ---> (◎) End
+                  / [Book in Stock?]\---- [No] ---> [Offer Reserve Hold Option] ---> (◎) End
                   \----------------/
                           | [Yes]
                           v
@@ -1621,17 +1416,17 @@ A **UML Activity Diagram** (`Lecture 5` & `SE MODEL.pdf` Table 5-4) is a dynamic
              +------------+-------------+
                           |
                           v
-       ===================+===================  <-- Fork Bar (Concurrent Tasks)
+       ===================+===================  <-- Fork Bar (Run Both Together!)
              |                         |
              v                         v
 +-------------------------+   +--------------------------+
 | Update Inventory Status |   | Calculate Due Date (+14d)|
-|   (Status = Issued)     |   | & Email / Print Receipt  |
+|   (Status = Issued)     |   | & Email / Print Slip     |
 +------------+------------+   +------------+-------------+
              |                             |
              +--------------+--------------+
                             v
-       =======================================  <-- Join Bar (Synchronize)
+       =======================================  <-- Join Bar (Wait for Both)
                             |
                             v
                +-------------------------+
@@ -1639,47 +1434,38 @@ A **UML Activity Diagram** (`Lecture 5` & `SE MODEL.pdf` Table 5-4) is a dynamic
                +------------+------------+
                             |
                             v
-                          (◎) Activity Final Node
+                          (◎) End
 ```
 
-#### Summary Table of Symbols & Library Actions
-| Symbol Name | Visual Notation | Purpose in Library Workflow |
-| :--- | :--- | :--- |
-| **Initial / Final** | Solid Circle `●` / Bullseye `◎` | Begins checkout session / finishes transaction |
-| **Action State** | Rounded Rectangle | `Scan Library Card`, `Search Book`, `Scan Book Barcode` |
-| **Decision Diamond** | `◇` with `[Guard]` | Branches on `[Valid Member?]` & `[Book in Stock?]` |
-| **Fork & Join Bar** | Thick Solid Bar `========` | Runs DB inventory update **in parallel** with receipt email |
+| Shape | What It Means | Example Here |
+|---|---|---|
+| **Black Dot `●` / Bullseye `◎`** | Start / End | Start checkout / Finish issue |
+| **Rounded Box** | Single Action | `Scan Library Card`, `Search Book` |
+| **Diamond `◇` + `[Bracket]`** | Decision | `[Valid Member?]`, `[Book in Stock?]` |
+| **Thick Bar `========`** | Fork / Join Parallel Tasks | Update DB **+** Email/Print slip together |
 
 ---
 
-### 4. Step-by-Step Worked Explanation (Library Checkout & Parallel Updates)
-
-1. **Member Validation:** The Librarian/Kiosk starts at the **Initial Node (`●`)**, scans the student's ID card, and checks loan limits and unpaid overdue fines (`[Valid Member?]`). Invalid or over-limit cards terminate immediately with an alert.
-2. **Stock Check (`[Book in Stock?]`):** If eligible, the system searches the requested ISBN. Unavailable titles branch gracefully toward placing an online reservation hold rather than aborting silently.
-3. **Concurrent Fork Execution (`========`):** Once the physical book barcode is scanned, execution hits a **Fork Bar** triggering two concurrent operations simultaneously without delaying the line:
-   - Branch A marks the book copy as `Issued` inside the persistent catalog database.
-   - Branch B calculates the 14-day return due date and dispatches confirmation SMS/email & printed slip.
-4. **Synchronized Completion (`========` -> `◎`):** The **Join Bar** ensures both database commit and receipt generation succeed before recording completion at the Final Node (`◎`).
+### 4. Step-by-Step Walkthrough (Borrowing a Library Book)
+1. **Check Card:** Starts at `●`, scans member ID card, and checks `[Valid Member?]`. Expired cards or unpaid fines exit early at `◎`.
+2. **Check Stock:** Searches book catalog and checks `[Book in Stock?]`. Out-of-stock titles branch safely to placing a hold reservation.
+3. **Parallel Work via Fork (`========`):** After scanning the book barcode, the system hits a **Fork Bar** doing two jobs at once so the student doesn't wait:
+   - Updates database status to `Issued`.
+   - Sets return date (+14 days) and emails/prints the checkout slip!
+4. **Join & Finish:** The **Join Bar** ensures both tasks succeeded before handing the book over at End (`◎`).
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Models Concurrency Explicitly:** Captures parallel background jobs (DB lock + email notification) cleanly where traditional flowcharts fail.
-  - **Clear Business Logic Coverage:** Guard brackets (`[Yes]/[No]`) prevent unhandled edge-case errors during coding and QA.
-- **Disadvantages:**
-  - Does not highlight object encapsulation or internal method messages clearly (complement with Sequence & Class Diagrams).
-- **Applications:** Business workflow design in Library/ERP systems, Order fulfillment pipelines, Multi-threaded backend processing documentation.
+### 5. Advantages & Limitations
+- **Advantages:** Shows simultaneous parallel work cleanly where normal flowcharts fail; `[Yes]/[No]` brackets catch forgotten error paths early.
+- **Limitations:** Does not show object classes or private methods (pair with Class & Sequence diagrams!).
 
 ---
 
 ### 6. Exam Memory Hook
-- **5 Standard Shapes (`SE MODEL.pdf` Table 5-4):** **Solid Circle** (Start), **Rounded Rect** (Action), **Diamond** (Decision), **Thick Bar** (Fork/Join concurrency), **Bullseye** (End).
-- **Mandatory Full-Mark Details:** Always label decision arrows with **Guard Conditions in brackets** (e.g., `[Valid]`, `[In Stock]`) AND include at least one **Fork/Join parallel bar**!
-- **Library Scenario Flow:** Validate Member -> Check Stock -> Scan Barcode -> **Fork** (Update DB || Print/Email Receipt) -> **Join** -> End.
-""",
-        "examTip": "Include **Guard conditions `[Yes]/[No]`** on decision diamonds and a **Fork/Join parallel bar**—that demonstrates true UML Activity mastery.",
+- **5 Standard Shapes:** **Solid Dot** (Start) -> **Rounded Box** (Action) -> **Diamond** (Decision) -> **Thick Bar** (Fork/Join) -> **Bullseye** (End).
+- **2 Marks Boosters:** Always put **`[Guard]` labels** on diamond arrows AND include one **Fork / Join parallel bar**!""",
+        "examTip": "Use **Guard conditions `[Yes]/[No]`** on decision diamonds AND include a **Fork/Join parallel bar**!",
     },
     {
         "id": "se-17",
@@ -1691,98 +1477,81 @@ A **UML Activity Diagram** (`Lecture 5` & `SE MODEL.pdf` Table 5-4) is a dynamic
             ("Winter 2025", "Q.3 OR (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Architectural Design Decisions** (Ian Sommerville `Lecture 6`, Slides 11–16) are the high-impact foundational choices made early in design that establish a system's structural decomposition, component interactions, network distribution, and runtime control topology. Because architecture dictates how subsystems collaborate globally, these decisions directly govern the system's **non-functional quality attributes** (performance, security, safety, availability, and maintainability) and are the costliest mistakes to reverse later.
+**Architectural Design Decisions** (Sommerville `Lecture 6`, Slides 11–16) are the **big early choices** software architects make about how to split a program into major pieces, how those pieces run across computers, and how they talk to each other. Because architecture shapes speed, security, safety, and ease of updates, changing a bad architectural decision later is very expensive!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Sommerville's Key Architectural Design Decisions (`Lecture 6` Slide 12)
-Architects evaluate eight core strategic questions across almost all complex software projects:
-1. **Is there a Generic Application Architecture / Product Line Reuse?**
-   - Can an established domain blueprint (e.g., Transaction Processing, E-Commerce template, Compiler) be adapted as a starting baseline instead of designing from blank slate?
-2. **How Will the System Be Distributed Across Hardware?**
-   - Should components execute on a single machine, classical **Client–Server**, or distributed microservices / cloud nodes across geographic regions?
-3. **What Architectural Patterns / Styles Are Appropriate?**
-   - Selecting and blending foundational patterns—such as **Layered**, **MVC**, **Repository**, **Client–Server**, or **Pipe-and-Filter**—to fit workflow constraints.
-4. **What Approach Structures the System Globally?**
-   - Organizing structural models cleanly (static modular architecture vs. dynamic concurrent runtime execution).
-5. **How Will the System Be Decomposed into Modules?**
-   - Selecting sub-system granularity (**coarse-grained components** for fast performance vs. **fine-grained replaceable modules** for maintainability).
-6. **What Control Strategy Should Govern Execution?**
-   - Choosing centralized hierarchical control (call–return, master manager) vs. **event-driven / broadcast control** (message queues, interrupts).
-7. **How Will the Architectural Design Be Evaluated?**
-   - Auditing the proposed design early against **scenarios, quality benchmarks, and Kruchten's 4+1 views** before heavy coding begins.
-8. **How Should the Architecture Be Documented?**
-   - Choosing multi-perspective **Architectural Views** so stakeholders understand module layout, runtime concurrency, and physical server deployment clearly.
+#### Sommerville's 8 Key Architectural Questions (`Lecture 6` Slide 12)
+Before writing detailed code, architects decide:
+1. **Can we reuse an existing design template?** (Is there a generic domain architecture like E-Commerce or Banking we can build upon?)
+2. **Where will the system run (`Distribution`)?** (All on 1 PC, standard **Client–Server**, or spread across cloud servers?)
+3. **Which Architectural Styles fit best?** (Pick **Layered**, **MVC**, **Client–Server**, **Repository**, or **Pipe-and-Filter**?)
+4. **How will the whole system be structured?** (Clear static layers vs. active runtime tasks.)
+5. **How big should modules be (`Decomposition`)?** (Few giant fast pieces vs. many small replaceable parts?)
+6. **How will modules pass control?** (Top-down method calls vs. event-driven broadcasts?)
+7. **How will we check/test the architecture early?** (Review against real scenarios before coding!)
+8. **How should we draw and document it?** (Using clear multi-perspective diagrams like Kruchten's **4+1 Views**.)
 
-#### Mapping Architecture Decisions to System Characteristics (`Lecture 6` Slide 14)
-| Non-Functional Characteristic | Concrete Architectural Decision | Why It Works |
-| :--- | :--- | :--- |
-| **Performance** | Use **large (coarse-grained)** components; localize critical operations | Minimizes inter-component network/IPC communication overhead |
-| **Security** | Adopt a **Layered Architecture** placing sensitive data in **inner layers** | Enforces multi-layer access validation around core assets |
-| **Safety** | Isolate **safety-critical features** into a tiny subset of dedicated modules | Cuts validation/certification scope and minimizes side-effect failures |
-| **Availability** | Include **redundant components** & fault-tolerant failover switches | Allows seamless backup recovery when primary servers crash |
-| **Maintainability** | Use **fine-grained, loosely coupled, self-contained components** | Enables replacing individual modules without rippling code changes |
+#### How Architecture Choices Affect System Qualities (`Lecture 6` Slide 14)
+| Quality Wanted | Smart Architecture Choice | Why It Works |
+|---|---|---|
+| **High Speed (`Performance`)** | Use **large grouped parts** on same server | Cuts down slow network messages between tiny parts! |
+| **Strong Security** | Use a **Layered design** keeping secrets in **inner layers** | Forces every request through security checks first |
+| **High Safety** | Isolate safety logic inside **a few tiny dedicated modules** | Easier to test 100% thoroughly without unrelated bugs |
+| **Always Up (`Availability`)** | Add **backup duplicate servers** & failover | If Server 1 crashes, Server 2 takes over instantly |
+| **Easy Updates (`Maintainability`)** | Use **small, separate, swappable modules** | Fix or upgrade one module without touching others |
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Kruchten "4 + 1" View Model (`Lecture 6` Slide 16)
 
-#### Kruchten's "4 + 1" Architectural View Model (`Lecture 6` Slide 16)
 ```text
 +---------------------------+        +---------------------------+
 | 1. LOGICAL VIEW           |        | 3. DEVELOPMENT VIEW       |
-| Key Domain Classes/Objects|        | Code Modules & Packages   |
+| Main Object Classes       |        | Code Folders & Packages   |
 +-------------+-------------+        +-------------+-------------+
               \                                    /
                v                                  v
             +----------------------------------------+
             |    +1. USE CASES / SCENARIOS           |
-            |  Unifies and Validates All 4 Views     |
+            |   Tests & Connects All 4 Views!        |
             +----------------------------------------+
                ^                                  ^
               /                                    \
 +-------------+-------------+        +-------------+-------------+
 | 2. PROCESS VIEW           |        | 4. PHYSICAL VIEW          |
-| Runtime Threads & IPC     |        | Hardware Nodes & Network  |
+| Running Threads & Tasks   |        | Real Servers & Cloud Nodes|
 +---------------------------+        +---------------------------+
 ```
 
 ---
 
-### 4. Step-by-Step Worked Example (Trade-Offs in Designing a Cloud Ride-Hailing App)
-
-When an architect answers Sommerville's core questions for a **Ride-Hailing Backend**:
-1. **Domain Reuse & Pattern Choice:** Adopts a hybrid **Layered + Event-Driven Client–Server** architecture (API Gateway -> Domain Microservices -> Geo-Index & SQL Cluster).
-2. **Performance vs. Maintainability Resolution:** Real-time GPS driver matching requires low latency, so **Location Matching** runs in a localized coarse-grained in-memory service (**Performance**), while Fare Billing, Coupons, and Support stay split into **fine-grained services** updated weekly (**Maintainability**).
-3. **Security & Availability Decisions:** Payment tokens sit in an inner isolated **Layered security zone** behind PCI firewalls; critical trip dispatchers deploy across **redundant availability zones** so server failures reroute seamlessly.
-4. **Documentation via 4+1 Views:** Dev teams inspect Class/Module packages (Logical/Dev), SREs inspect Docker/Kubernetes server clusters (Physical), verified against *"Book & Complete Ride"* Scenarios (`+1`).
+### 4. Step-by-Step Worked Example (Ride-Hailing Cloud Backend)
+1. **Pattern & Reuse:** Architects pick a hybrid **Layered + Client–Server** design (API Gateway -> Services -> Database).
+2. **Speed vs. Easy Updates Trade-off:** Driver GPS matching needs millisecond speed (**Performance**), so GPS matching runs in one fast grouped in-memory service, while Coupons, Receipts, and Support stay split into **small swappable services** (**Maintainability**).
+3. **Security & Availability:** Credit card tokens sit behind **inner Layered firewalls**, and trip booking runs across **backup cloud zones** so crashes stay invisible!
+4. **4+1 Docs:** Developers view Code Modules (`Dev`), DB admins view Classes (`Logical`), Ops teams view Cloud Servers (`Physical`), verified by *"Book a Ride"* Scenarios (`+1`).
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **De-risks Complex Builds Early:** Resolves performance bottlenecks and security exposure on whiteboards rather than during production firefights.
-  - **Structured Stakeholder Communication:** Kruchten's 4+1 views speak meaningfully to developers, security auditors, and infrastructure engineers simultaneously.
-- **Disadvantages:**
-  - **Inherent Conflicting Trade-offs:** Performance demands coarse merged services while Maintainability favors fine split services—demanding careful contextual judgment rather than blind checklists.
-- **Applications:** System Architecture Blueprinting, Enterprise RFC Design Reviews, Microservice vs. Monolith evaluations, Cloud Migration planning.
+### 5. Advantages & Realities
+- **Benefits:** Prevents giant costly rewrites by catching slow bottlenecks and security flaws on paper early.
+- **Reality Check:** Speed (big merged modules) fights Maintainability (tiny split modules)—great architects consciously balance trade-offs!
 
 ---
 
 ### 6. Exam Memory Hook
-- **Sommerville's Core Design Decisions (6–8 Points):** **Generic Reuse**, **Distribution**, **Architectural Styles**, **Decomposition**, **Control Strategy**, **Evaluation**, **Documentation** + **Non-Functional Trade-Offs**.
-- **Non-Functional Cheat Table:**
-  - **Performance** -> Large coarse components, less comms.
-  - **Security** -> Layered architecture, critical data in inner layers.
-  - **Safety** -> Isolate critical code in few small subsystems.
-  - **Availability** -> Redundancy & fault tolerance.
-  - **Maintainability** -> Fine-grained replaceable components.
-- **4 + 1 Views:** **Logical, Process, Development, Physical** + **Use Cases/Scenarios**.
-""",
-        "examTip": "Frame your answer around **Sommerville's 6 architectural questions** (Reuse, Distribution, Patterns, Decomposition, Control, Non-functional Trade-offs).",
+- **Sommerville's 6–8 Questions:** *Domain Reuse, Server Distribution, Architectural Style, Module Splitting, Control Flow, Evaluation & 4+1 Documentation*.
+- **5 Trade-Off Rules:**
+  - **Performance** -> Large grouped parts (fewer network calls).
+  - **Security** -> Layered (secrets deep inside).
+  - **Safety** -> Small isolated safety module.
+  - **Availability** -> Backup redundancy.
+  - **Maintainability** -> Small swappable modules.
+- **4 + 1 Views:** *Logical, Process, Development, Physical + Scenarios*.""",
+        "examTip": "Structure around **Sommerville's architectural questions** (Reuse, Distribution, Styles, Decomposition, Control, Non-functional Trade-offs) plus **4+1 views**.",
     },
     {
         "id": "se-18",
@@ -1794,88 +1563,78 @@ When an architect answers Sommerville's core questions for a **Ride-Hailing Back
             ("Winter 2025", "Q.2 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Alpha Testing** and **Beta Testing** are the two primary pre-release forms of **User Testing** in Software Engineering (`Unit4_Software_Engineering_Study_Material.pdf` & `Software Testing.pdf`). Even after exhaustive internal Unit and Release testing, only real users uncover environmental, usability, and operational defects—first through supervised **Alpha Testing** at the developer's facility, followed by open **Beta Testing** inside real customer environments before final commercial launch.
+**Alpha Testing** and **Beta Testing** are the two pre-launch stages of **User Testing** (`Unit 4` / Sommerville). Even after programmers and QA finish lab testing, real users always find new bugs and confusing buttons! Companies first bring users into **Alpha Testing** inside their own controlled office, then ship to real-world **Beta Testing** outside before full public release.
 
 ---
 
 ### 2. Detailed Explanation
 
-#### 1. Alpha Testing (Internal / Developer-Site Validation)
-- **What Happens:** Representative end-users (and/or internal customer proxies) execute the nearly completed software **at the developer's site** inside a controlled test environment (`Unit4` Section A7).
-- **Supervision & Observation:** Developers sit alongside or observe testers directly ("looking over the shoulder"), capturing immediate confusion, UI friction, and crashes with full access to debug logs.
-- **Objectives:** Catch major missing features, awkward workflows, and critical bugs quickly before shipping outside the company firewall; incorporates both **white-box/grey-box diagnostics** and black-box user workflows.
+#### 1. Alpha Testing (Inside the Developer's Office)
+- **What Happens:** Invited users (or internal testers acting as users) test the nearly ready app **at the developer's own site** under supervision (`Unit 4` Section A7).
+- **Close Observation:** Engineers watch users click through screens, spotting confusing menus, crashes, and missing features with full debug logs right beside them!
+- **Technique Used:** Uses both **White-box and Black-box** testing checks.
 
-#### 2. Beta Testing (External / Real-World Validation)
-- **What Happens:** A **release candidate (Beta build)** is distributed externally to selected external customers or opt-in public testers (**Open/Closed Beta**), who install and run the software naturally **in their real workplace or mobile environment** without developers watching.
-- **Feedback Loop:** Users experiment freely and file bug reports, crash telemetry, or feature complaints back to developers over days or weeks.
-- **Objectives:** Stress-test unpredictable **environmental factors** (`Unit 4` highlight)—odd hardware drivers, slow cellular networks, OS permission quirks, multi-language fonts, and concurrent real workloads—before formal public launch.
+#### 2. Beta Testing (Out in the Real World)
+- **What Happens:** A stable near-final release (**Beta build**) goes out to external customers or volunteer testers, who install and run it freely **on their own phones/offices** without developers watching!
+- **Why Essential (`Unit 4`):** Lab test environments can *never* copy every cheap phone model, slow mobile 3G network, odd printer driver, or real user habit—Beta users uncover these real-world bugs and send crash reports/feedback back to developers!
+- **Technique Used:** Strictly **Black-box** testing.
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Release Funnel & Comparison Table
 
-#### Sequential Release Gate: Alpha -> Beta -> Production
 ```text
-[Release Testing Passes]
+[QA Release Testing Done]
           |
           v
 +----------------------------------+
-| STAGE 1: ALPHA TESTING           |
-| Location: Developer Site         |
-| Testers: Internal/Invited Users  | ---> Immediate Bug & UX Hotfixes
+| 1. ALPHA TESTING                 |
+| Where: Developer Office / Lab    | ---> Watch users live & fix big UX bugs fast
+| Who: Invited Users + Dev Team    |
 +----------------+-----------------+
                  |
                  v
 +----------------------------------+
-| STAGE 2: BETA TESTING            |
-| Location: Real Customer Sites    |
-| Testers: External Volunteers     | ---> Hardware, Network & Telemetry Fixes
+| 2. BETA TESTING                  |
+| Where: Real User Homes / Offices | ---> Catch phone, OS & network bugs via feedback
+| Who: Outside Customers / Public  |
 +----------------+-----------------+
                  |
                  v
 +----------------------------------+
-| FINAL GENERAL RELEASE (GA)       |
+| 3. PUBLIC LAUNCH (FINAL RELEASE) |
 +----------------------------------+
 ```
 
-#### Head-to-Head Comparison: Alpha vs. Beta Testing
-| Criterion | Alpha Testing | Beta Testing |
-| :--- | :--- | :--- |
-| **Execution Site** | **Developer's controlled premises / lab** | **End-user's real live environment** |
-| **Who Performs It** | Internal QA proxies & invited lead users with devs | External real customers / volunteer public testers |
-| **Testing Technique** | Both White-box & Black-box (with live debug logs) | Strictly **Black-box** |
-| **Software Maturity** | Early candidate; may still hold incomplete edge features | Near-final **Release Candidate** (stable core) |
-| **Fix Turnaround** | Immediate bugs logged and patched rapidly in-house | Problems reported asynchronously via crash trackers/tickets |
-| **Environment Diversity** | Limited, simulated hardware/network conditions | Massive real-world device, OS, and network diversity |
+| Difference Point | Alpha Testing | Beta Testing |
+|---|---|---|
+| **Where It Runs** | **Developer's office / controlled lab** | **Customer's real home or workplace** |
+| **Who Tests It** | Internal QA & invited users with dev team | External real users / public volunteers |
+| **Method Used** | Both White-box & Black-box | **Black-box only** |
+| **App Readiness** | Earlier build (may still miss small polish) | Almost finished (**Release Candidate**) |
+| **Bug Fix Speed** | Fixed immediately on the spot with logs | Reported over days/weeks via feedback tickets |
+| **Test Environment** | Controlled office PCs & Wi-Fi | Unpredictable real phones, networks & habits |
 
 ---
 
-### 4. Step-by-Step Worked Example (Mobile Messaging / Android App Release)
-
-1. **Alpha Testing Phase (Weeks 1–2):** Before publishing a new Android encrypted chat feature, the company hosts 15 employees + invited power users inside its office testing lab on test phones. Engineers directly notice users miss the hidden *"Backup Key"* step—fixing onboarding clarity within 48 hours.
-2. **Beta Testing Phase (Weeks 3–6):** The team publishes the `.aab` build onto **Google Play's Closed & Open Beta Track** for 5,000 volunteers worldwide. Telemetry reveals audio drops specifically on budget Android 11 phones over weak 3G networks—a device-environment issue completely invisible in the office Wi-Fi Alpha lab! Engineers patch codec buffering before launching Version 1.0 publicly.
+### 4. Step-by-Step Worked Example (Android Chat App Launch)
+1. **Alpha Stage (2 Weeks):** The app team invites 15 office employees and test users to try their new chat backup feature inside the company lab. Watching them reveals users miss a hidden *"Save Key"* button—devs fix it in 2 days!
+2. **Beta Stage (4 Weeks):** The team posts the build on **Google Play Beta** to 5,000 outside volunteers. Crash reports quickly uncover a voice-note crash happening only on older Android 11 phones over weak mobile data—a real bug invisible on office Wi-Fi! Engineers patch it before Day 1 launch!
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Alpha:** Zero public PR damage from crashes; direct developer–tester dialogue identifies UX confusion fast.
-  - **Beta:** Uncovers unpredictable hardware fragmentation, third-party conflicts, and peak scalability limits cheaply before full marketing spend.
-- **Disadvantages:**
-  - **Alpha:** Controlled lab networks cannot mirror real customer stress or erratic user habits.
-  - **Beta:** Public Beta leaks of buggy builds can hurt brand reputation; volunteer feedback is often vague without automated crash reporting.
-- **Applications:** Google Play Internal/Beta Testing tracks, Video Game Open Betas, B2B SaaS Early Access programs, Operating System Developer Previews (Android Beta).
+### 5. Advantages & Disadvantages
+- **Alpha Pros/Cons:** *Pro:* Private, fast live fixes, zero public bad reviews; *Con:* Office labs hide weird real-world hardware/network bugs.
+- **Beta Pros/Cons:** *Pro:* Real stress test across thousands of real devices cheaply; *Con:* Very buggy Betas hurt brand trust and volunteer bug reports can be unclear.
+- **Uses:** Google Play Open/Closed Beta tracks, Game Early Access Betas, Android OS Developer Previews.
 
 ---
 
 ### 6. Exam Memory Hook
-- **Quick Contrast Phrase:** **Alpha = Developer Site + Guided Testing** vs. **Beta = Real User Site + Unsupervised Real World**.
-- **Placement in Syllabus:** Both belong under **User Testing** (Stage 3 after **Development Testing** and **Release Testing**), alongside **Acceptance Testing** for bespoke customer contracts.
-- **Why Both Are Essential (`Unit 4`):** Lab environments *never* fully replicate customer working conditions, legacy files, hardware quirks, or network load!
-- **Technique Pair:** Alpha = White/Black-box; Beta = **Black-box only**.
-""",
-        "examTip": "Highlight the clean contrast: **Alpha = Controlled Developer Site + Internal/Guided Users** vs **Beta = Real Customer Environment + External Users**.",
+- **Simple One-Liner:** **Alpha = Developer's Lab (Guided)** vs **Beta = User's Real World (Unguided)**.
+- **Order:** Development Test -> Release Test -> **Alpha Test** -> **Beta Test** -> Final Launch!
+- **Why Both Needed:** Office labs *never* match real customer networks, old devices, and daily habits!""",
+        "examTip": "Contrast **Alpha (Developer Site + Guided Users)** vs **Beta (Real Customer Site + External Users)** in a clean 6-row table.",
     },
     {
         "id": "se-19",
@@ -1887,92 +1646,79 @@ When an architect answers Sommerville's core questions for a **Ride-Hailing Back
             ("Summer 2026", "Q.4 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Fault Tolerance** (`Unit4_Software_Engineering_Study_Material.pdf` B4 & `Unit_4_Part_2.pdf` Ch. 11.3) is a **runtime approach to system dependability** in which software and hardware architectures detect erroneous system states caused by component or design faults and dynamically correct or mask them **so the system continues operating safely without failing**. Unlike *Fault Avoidance* (preventing bugs) or *Fault Detection* (testing before release), fault tolerance guarantees survivability *during live execution* in safety-critical and high-availability systems (aircraft flight control, railway signaling, telecoms).
+**Fault Tolerance** (`Unit 4` B4 / Sommerville Ch. 11.3) means designing software and hardware so that **even if a bug or part breaks while the program is running, the system catches the mistake and keeps working safely without crashing!** Instead of only preventing bugs (*Fault Avoidance*) or finding bugs in testing (*Fault Detection*), Fault Tolerance lets critical systems like airplanes, trains, and medical devices survive surprises live!
 
 ---
 
-### 2. Detailed Explanation
+### 2. Detailed Explanation: 4 Core Fault-Tolerance Techniques
 
-#### Core Fault-Tolerance Techniques & Architectures (Sommerville Ch. 11)
-1. **Protection Systems:**
-   - A small, specialized, simpler independent subsystem monitors both controlled equipment and environment via separate **protection sensors** (e.g., automatic railway braking when a train passes a red signal or Space Shuttle *"get you home"* backup).
-   - Designed solely to transition an unsafe system quickly into a **safe shutdown state**, enabling deep formal verification to achieve ultra-low $\text{POFOD} \le 0.001$.
-2. **Self-Monitoring (Self-Checking) Architectures:**
-   - Splits input across **two diverse parallel hardware/software channels** (Channel 1 & Channel 2) and feeds results into a **Comparator**.
-   - If outputs match identically, computation proceeds; if they differ, a fault exception halts output (or switches cleanly via filters to parallel standby computers—as in the **Airbus A340 Flight Control System** using **3 primary + 2 secondary self-checking computers**, able to lose 4 computers and keep flying!).
-3. **Triple Modular Redundancy (TMR) & N-Version Programming:**
-   - **TMR (Hardware/Replicated):** Three units (`A1, A2, A3`) execute the same input in parallel; an **Output Selector (Majority Voter)** outputs the value agreed by at least 2 units and isolates the dissenting faulty unit.
-   - **N-Version Programming (Software Diversity):** At least **N ≥ 3 diverse software versions** developed independently by non-communicating teams—ideally using **different programming languages, tools, and algorithms**—execute concurrently on separate processors and vote via an Output Selector + Fault Manager.
-4. **Recovery Blocks (Sequential Backward Error Recovery):**
-   - Executes a **Primary Module** and checks output via an **Acceptance Test**. If valid, proceeds; if it fails, **rolls back to a saved checkpoint** and tries **Alternate Module 2**, then Module 3 sequentially. *(Requires only 1 active CPU at a time, trading tiny latency instead of N parallel servers.)*
-
-*(Note on Software Diversity Caveat: Sommerville cites Brilliant, Knight & Leveson showing independent teams still sometimes misinterpret ambiguous requirements similarly—proven by writing formal specs first!)*
+1. **Protection Systems (Independent Safety Guard):**
+   - A small, ultra-simple backup computer monitors the main system using its **own separate sensors** (e.g., emergency metro train brakes if a driver/system misses a red light, or Space Shuttle *"get you home"* backup).
+   - Built solely to shut things down into a **safe state**, allowing super strict testing ($\text{POFOD} \le 0.001$).
+2. **Self-Monitoring Architectures (Check Yourself With 2 Diverse Channels):**
+   - Sends the exact same input to **two different parallel channels** (using different CPUs and different software code!) and compares both answers using a **Comparator**.
+   - If answers match, output goes out; if they disagree, a fault triggers! For nonstop flight, planes like the **Airbus A340** run **5 self-checking computers (3 Primary + 2 Secondary)**—able to lose 4 computers and still fly safely!
+3. **Triple Modular Redundancy (TMR) & N-Version Programming (Vote Out the Broken Copy):**
+   - **TMR (Hardware):** 3 identical hardware units (`A1, A2, A3`) do the same math; a **Majority Voter** outputs what 2-out-of-3 agree on and ignores the broken one!
+   - **N-Version Programming (Software Diversity):** At least **3 separate coding teams** (who do NOT talk to each other!) write 3 independent versions using **different languages** (`Ada`, `C++`, `Java`) and algorithms. All 3 run in parallel and vote on the right answer!
+4. **Recovery Blocks (Savepoint + Backup Plans):**
+   - Runs **Primary Code** and checks its answer with an **Acceptance Test**. If it looks wrong, **roll back to a saved checkpoint** and try **Backup Code #2**, then #3 sequentially! *(Uses only 1 CPU at a time—cheaper than parallel servers!)*
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Architecture Diagrams & Comparison Table
 
-#### Diagram 1: Self-Monitoring Architecture (With Airbus Diversity)
+#### Diagram 1: Self-Monitoring (Dual Diverse Channels)
 ```text
                   +--> [ Channel 1 (CPU X / Lang A) ] --+
-Input ---> [Splitter]                                   +--> [ Comparator ] ---> Output + Fault Status
+Input ---> [Splitter]                                   +--> [ Comparator ] ---> Safe Output + Fault Flag
                   +--> [ Channel 2 (CPU Y / Lang B) ] --+
 ```
 
-#### Diagram 2: N-Version Programming / TMR Majority Voting Architecture
+#### Diagram 2: TMR / N-Version Programming (Majority Voting)
 ```text
                   +--> [ Version 1 (Team A - Java) ] --+
                   |                                    |
-Input ------------+--> [ Version 2 (Team B - C++ ) ] --+--> [ Majority Voter / ] ---> Agreed Result
-                  |                                    |    [ Output Selector  ]
-                  +--> [ Version 3 (Team C - Ada ) ] --+         (Ignores outlier)
+Input ------------+--> [ Version 2 (Team B - C++ ) ] --+--> [ Majority Voter ] ---> Agreed Winner!
+                  |                                    |    (Ignores wrong 1)
+                  +--> [ Version 3 (Team C - Ada ) ] --+
 ```
 
-#### Diagram 3: Recovery Blocks (Checkpoint + Sequential Acceptance Test)
+#### Diagram 3: Recovery Blocks (Checkpoint & Retry Backups)
 ```text
-[Save Checkpoint] --> [Primary Module] --> <Acceptance Test Passes?> --(Yes)--> [Done / Next State]
-                                                  | (No)
-                                                  v
-                                    [Rollback to Checkpoint] --> [Alternate Module 2] --> ...
+[Save Checkpoint] --> [Primary Code] --> <Acceptance Test OK?> --(Yes)--> [Done!]
+                                                | (No!)
+                                                v
+                                  [Rollback to Checkpoint] --> [Try Backup Code 2] --> ...
 ```
 
-#### Fault-Tolerance Architectural Patterns Comparison
-| Architecture Pattern | Execution Style | Hardware/Cost | Best Target Scenario |
-| :--- | :--- | :--- | :--- |
-| **Protection System** | Parallel independent safety monitor | Low–Medium | Reactors, railway brakes (safe shutdown priority) |
-| **Self-Monitoring (Dual)** | Parallel 2-channel comparison | High (2x per unit) | Medical controllers, **Airbus A340 flight controls** |
-| **N-Version / TMR** | Parallel >= 3 diverse teams + Voter | Very High ($N$ teams) | Railway signaling, aircraft flight paths |
-| **Recovery Blocks** | Sequential try + Acceptance Test + Rollback | Low CPU (Sequential) | Embedded tasks tolerating slight recovery delay |
+| Technique | How It Works | Cost / CPUs | Best Used For |
+|---|---|---|---|
+| **Protection System** | Small separate safety watcher | Low–Med | Reactors, Metro emergency brakes |
+| **Self-Monitoring (Dual)** | 2 diverse parallel paths + Comparator | High (2x per box) | Medical machines, **Airbus A340** |
+| **TMR / N-Version** | **>= 3 diverse versions + Majority Vote** | **Very High** ($N$ teams) | Railway signals, Flight control |
+| **Recovery Blocks** | Sequential try + Checkpoint Rollback | Low CPU (1 at a time) | Systems okay with tiny retry pause |
 
 ---
 
-### 4. Step-by-Step Worked Example (Airbus A340 Flight Control System — `Unit 4` Case Study)
-
-1. **Dual-Channel Self-Checking Computers:** Airbus A340 runs **5 self-checking computers** (3 Primary + 2 Secondary), each containing a Splitter, 2 diverse hardware/software channels, and a Comparator.
-2. **Five Layers of Intentional Diversity:** Primary vs. Secondary units use **different processor families**, **different chipset manufacturers**, **different programming languages**, **independent engineering teams**, and **simpler core-only software** on Secondary computers.
-3. **Runtime Failover:** Pilot surface commands enter all 5 systems concurrently. If Channel 1 and Channel 2 inside Computer #1 disagree, hardware status filters immediately isolate Computer #1 and seamlessly route control output from Computer #2—allowing up to **4 computers to fail** with zero loss of aircraft control over 15+ years of flights!
+### 4. Step-by-Step Case Study (`Airbus A340` Flight Control — `Unit 4`)
+1. **5 Self-Checking Computers:** Airbus A340 flies with **3 Primary + 2 Secondary** self-checking computers, each holding two diverse channels + a comparator.
+2. **Maximum Diversity:** Primary and Secondary units use **different CPUs**, **different chip makers**, **different programming languages**, and **independent teams**—so one bug cannot crash everything!
+3. **Live Failover:** If Computer #1's channels disagree, hardware filters switch it off cleanly and take control output from Computer #2—allowing **up to 4 computers to fail** with zero loss of control over 15+ years!
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Continuous Survivability:** Masks unexpected hardware/software glitches dynamically without user-visible crashes.
-  - **Massive Dependability Multiplier:** Truly independent 3-channel diversity ($\text{POFOD} = 0.001$ per channel) theoretically cuts failure risk toward $10^{-9}$.
-- **Disadvantages:**
-  - **Enormous Development & Maintenance Cost:** Paying 3 independent engineering teams in separate languages triples coding/testing budgets.
-  - **Common Specification Vulnerability:** Ambiguous requirements still poison all $N$ diverse versions alike.
-- **Applications:** Commercial avionics (Airbus A340), Nuclear reactor trips, Automated Metro signaling, Telecom switches (replicated hot-standby servers).
+### 5. Advantages & Disadvantages
+- **Advantages:** Keeps critical machines alive smoothly even when parts fail mid-flight; combining 3 truly independent channels slashes failure odds massively.
+- **Disadvantages:** Hiring 3 independent teams to build separate code in different languages triples development cost—and if the original SRS itself was unclear, all 3 teams can still repeat the same mistake!
 
 ---
 
 ### 6. Exam Memory Hook
-- **3 Dependability Pillars:** Fault **Avoidance** (prevent) -> Fault **Detection** (test/inspect) -> Fault **Tolerance** (survive at runtime).
-- **4 Named Architectures (`Unit 4` + Textbook):** **(1) Protection System**, **(2) Self-Monitoring**, **(3) TMR / N-Version Programming**, **(4) Recovery Blocks**.
-- **Famous Case Study:** **Airbus A340** (`3 Primary + 2 Secondary` self-checking systems, diverse CPUs/languages, survives 4 simultaneous computer failures).
-- **Diversity Measures:** Different **Teams**, **Languages**, **Design Methods**, **Tools**, and **Algorithms**.
-""",
-        "examTip": "Draw both **TMR/N-Version (parallel + Majority Voter)** and **Recovery Blocks (sequential + Acceptance Test + Checkpoint Rollback)**!",
+- **Fault Tolerance = Survive bugs live at runtime!**
+- **4 Techniques:** **(1) Protection System**, **(2) Self-Monitoring (Airbus A340)**, **(3) TMR / N-Version (Vote)**, **(4) Recovery Blocks (Checkpoint + Rollback)**.
+- **Software Diversity Means:** Separate **Teams + Languages + Tools + Algorithms**!""",
+        "examTip": "Draw both **TMR / N-Version (Parallel Majority Voter)** and **Recovery Blocks (Checkpoint + Acceptance Test Rollback)**, plus the **Airbus A340** case study!",
     },
     {
         "id": "se-20",
@@ -1984,89 +1730,79 @@ Input ------------+--> [ Version 2 (Team B - C++ ) ] --+--> [ Majority Voter / ]
             ("Winter 2025", "Q.2 (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Motivating People in a Software Project** (Sommerville Ch. 22, *Managing People*) is the project leadership responsibility of organizing work, technical autonomy, team culture, and career incentives so developers, testers, and architects achieve maximum productivity, creativity, and retention. Unlike factory assembly lines, software engineering is **knowledge-intensive problem solving**, meaning demotivated engineers produce brittle technical debt or leave mid-project (creating critical Project Risks).
+**Motivating people in a software project** (Sommerville Ch. 22, *Managing People*) means setting up healthy work habits, fair credit, technical freedom, and growth opportunities so developers and testers stay excited, creative, and loyal. Because writing software takes brainpower—not mechanical assembly—unhappy engineers either produce messy code or leave the project (`Project Risk`)!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Human Needs Framework: Maslow's Hierarchy Applied to Software Teams (Sommerville)
-People strive to satisfy psychological needs sequentially from basic survival to creative fulfillment:
-1. **Physiological & Safety Needs (Baseline Hygiene):** Competitive salary, ergonomic equipment, job stability, and predictable work–life balance (no chronic burnout overtime). Fair compensation *prevents dissatisfaction*, though money alone rarely sparks creative passion once basic comfort is met.
-2. **Social Needs (Belonging & Teamwork):** Friendly, cohesive peer groups, shared team goals, collaborative pairing/standups, and non-toxic psychological safety.
-3. **Esteem Needs (Recognition & Autonomy):** Feeling respected by peers and management for technical skill—satisfied via credit for solved bugs, technical decision ownership, and promotions.
-4. **Self-Realization Needs (Mastery & Innovation — Highest Motivator for Engineers):** Opportunities for continuous skill growth, mastering new cloud/AI architectures, solving challenging design problems, and shipping impactful software.
+#### Maslow's Hierarchy of Human Needs (Applied to Software Teams — Sommerville)
+People stay motivated when their needs are met from bottom to top:
+1. **Basic & Safety Needs (Salary & Job Security):** Fair pay, comfortable desk/laptop, and healthy hours (no constant weekend overtime!). Good salary stops complaints, though extra pay alone won't create passion once bills are covered.
+2. **Social Needs (Friendly Team):** Warm team spirit, helpful coworkers, pair coding, and feeling safe to ask questions without mockery.
+3. **Esteem Needs (Respect & Credit):** Being thanked openly for clever solutions, giving developers ownership over technical decisions, and promotions.
+4. **Self-Realization (Growth & Mastery — Top Motivator!):** Learning new AI/cloud skills, solving hard interesting problems, and seeing real users love what you built!
 
-#### Three Personality Motivation Profiles (Sommerville's Classification)
-Effective managers tailor incentives to individual engineering personalities rather than using a single blanket approach:
-- **Task-Oriented People:** Motivated intrinsically by the engineering work itself and technical mastery (reward with complex R&D tasks & technical autonomy).
-- **Self-Oriented People:** Driven primarily by personal success, career ladder advancement, or salary bonuses (align individual promotions directly with project milestones).
-- **Interaction-Oriented People:** Motivated strongly by social team harmony and collaborative communication (excel as Scrum Masters, mentors, or cross-team coordinators).
+#### 3 Personality Types (Sommerville)
+Good managers notice not everyone wants the exact same reward:
+- **Task-Oriented People:** Love interesting technical challenges and building clean code (motivate with cool R&D work & freedom!).
+- **Self-Oriented People:** Focus on personal career growth, titles, and bonuses (tie clear promotions/pay directly to project goals!).
+- **Interaction-Oriented People:** Love teamwork, helping peers, and talking to users (great Scrum Masters, mentors, & UI coordinators!).
 
-#### Seven Practical Key Points for Project Managers
-1. **Grant Technical Autonomy:** Assign clear goals (*what* to achieve) and trust skilled teams to design *how* to solve them instead of micromanaging variable names.
-2. **Avoid Hero-Crunch & Maintain Sustainable Pace:** Chronic weekend crunches trigger burnout and defect spikes.
-3. **Foster Psychological Safety:** Treat post-mortem bugs as *process learning opportunities* rather than personal blame hunts.
-4. **Invest in Career Upskilling:** Fund certifications, tech talks, and rotation across challenging modules so top engineers don't stagnate.
-5. **Recognize Contributions Publicly:** Credit junior and senior contributors openly during Sprint Reviews, not solely managers.
-6. **Ensure Communication Transparency:** Explain *why* a customer feature matters so developers see real human impact behind tickets.
-7. **Provide Frictionless Tools:** Fast laptops, clean CI/CD pipelines, and uninterrupted quiet deep-work blocks eliminate daily frustration.
+#### 7 Easy Everyday Keys for Managers
+1. **Give Freedom on *"How"* (`Autonomy`):** Tell developers *what* problem needs solving, then trust them to design *how* without micromanaging!
+2. **Stop Overtime Burnout:** Keep a steady sustainable speed so engineers stay sharp and happy.
+3. **No Blame Hunts (`Psychological Safety`):** Treat production bugs as chances to improve tests/processes—never yell at individuals!
+4. **Support Skill Growth:** Pay for courses, workshops, and let staff rotate onto fresh modern tech stacks.
+5. **Say Thank You Publicly:** Praise teammates openly during Sprint demos—give credit to coders, not only managers!
+6. **Show Real Impact:** Share real happy customer stories so engineers know their work actually helps people.
+7. **Give Fast Smooth Tools:** Fast laptops and clean CI tests save hours of daily annoyance!
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Maslow Pyramid & Personality Table
 
-#### Maslow's Motivation Pyramid for Software Engineers (Sommerville)
 ```text
                        /\
-                      /  \  5. Self-Realization (Innovation, New Tech, Impact)
+                      /  \  5. Self-Realization (Learn New Tech, Big Impact)
                      /----\
-                    /      \  4. Esteem (Peer Respect, Autonomy, Recognition)
+                    /      \  4. Esteem (Respect, Ownership, Credit)
                    /--------\
-                  /          \  3. Social (Cohesive Team, Open Collaboration)
+                  /          \  3. Social (Friendly Team, Open Talk)
                  /------------\
-                /              \  2. Safety (Job Security, Healthy Pace)
+                /              \  2. Safety (Job Security, Healthy Hours)
                /----------------\
-              /                  \  1. Physiological (Fair Pay, Ergonomic Tools)
+              /                  \  1. Basic (Fair Pay, Good Tools)
              +--------------------+
 ```
 
-#### Tailoring Motivation Across Personality Types (Sommerville)
-| Personality Type | Primary Inner Driver | Practical Managerial Lever | Risk If Neglected |
-| :--- | :--- | :--- | :--- |
-| **Task-Oriented** | Technical challenge & clean craftsmanship | Complex architectural spikes, research freedom | Quits if trapped in boring repetitive bug-fixes |
-| **Self-Oriented** | Recognition, compensation & title growth | Clear KPI-linked bonuses & promotion paths | Hides bugs or hoards knowledge to look superior |
-| **Interaction-Oriented** | Team belonging & user collaboration | Team pairing, client demos, Agile facilitation | Disengages if isolated in strictly remote solo silos |
+| Personality Type | What Drives Them Most | Best Managerial Action |
+|---|---|---|
+| **Task-Oriented** | Solving cool tech puzzles & quality craft | Give challenging architecture & freedom |
+| **Self-Oriented** | Promotions, bonuses & personal success | Set clear KPI goals & pay/title rewards |
+| **Interaction-Oriented** | Helping teammates & happy collaboration | Assign mentoring, pairing & client demos |
 
 ---
 
-### 4. Step-by-Step Worked Example (Turning Around a Stagnant Legacy Project)
-
-A 7-developer team maintaining an aging banking portal faces rising turnover and slow sprint velocity:
-1. **Diagnose Needs:** Interviews reveal engineers feel bored maintaining legacy JSP modules (blocked **Self-Realization**) and blamed unfairly during outages (broken **Safety/Esteem**).
-2. **Apply Targeted Fixes:** Manager transitions blameful outage calls into **blameless retrospectives**, reserves **"20% Innovation Fridays"** to modernize modules into REST microservices, grants architects ownership over stack choices, and assigns an *interaction-oriented* senior dev to lead friendly peer mentorship sessions.
-3. **Outcome:** Attrition drops to zero within two quarters and sprint defect rates fall sharply.
+### 4. Step-by-Step Real-Life Fix Example
+A 7-developer team maintaining an old banking site keeps losing staff:
+1. **Spot the Cause:** Devs feel bored fixing old JSP code (`Self-Realization blocked`) and get blamed loudly whenever servers crash (`Safety broken`).
+2. **Manager Changes Approach:** Switches crash reviews to **blameless fixes**, gives *"20% Learning Fridays"* to upgrade old code to REST APIs, lets senior devs pick frameworks freely, and praises bug-fixes in demos!
+3. **Result:** Staff stop quitting and bug rates drop fast!
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Higher Code Quality & Creativity:** Intrinsically motivated engineers catch subtle design flaws proactively rather than doing bare-minimum ticket work.
-  - **Lower Attrition Risk:** Protects institutional domain knowledge inside the company.
-- **Disadvantages:**
-  - **No Universal Formula:** Giving rigid solo R&D freedom can alienate an *interaction-oriented* developer; managers must balance personality mixes carefully inside small teams.
-- **Applications:** Software Project Management, Agile Scrum servant-leadership, Team topology design, Developer retention programs.
+### 5. Advantages & Balance
+- **Benefits:** Far cleaner software, happy coworkers who proactively catch bugs early, and much lower staff turnover!
+- **Watch Out:** Remember personality mix—don't stick an *interaction-oriented* person completely alone in an isolated solo task for months!
 
 ---
 
 ### 6. Exam Memory Hook
-- **Maslow's 5 Levels (Bottom -> Top):** **Physiological** -> **Safety** -> **Social** -> **Esteem** -> **Self-Realization** (*top two keep great engineers!*).
-- **3 Personality Archetypes (Sommerville):** **Task-Oriented**, **Self-Oriented**, **Interaction-Oriented**.
-- **Top 5 Actionable Points:** Autonomy, Blameless Culture (Safety), Recognition, Upskilling/Mastery, Frictionless Tools + Sustainable Pace.
-- **Golden Rule:** Money satisfies lower hygiene needs, while **autonomy, mastery, and purpose** drive long-term software excellence.
-""",
-        "examTip": "Tie practical SE leadership tips (autonomy, recognition, skill growth, psychological safety) directly to **Maslow's Hierarchy of Needs** as presented in Sommerville.",
+- **Maslow's 5 Steps (Bottom -> Top):** **Basic (Pay) -> Safety -> Social -> Esteem (Respect) -> Self-Realization (Mastery/Growth)**.
+- **3 Personalities (Sommerville):** **Task-oriented**, **Self-oriented**, **Interaction-oriented**.
+- **Top 5 Manager Habits:** *Freedom (`Autonomy`), Healthy Pace (no burnout), Blameless Culture, Paid Upskilling, Public Praise*!""",
+        "examTip": "Connect practical leadership tips (autonomy, credit, skill growth, blameless safety) directly to **Maslow's Hierarchy** and **Sommerville's 3 personality types**!",
     },
     {
         "id": "se-21",
@@ -2078,38 +1814,36 @@ A 7-developer team maintaining an aging banking portal faces rising turnover and
             ("Winter 2025", "Q.3 OR (b)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-**Software Standards** (Sommerville Ch. 24, *Quality Management*) are formally agreed **organizational, national, or international conventions, design guidelines, document templates, and engineering procedures** that govern how software products are built and what structure completed deliverables must exhibit. In **Software Quality Management (SQM)**, standards establish an objective, repeatable baseline against which QA teams audit work—replacing arbitrary personal preferences with proven engineering practices.
+**Software Standards** (Sommerville Ch. 24, *Quality Management*) are **shared company or worldwide rules, templates, and working steps** that say *how software must be built* and *what clean finished code or documents must look like*. Without standards, every developer writes messy code in their own personal style—standards give **Software Quality Management (SQM)** an objective rulebook to check quality fairly!
 
 ---
 
 ### 2. Detailed Explanation
 
-#### Two Fundamental Types of Software Standards (Sommerville)
-1. **Product Standards (What You Deliver):**
-   - Define measurable characteristics, formatting rules, and structural expectations that **completed artifacts** (source code, SRS documents, UI screens, manuals) must obey:
-     - **Coding & Style Standards:** Variable naming conventions, maximum function size, mandatory Javadoc/docstring headers, banned unsafe constructs (e.g., MISRA-C in automotive).
-     - **Documentation Standards:** **IEEE 830** structured SRS layout, standardized UML class/sequence notations, release-note formats.
-     - **Interface & Data Standards:** REST JSON error schemas, OWASP security headers.
-2. **Process Standards (How You Build & Verify):**
-   - Specify the mandatory **workflow steps, checkpoints, and verification procedures** teams must follow during development:
-     - **Design & Code Review Processes:** Mandatory peer approval (`>= 2 reviewers`) before merging pull requests, FTR checklists.
-     - **Testing & Configuration Management:** Automated CI regression pass gates, Git branching/tagging rules, incident escalation processes.
-     - **Global Process Certification Standards:** **ISO 9001** (quality management system baseline), **ISO/IEC 12207** (lifecycle processes), and **CMMI** (Capability Maturity Model Integration Levels 1–5).
+#### 2 Main Types of Software Standards (Sommerville)
+1. **Product Standards (*What the Finished Work Looks Like*):**
+   - Rules checking finished **files, code, and documents**:
+     - **Coding Style Rules:** Variable naming conventions, max function size, required Javadoc comments, banning unsafe shortcuts (`MISRA-C` for cars).
+     - **Documentation Rules:** **IEEE 830** format for SRS specs, standard UML diagram shapes.
+     - **API & Data Rules:** Standard JSON error formats and security headers.
+2. **Process Standards (*How Teams Build & Check Work*):**
+   - Rules checking the **steps developers follow** while building software:
+     - **Code Reviews & Testing:** Requiring peer review sign-offs (`>= 2 reviewers`), automated test pass gates before merging, Git branching rules.
+     - **Worldwide Process Badges:** **ISO 9001** (quality system standard), **ISO/IEC 12207** (software lifecycle), and **CMMI** (Maturity Levels 1–5).
 
-#### Three Vital Roles of Standards in Quality Management (Sommerville)
-1. **Encapsulating Organizational Best Practices:** Standards distill hard-won engineering wisdom from past successes and costly failures into concrete checklists so junior engineers avoid repeating historical bugs.
-2. **Providing an Objective SQA Audit Framework:** Without documented standards, Quality Assurance reviews devolve into subjective arguments (*"I prefer tabs vs. spaces"*); standards turn reviews into crisp pass/fail verifications.
-3. **Ensuring Continuity Across Personnel Changes:** When developers resign or join new squads mid-project, consistent code style, folder structures, and standardized UML diagrams let newcomers ramp up in days rather than months.
+#### 3 Important Roles Standards Play in Quality Management (Sommerville)
+1. **Save Past Lessons Automatically:** Good standards capture painful lessons from old failures (like banning unsafe memory functions) inside checklists so newcomers don't repeat old mistakes!
+2. **Remove Opinion Arguments in Reviews:** Instead of reviewers arguing *"I like tabs vs spaces"*, standards turn code/SRS checks into clear **Pass / Fail** facts.
+3. **Keep Teams Moving Smoothly When Staff Change:** When a developer leaves or joins mid-project, uniform folder structure, clean naming, and standard UML diagrams help the new person read and fix code in days!
 
-*(Key Engineering Balance: Sommerville notes QA managers must enforce core high-value standards while minimizing pointless bureaucratic templates that engineers resent and bypass!)*
+*(Smart Tip from Sommerville: Good QA managers enforce essential standards—not useless busywork paperwork that wastes developers' time!)*
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Breakdown & Product vs. Process Table
 
-#### Hierarchy & Scope of Software Quality Standards
 ```text
-                    [ INTERNATIONAL FRAMEWORKS ]
+                    [ WORLDWIDE & TEAM FRAMEWORKS ]
                  ISO 9001 | ISO/IEC 25010 | CMMI 1-5
                                  |
             +--------------------+--------------------+
@@ -2117,53 +1851,41 @@ A 7-developer team maintaining an aging banking portal faces rising turnover and
             v                                         v
 +--------------------------+              +--------------------------+
 |    PRODUCT STANDARDS     |              |    PROCESS STANDARDS     |
-|  (Artifact Properties)   |              | (Execution & QA Steps)   |
+| (Rules for Files/Code)   |              | (Rules for Team Steps)   |
 +--------------------------+              +--------------------------+
-| - Coding Style Guides    |              | - Peer Code Review Gates |
-| - IEEE 830 SRS Format    |              | - Release Testing Plan   |
-| - UML Modeling Rules     |              | - Git Config Management  |
-| - Safety C Subsets       |              | - Formal Inspections     |
+| - Coding Style Guides    |              | - Peer Code Reviews      |
+| - IEEE 830 SRS Layout    |              | - CI Automated Test Gates|
+| - UML Diagram Rules      |              | - Git Config Management  |
+| - JSON API Formats       |              | - Formal Inspections     |
 +--------------------------+              +--------------------------+
 ```
 
-#### Product vs. Process Standards Comparison
-| Criterion | Product Standards | Process Standards |
-| :--- | :--- | :--- |
-| **Target Focus** | The **artifacts produced** (code, SRS, UI) | The **activities performed** to engineer & inspect work |
-| **Representative Examples** | Google Java Style Guide, **IEEE 830 SRS**, JSON API spec | **ISO 9001**, **CMMI**, Mandatory Code Review & CI Pipeline rules |
-| **Verification Tooling** | Linters (Checkstyle, ESLint), Schema validators | SQA Process Audits, Jira/GitHub workflow rules |
-| **Benefit** | Uniform readable codebase & interoperable APIs | Predictable defect trapping & reliable schedule governance |
+| Point | Product Standards | Process Standards |
+|---|---|---|
+| **Checks What?** | **Finished things** (code, SRS docs, APIs) | **Steps & habits** followed to build & test |
+| **Famous Examples** | Google Java Style, **IEEE 830 SRS**, JSON Schema | **ISO 9001**, **CMMI**, PR Review & CI Gate rules |
+| **How Checked** | Auto style linters (`ESLint`, `Checkstyle`) | QA audits, GitHub branch rules, FTRs |
+| **Main Gain** | Clean readable code & consistent docs | Reliable bug trapping & predictable quality |
 
 ---
 
-### 4. Step-by-Step Worked Example (Enforcing Product + Process Standards in CI/CD)
-
-How a SaaS engineering team blends both standards smoothly without paperwork bloat:
-1. **Product Standard Enforcement:** Team adopts Google Java Style + IEEE SRS Markdown templates + strict Javadoc requirements on public APIs. **Checkstyle / ESLint** runs automatically inside every IDE so style compliance takes zero human effort.
-2. **Process Standard Enforcement:** Repository branch protection enforces a **3-step Process Standard**: (1) All Unit/Integration tests pass automatically, (2) At least one senior peer signs off on an Inspection checklist (null safety, SQL injection check), and (3) Security vulnerability scanner reports zero critical CVEs before deployment.
-3. **Result:** Seamless developer continuity across distributed teams and certified compliance for enterprise customers.
+### 4. Step-by-Step Worked Example (Modern CI/CD Setup)
+1. **Product Standard:** Team sets Google Java Style + IEEE SRS Markdown templates. **Checkstyle / ESLint** runs inside VS Code/Android Studio automatically so formatting fixes itself in 1 click!
+2. **Process Standard:** GitHub protects `main` with a 3-step rule: (1) Automated tests pass 100%, (2) 1 senior peer completes the review checklist (checks null errors & security), and (3) Security scanner shows 0 critical bugs before merging!
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **Dramatic Defect Prevention:** Safe-coding standards (like forbidding dynamic pointers or raw SQL concatenation) block whole vulnerability classes automatically.
-  - **Portability & Tool Automation:** Uniform formatting allows static analyzers and automated build bots to operate seamlessly.
-  - **Client Confidence:** ISO 9001 or CMMI Maturity Level 3–5 certifications qualify vendors for aviation, medical, and government contracts.
-- **Disadvantages:**
-  - **Bureaucracy & Rigidity Risk:** Outdated heavy documentation standards choke Agile delivery speed if enforced dogmatically instead of tailoring standards to project risk.
-- **Applications:** Safety-critical MISRA-C firmware, Healthcare/Banking ISO 9001 compliance audits, Automated enterprise GitHub/GitLab CI/CD quality gates.
+### 5. Advantages & Disadvantages
+- **Advantages:** Catches unsafe code automatically, allows automated style tools (`linters`), lets new staff onboard fast, and **ISO 9001 / CMMI** wins big hospital/aviation contracts!
+- **Disadvantages:** Heavy outdated paperwork standards slow Agile teams down if applied blindly without trimming useless forms.
 
 ---
 
 ### 6. Exam Memory Hook
-- **2 Core Categories (Sommerville):** **Product Standards** (*what* the deliverable looks like) vs. **Process Standards** (*how* work is carried out).
-- **3 Roles in SQM:** **Encapsulate Best Practice**, **Objective Audit Criteria**, **Team Continuity**.
-- **Must-Cite Named Standards:** **ISO 9001** (QMS), **ISO/IEC 25010** (Product Quality), **IEEE 830** (SRS Spec), **CMMI** (Process Maturity).
-- **Modern Twist:** Automate Product Standards via **Linters**, and enforce Process Standards via **CI/CD PR Gates**!
-""",
-        "examTip": "Always split into **Product Standards** (what you build—coding style, IEEE SRS) vs **Process Standards** (how you build—reviews, ISO 9001, CMMI).",
+- **2 Standard Types:** **Product Standards** (*what deliverables look like*) vs **Process Standards** (*how steps are done*).
+- **3 Roles in SQM:** **Save Best Lessons**, **Objective Review Rules**, **Easy Staff Handover/Continuity**.
+- **Named Badges to Cite:** **ISO 9001**, **ISO/IEC 25010**, **IEEE 830**, **CMMI (Levels 1–5)**.""",
+        "examTip": "Split cleanly into **Product Standards** (coding style, IEEE SRS) vs **Process Standards** (reviews, ISO 9001, CMMI) and state all 3 roles in SQM!",
     },
     {
         "id": "se-22",
@@ -2175,77 +1897,65 @@ How a SaaS engineering team blends both standards smoothly without paperwork blo
             ("Summer 2026", "Q.5 OR (a)"),
         ],
         "solution": r"""### 1. Introduction / Definition
-Both **Formal Technical Reviews (FTR)** (Pressman) and **Software Inspections** (Fagan Inspections & Sommerville `Unit4_Software_Engineering_Study_Material.pdf` Section A2) are **static Software Quality Assurance (SQA) verification techniques** conducted *without executing code*. While they share the goal of catching defects early before expensive testing, an **FTR** is a broader engineering **peer-evaluation and milestone approval meeting** across any artifact (SRS, design, test plans), whereas a **Software Inspection** is a **strictly structured, checklist-driven, line-by-line defect-hunting audit** focused maximally on uncovering code or specification flaws.
+Both **Formal Technical Reviews (FTR)** (Pressman) and **Software Inspections** (Fagan & Sommerville `Unit 4` A2) are **static quality checks** where engineers read and check documents or code **by hand without running the program**! While both aim to catch bugs early before testing, an **FTR** is a **broader quality check and approval meeting** across designs or docs, whereas a **Software Inspection** is a **super-strict, checklist-driven, line-by-line bug hunt**!
 
 ---
 
 ### 2. Detailed Explanation
 
 #### 1. Formal Technical Review (FTR — Pressman)
-- **Objective:** Evaluate technical quality, check adherence to SRS and organizational standards, verify uniformity, and reach an explicit **Accept / Accept with Minor Edits / Reject** decision on an engineering work product.
-- **Key Participants & Roles:** **Review Leader** (runs schedule cleanly), **Producer** (author presenting work), **Reviewers** (3–5 peers), and **Recorder** (logs issues without blaming the author).
-- **Operational Guidelines (Pressman):** Keep meetings tight (<=2 hours), review the *product* NOT the *producer*, stick strictly to an agenda, limit premature solution-rebuilding during the meeting, and produce a written **FTR Summary Report + Issues List**.
+- **Main Goal:** Check overall technical quality, confirm everything matches the SRS and company standards, and vote whether to **Accept**, **Accept with Minor Edits**, or **Reject** the work!
+- **Roles:** **Review Leader** (runs meeting), **Producer** (author), **Reviewers** (3–5 peers), **Recorder** (writes issues list).
+- **Golden Pressman Rules:** Keep meetings under 2 hours, review the **work—never attack the author**, follow an agenda, don't try rewriting code during the meeting, and save a written **Issues List**!
 
 #### 2. Software Inspection (Fagan & Sommerville `Unit 4` A2)
-- **Objective:** Pure **defect discovery** using rigorous, disciplined examination of source code, database schemas, or formal specifications against known **error checklists** (e.g., uninitialized variables, array bounds, memory leaks, infinite loops).
-- **Why Inspections Complement Testing (`Unit 4` Slide/Notes A2):**
-  1. **No Execution Needed:** Can inspect incomplete designs or requirements months before a single line compiles.
-  2. **No Error Masking:** During dynamic testing, an early crash hides subsequent bugs behind it; static inspection inspects *every line*, exposing multiple independent defects in one pass!
-  3. **Evaluates Maintainability & Style:** Simultaneously checks modularity, readability, and standards compliance—things runtime tests miss.
-  4. **Scope Limit:** Neither FTR nor Inspections can verify runtime **non-functional properties** (response latency, memory leaks under load, UX usability)—so static inspection and dynamic testing remain strictly **complementary**.
-- **Strict Inspection Roles & 6 Phases:** **Moderator** (controls pace & exit criteria), **Author**, **Reader** (paraphrases code line-by-line aloud), **Inspectors**, and **Scribe**—progressing through **Planning -> Overview -> Individual Preparation -> Inspection Meeting -> Rework -> Follow-Up**.
+- **Main Goal:** Hunt down as many hidden code/design defects as possible line by line using strict **error checklists** (uninitialized variables, array bounds, memory leaks, infinite loops).
+- **Why Inspections Help Testing So Much (`Unit 4` Slide/Notes A2):**
+  1. **Works Before Code Even Compiles:** You can inspect SRS requirements or designs months before writing code!
+  2. **Catches Multiple Bugs in 1 Pass (*No Error Masking*):** During live testing, crash #1 stops the app and hides bug #2 behind it! Static inspection reads *every single line*, catching 5 bugs at once!
+  3. **Checks Code Style & Readability Too:** Catches messy maintainability issues that runtime tests ignore.
+  4. **Clear Limit (`Unit 4`):** Neither FTR nor Inspections can check **runtime speed, crashes under user load, or usability**—so static checks and dynamic testing **complement** each other!
+- **Strict 6-Stage Inspection Flow & Roles:** **Moderator** (controls pace), **Author**, **Reader** (reads & explains code aloud line-by-line!), **Inspectors**, **Scribe** — running **Plan -> Overview -> Solo Prep -> Inspection Meeting -> Fix Rework -> Follow-up**!
 
 ---
 
-### 3. Visual / Structured Element
+### 3. Visual Combined V&V Flow & Comparison Table
 
-#### Head-to-Head Comparison: FTR vs. Software Inspection
-| Comparison Dimension | Formal Technical Review (FTR) | Software Inspection (Fagan / Sommerville) |
-| :--- | :--- | :--- |
-| **Primary Goal** | Overall quality assessment, design alignment & **sign-off decision** | Maximum **static line-by-line defect detection** against checklists |
-| **Process Formality** | Structured peer review with agenda & summary report | **Highly rigorous 6-stage formal audit** with strict metrics |
-| **Role Structure** | Review Leader, Producer, Peers, Recorder | **Moderator**, Author, **Reader** (paraphrases aloud), Inspectors, Scribe |
-| **Checklist Usage** | General correctness & specification conformance checks | Detailed **language-specific bug checklists** (null pointers, off-by-1, leaks) |
-| **Typical Artifacts Reviewed** | Architecture docs, SRS, UI mockups, schedules, code | High-risk source code modules, critical SRS specs, interfaces |
-| **Outcome Output** | *Accept / Minor Fixes / Reject* decision + Issues List | Logged Defect Metrics, Defect-Density stats & Verified Rework audit |
-
-#### Complementary Static + Dynamic V&V Workflow (`Unit 4` Fig. A2)
 ```text
 [Requirements / Design / Source Code]
          |
-         +---> [STATIC VERIFICATION: FTR & Software Inspections]  (Catches spec & code logic bugs pre-execution; NO error masking!)
+         +---> [STATIC CHECKS: FTR & Software Inspections]  (Read by hand — no code execution; catches many bugs at once!)
          |
-         +---> [DYNAMIC VALIDATION: Development / Release / User Tests]  (Verifies runtime behavior, performance & usability)
+         +---> [DYNAMIC TESTING: Unit / Release / User Tests] (Runs live software — checks speed, load & real UI!)
 ```
 
+| Point | Formal Technical Review (FTR) | Software Inspection (Fagan / Sommerville) |
+|---|---|---|
+| **Main Purpose** | Judge overall quality & vote **Accept / Reject** | Maximum **line-by-line bug hunting** using checklists |
+| **Strictness** | Structured peer review meeting (<= 2 hrs) | **Strict 6-step formal audit** tracking defect counts |
+| **Team Roles** | Review Leader, Producer, Peers, Recorder | **Moderator**, Author, **Reader** (reads aloud), Inspectors, Scribe |
+| **Checklist Used** | General SRS match & standards checks | Detailed **code bug checklists** (nulls, loops, leaks) |
+| **Used Mostly On** | Designs, Architecture, SRS docs, Test plans | Critical high-risk code modules, complex SRS specs |
+| **Final Output** | *Accept / Minor Fix / Reject* + Issues List | Exact bug list, Defect Density metrics & Rework sign-off |
+
 ---
 
-### 4. Step-by-Step Worked Example (Auditing a Critical Banking Transfer Module)
-
-1. **Before Coding — FTR on Architecture & SRS:** A 4-person FTR meeting inspects the *Fund Transfer Architecture Spec* in 90 minutes, verifying concurrency locking strategy and API design against PCI standards, issuing *"Conditional Approval pending idempotency key addition"*.
-2. **After Implementation — Formal Code Inspection:** A **Moderator** distributes the 200-line `FundTransfer.java` file + Java Bug Checklist 48 hours beforehand (`Preparation`). In the Inspection Meeting, a neutral **Reader** steps line-by-line through the code while **Inspectors** immediately flag two hidden flaws (**missing negative-amount guard** and **unclosed DB transaction on timeout**)—bugs that would otherwise mask each other during runtime tests. The **Author** fixes both (`Rework`) and the **Moderator** signs off (`Follow-Up`).
+### 4. Step-by-Step Worked Example (Bank Money Transfer Feature)
+1. **Before Coding (`FTR` on Design):** 4 teammates spend 90 minutes reviewing the *Fund Transfer Architecture Spec*, verify locking design matches bank rules, and vote *"Approve after adding duplicate-click guard"*.
+2. **After Coding (`Formal Inspection`):** A **Moderator** shares the 200-line `FundTransfer.java` file + Java Bug Checklist two days early. In the meeting, a neutral **Reader** walks line-by-line while **Inspectors** spot 2 serious bugs (**missing negative amount check** & **unclosed DB commit on timeout**)—catching both in 1 hour before testing even begins!
 
 ---
 
-### 5. Advantages, Disadvantages & Applications
-
-- **Advantages:**
-  - **60–80% Defect Capture Cost-Effectively:** Traps logic errors right at creation before cascading through integration and customer releases.
-  - **Zero Error Masking (`Unit 4`):** Uncovers many latent flaws across a module in a single pass.
-  - **Knowledge Transfer:** Cross-trains junior engineers in defensive design habits.
-- **Disadvantages:**
-  - **People & Time Intensive:** Running multi-hour Fagan Inspections across every trivial file slows velocity—reserve strict formal inspections for safety/security-critical modules and use lightweight Pull Request reviews elsewhere.
-  - **Cannot Test Runtime Behavior:** Never catches UI lag, OS thread races under high load, or usability flaws.
-- **Applications:** Safety-critical avionics & healthcare software (FDA/DO-178C certification), Financial core transaction engines, Modern CI Pull Request review checklists.
+### 5. Advantages & Disadvantages
+- **Advantages:** Traps 60–80% of logic mistakes super early at low cost; finds multiple bugs in one pass (*zero error masking*); spreads clean coding habits across junior devs.
+- **Disadvantages:** Strict Fagan Inspections take lots of people-hours, so reserve formal inspections for high-risk critical code and use lighter Pull Request reviews for routine screens. Also cannot test live speed/UI!
 
 ---
 
 ### 6. Exam Memory Hook
-- **Shared Core Identity:** Both are **static** V&V techniques (no code execution) that **complement** (never replace!) dynamic testing.
-- **Core Difference:** **FTR** = broader milestone **quality/sign-off review** (Accept/Reject); **Inspection** = **strict checklist-driven, line-by-line bug hunt** with Reader paraphrasing & Moderator metrics.
-- **3 Sommerville Inspection Superpowers (`Unit 4`):** (1) Runs before code executes, (2) **No error masking**, (3) Checks maintainability/conformance simultaneously.
-- **Common Blindspot:** Neither can measure **non-functional** performance or usability—dynamic testing is still mandatory!
-""",
-        "examTip": "Contrast **FTR (broader quality/design approval meeting)** with **Inspection (strict checklist-driven line-by-line bug hunt with Moderator/Reader/Scribe)**.",
+- **Both Are Static:** Neither runs the program—they read docs/code by hand and **pair with (never replace)** dynamic testing!
+- **Main Difference:** **FTR** = broader milestone **quality/approval vote**; **Inspection** = **strict checklist line-by-line bug hunt** with a **Reader** reading aloud & **Moderator**!
+- **Sommerville 3 Inspection Wins (`Unit 4`):** Works pre-execution, **No error masking**, Checks style/readability—**cannot test runtime speed**!""",
+        "examTip": "Contrast **FTR (broader quality/design approval meeting)** vs **Inspection (strict checklist line-by-line bug hunt with Moderator/Reader/Scribe)** and cite Sommerville's **no error masking** advantage!",
     },
 ]
