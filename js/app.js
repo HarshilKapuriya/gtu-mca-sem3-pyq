@@ -49,6 +49,26 @@
     }, 2400);
   }
 
+  async function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    if (!ok) {
+      throw new Error("Copy command failed");
+    }
+  }
+
   function esc(str) {
     return global.SolutionRenderer.escapeHtml(String(str ?? ""));
   }
@@ -495,6 +515,23 @@
                 title="Bookmark for revision"
               >
                 <span>${isBookmarked ? "★ Bookmarked" : "☆ Bookmark"}</span>
+              </button>
+
+              <button
+                type="button"
+                class="action-chip copy-q-btn"
+                data-action="copy-question"
+                aria-label="Copy question"
+                title="Copy question to clipboard"
+              >
+                <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span class="copy-label">Copy</span>
               </button>
 
               <button
@@ -1056,6 +1093,30 @@
         actionTarget.setAttribute("aria-pressed", String(bookmarked));
         actionTarget.querySelector("span").textContent = bookmarked ? "★ Bookmarked" : "☆ Bookmark";
         refreshAllProgressCounters();
+      } else if (action === "copy-question") {
+        const qObj = subj.questions.find((item) => item.id === qid);
+        const questionText = qObj
+          ? qObj.primaryQuestion
+          : (card.querySelector(".q-title")?.textContent || "").trim();
+        if (!questionText) return;
+
+        copyToClipboard(questionText)
+          .then(() => {
+            actionTarget.classList.add("is-copied");
+            actionTarget.setAttribute("aria-label", "Copied to clipboard");
+            const label = actionTarget.querySelector(".copy-label");
+            if (label) label.textContent = "Copied!";
+            clearTimeout(actionTarget._copyTimer);
+            actionTarget._copyTimer = setTimeout(() => {
+              actionTarget.classList.remove("is-copied");
+              actionTarget.setAttribute("aria-label", "Copy question");
+              if (label) label.textContent = "Copy";
+            }, 1800);
+            showToast("Question copied to clipboard");
+          })
+          .catch(() => {
+            showToast("Could not copy question");
+          });
       }
     });
 
