@@ -9,8 +9,9 @@
     index: null,
     subjectCache: {},
     currentRoute: { view: "home", slug: null, query: {} },
-    studyMode: "ranked", // "ranked" | "syllabus"
+    studyMode: "ranked", // "ranked" | "syllabus" | "mock"
     allExpanded: false,
+    mockPaper: null,
     filters: {
       search: "",
       sortBy: "importance", // "importance" | "repeats" | "unit" | "marks"
@@ -693,10 +694,368 @@
     }
   }
 
+  function stopMockTimer() {
+    if (state.mockPaper && state.mockPaper.timerId) {
+      clearInterval(state.mockPaper.timerId);
+      state.mockPaper.timerId = null;
+      state.mockPaper.timerRunning = false;
+    }
+  }
+
+  function formatExamTimer(totalSecs) {
+    const s = Math.max(0, Math.floor(totalSecs));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function generatePredictedPaper(subj) {
+    stopMockTimer();
+    const pool = [...subj.questions]
+      .map((q) => ({
+        q,
+        weight: (q.importanceScore || 50) + (q.repeatCount || 1) * 18 + Math.random() * 24,
+      }))
+      .sort((a, b) => b.weight - a.weight)
+      .map((entry) => entry.q);
+
+    let cursor = 0;
+    const takeNext = () => {
+      if (pool.length === 0) return null;
+      const picked = pool[cursor % pool.length];
+      cursor += 1;
+      return picked;
+    };
+
+    const sections = [];
+    for (let qNum = 1; qNum <= 5; qNum += 1) {
+      sections.push({
+        qNum,
+        partA: { slotKey: `q${qNum}-a`, label: "a)", marks: 7, question: takeNext() },
+        partB: { slotKey: `q${qNum}-b`, label: "b)", marks: 7, question: takeNext() },
+        partOr: { slotKey: `q${qNum}-or`, label: "b)", marks: 7, question: takeNext(), isOr: true },
+      });
+    }
+
+    state.mockPaper = {
+      slug: subj.slug,
+      sections,
+      nailedKeys: new Set(),
+      timerSeconds: 9000, // 2h 30m
+      timerRunning: false,
+      timerId: null,
+    };
+  }
+
+  function calcMockScore(mock) {
+    if (!mock) return 0;
+    let total = 0;
+    for (const sec of mock.sections) {
+      if (mock.nailedKeys.has(sec.partA.slotKey)) total += sec.partA.marks;
+      const bScore = mock.nailedKeys.has(sec.partB.slotKey) ? sec.partB.marks : 0;
+      const orScore = mock.nailedKeys.has(sec.partOr.slotKey) ? sec.partOr.marks : 0;
+      total += Math.max(bScore, orScore);
+    }
+    return total;
+  }
+
+  function renderMockSlotHtml(slot, subj, mock) {
+    const q = slot.question;
+    if (!q) return "";
+    const isNailed = mock.nailedKeys.has(slot.slotKey);
+    const repeatTag =
+      q.repeatCount >= 2
+        ? `<span class="mock-pill mock-pill-hot">🔥 ${q.repeatCount}x PYQ</span>`
+        : "";
+
+    return `
+      <div class="mock-slot ${isNailed ? "is-nailed" : ""}" data-slot-key="${esc(slot.slotKey)}" data-qid="${esc(q.id)}">
+        <div class="mock-slot-top">
+          <div class="mock-slot-label-col">
+            <span class="mock-slot-code">${esc(slot.label)}</span>
+          </div>
+          <div class="mock-slot-body">
+            <div class="mock-slot-question">${esc(q.primaryQuestion)}</div>
+            <div class="mock-slot-meta">
+              <span class="mock-pill">Unit ${q.unitNumber}</span>
+              <span class="mock-pill">Score ${q.importanceScore}</span>
+              ${repeatTag}
+              <span class="mock-marks">[${slot.marks} Marks]</span>
+            </div>
+            <div class="mock-slot-actions no-print">
+              <button
+                type="button"
+                class="action-chip mock-nail-btn ${isNailed ? "active" : ""}"
+                data-mock-action="toggle-nailed"
+                aria-pressed="${isNailed}"
+              >
+                <span>${isNailed ? "✓ Nailed It" : "○ Self-Check"}</span>
+              </button>
+              <button
+                type="button"
+                class="action-chip"
+                data-mock-action="toggle-solution"
+                aria-expanded="false"
+              >
+                <span class="mock-sol-btn-text">View Solution</span>
+              </button>
+              <button
+                type="button"
+                class="action-chip"
+                data-mock-action="copy-slot"
+                title="Copy question"
+              >
+                <span>Copy</span>
+              </button>
+              <button
+                type="button"
+                class="action-chip"
+                data-mock-action="ask-ai-slot"
+                title="Ask ${esc(AI_PROVIDERS[getPreferredAiProvider()].label)}"
+              >
+                <span>✨ Ask AI</span>
+              </button>
+            </div>
+            <div class="mock-solution-drawer" hidden>
+              <div class="solution-body" data-rendered="false"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMockPaperView(subj, container) {
+    if (!state.mockPaper || state.mockPaper.slug !== subj.slug) {
+      generatePredictedPaper(subj);
+    }
+    const mock = state.mockPaper;
+    const score = calcMockScore(mock);
+    const pct = Math.round((score / 70) * 100);
+
+    const sectionsHtml = mock.sections
+      .map(
+        (sec) => `
+          <div class="mock-q-block">
+            <div class="mock-q-heading">
+              <span>Q.${sec.qNum}</span>
+              <span class="mock-q-total">14 Marks</span>
+            </div>
+            ${renderMockSlotHtml(sec.partA, subj, mock)}
+            ${renderMockSlotHtml(sec.partB, subj, mock)}
+            <div class="mock-or-divider"><span>OR</span></div>
+            ${renderMockSlotHtml(sec.partOr, subj, mock)}
+          </div>
+        `
+      )
+      .join("");
+
+    container.innerHTML = `
+      <div class="mock-sim-wrap">
+        <div class="mock-toolbar no-print">
+          <div class="mock-timer-box">
+            <span class="mock-timer-label">Exam Timer</span>
+            <strong class="mock-timer-clock" id="mockTimerDisplay">${formatExamTimer(mock.timerSeconds)}</strong>
+            <div class="mock-timer-btns">
+              <button type="button" class="btn-outline mock-sm-btn" id="mockTimerToggleBtn">
+                ${mock.timerRunning ? "⏸ Pause" : "▶ Start"}
+              </button>
+              <button type="button" class="btn-subtle-sm" id="mockTimerResetBtn">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="mock-score-box">
+            <div class="mock-score-head">
+              <span>Self-Score</span>
+              <strong id="mockScoreText">${score} / 70 Marks (${pct}%)</strong>
+            </div>
+            <div class="progress-track progress-track-sm">
+              <div class="progress-fill" id="mockScoreBar" style="width:${pct}%; background:${esc(subj.accentColor)}"></div>
+            </div>
+          </div>
+
+          <div class="mock-toolbar-actions">
+            <button type="button" class="btn-outline mock-sm-btn" id="mockRegenerateBtn">🎲 Regenerate Paper</button>
+            <button type="button" class="btn-primary mock-sm-btn" id="mockSyncLearnedBtn">✓ Mark Nailed as Learned</button>
+          </div>
+        </div>
+
+        <article class="mock-paper-sheet">
+          <header class="mock-paper-header">
+            <div class="mock-uni-line">GUJARAT TECHNOLOGICAL UNIVERSITY · PREDICTED PAPER SIMULATOR</div>
+            <h2>${esc(subj.name)} (${esc(subj.courseCode)})</h2>
+            <div class="mock-paper-meta-row">
+              <span>Semester: ${esc(subj.semester)}</span>
+              <span>Time: 2 Hours 30 Minutes</span>
+              <span>Total Marks: 70</span>
+            </div>
+            <p class="mock-instructions">
+              <strong>Instructions:</strong> Attempt all five questions. Figures to the right indicate full marks.
+              Questions are weighted by GTU PYQ importance &amp; repetition frequency.
+            </p>
+          </header>
+
+          <div class="mock-sections-list">
+            ${sectionsHtml}
+          </div>
+        </article>
+      </div>
+    `;
+
+    bindMockPaperEvents(subj, container);
+  }
+
+  function bindMockPaperEvents(subj, container) {
+    const timerDisplay = document.getElementById("mockTimerDisplay");
+    const timerToggleBtn = document.getElementById("mockTimerToggleBtn");
+    const timerResetBtn = document.getElementById("mockTimerResetBtn");
+    const regenBtn = document.getElementById("mockRegenerateBtn");
+    const syncBtn = document.getElementById("mockSyncLearnedBtn");
+
+    function updateScoreUI() {
+      const score = calcMockScore(state.mockPaper);
+      const pct = Math.round((score / 70) * 100);
+      const scoreText = document.getElementById("mockScoreText");
+      const scoreBar = document.getElementById("mockScoreBar");
+      if (scoreText) scoreText.textContent = `${score} / 70 Marks (${pct}%)`;
+      if (scoreBar) scoreBar.style.width = `${pct}%`;
+    }
+
+    if (timerToggleBtn) {
+      timerToggleBtn.addEventListener("click", () => {
+        const mock = state.mockPaper;
+        if (!mock) return;
+        if (mock.timerRunning) {
+          stopMockTimer();
+          timerToggleBtn.textContent = "▶ Start";
+        } else {
+          mock.timerRunning = true;
+          timerToggleBtn.textContent = "⏸ Pause";
+          mock.timerId = setInterval(() => {
+            if (!state.mockPaper || !state.mockPaper.timerRunning) return;
+            state.mockPaper.timerSeconds = Math.max(0, state.mockPaper.timerSeconds - 1);
+            if (timerDisplay) {
+              timerDisplay.textContent = formatExamTimer(state.mockPaper.timerSeconds);
+            }
+            if (state.mockPaper.timerSeconds === 0) {
+              stopMockTimer();
+              if (timerToggleBtn) timerToggleBtn.textContent = "▶ Start";
+              showToast("Time's up! Review and grade your paper.");
+            }
+          }, 1000);
+        }
+      });
+    }
+
+    if (timerResetBtn) {
+      timerResetBtn.addEventListener("click", () => {
+        stopMockTimer();
+        if (state.mockPaper) state.mockPaper.timerSeconds = 9000;
+        if (timerDisplay) timerDisplay.textContent = formatExamTimer(9000);
+        if (timerToggleBtn) timerToggleBtn.textContent = "▶ Start";
+      });
+    }
+
+    if (regenBtn) {
+      regenBtn.addEventListener("click", () => {
+        generatePredictedPaper(subj);
+        renderMockPaperView(subj, container);
+        showToast("Generated a fresh GTU predicted paper!");
+      });
+    }
+
+    if (syncBtn) {
+      syncBtn.addEventListener("click", () => {
+        const mock = state.mockPaper;
+        if (!mock || mock.nailedKeys.size === 0) {
+          showToast("Check off at least one question with 'Nailed It' first.");
+          return;
+        }
+        let synced = 0;
+        for (const sec of mock.sections) {
+          for (const part of [sec.partA, sec.partB, sec.partOr]) {
+            if (mock.nailedKeys.has(part.slotKey) && part.question) {
+              if (!global.StudyStorage.isLearned(part.question.id)) {
+                global.StudyStorage.toggleLearned(part.question.id);
+                synced += 1;
+              }
+            }
+          }
+        }
+        refreshAllProgressCounters();
+        showToast(
+          synced > 0
+            ? `Marked ${synced} nailed question${synced === 1 ? "" : "s"} as Learned!`
+            : "All nailed questions are already marked Learned."
+        );
+      });
+    }
+
+    const wrap = container.querySelector(".mock-sim-wrap");
+    if (!wrap) return;
+    wrap.addEventListener("click", (evt) => {
+      const btn = evt.target.closest("[data-mock-action]");
+      if (!btn) return;
+      const slotEl = btn.closest(".mock-slot");
+      if (!slotEl) return;
+      const slotKey = slotEl.dataset.slotKey;
+      const qid = slotEl.dataset.qid;
+      const action = btn.dataset.mockAction;
+      const qObj = subj.questions.find((item) => item.id === qid);
+
+      if (action === "toggle-nailed") {
+        const mock = state.mockPaper;
+        if (!mock) return;
+        const willNail = !mock.nailedKeys.has(slotKey);
+        if (willNail) mock.nailedKeys.add(slotKey);
+        else mock.nailedKeys.delete(slotKey);
+        slotEl.classList.toggle("is-nailed", willNail);
+        btn.classList.toggle("active", willNail);
+        btn.setAttribute("aria-pressed", String(willNail));
+        btn.querySelector("span").textContent = willNail ? "✓ Nailed It" : "○ Self-Check";
+        updateScoreUI();
+      } else if (action === "toggle-solution") {
+        const drawer = slotEl.querySelector(".mock-solution-drawer");
+        if (!drawer) return;
+        const willOpen = drawer.hidden;
+        drawer.hidden = !willOpen;
+        btn.setAttribute("aria-expanded", String(willOpen));
+        btn.querySelector(".mock-sol-btn-text").textContent = willOpen ? "Hide Solution" : "View Solution";
+        if (willOpen && qObj) {
+          const bodyEl = drawer.querySelector(".solution-body");
+          if (bodyEl && bodyEl.dataset.rendered !== "true") {
+            global.SolutionRenderer.render(bodyEl, qObj.solution);
+            bodyEl.dataset.rendered = "true";
+          }
+        }
+      } else if (action === "copy-slot" && qObj) {
+        copyToClipboard(qObj.primaryQuestion)
+          .then(() => showToast("Question copied to clipboard"))
+          .catch(() => showToast("Could not copy question"));
+      } else if (action === "ask-ai-slot" && qObj) {
+        const providerKey = getPreferredAiProvider();
+        const url = AI_PROVIDERS[providerKey].buildUrl(buildAiPrompt(qObj, subj));
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    });
+  }
+
   function renderQuestionsList(subj, targetQId) {
     const container = document.getElementById("subjectQuestionsContainer");
     const countLabel = document.getElementById("filterCountLabel");
     if (!container) return;
+
+    const searchSortGroup = document.querySelector(".search-sort-group");
+    const filterChipsRow = document.querySelector(".filter-chips-row");
+    const isMock = state.studyMode === "mock";
+    if (searchSortGroup) searchSortGroup.hidden = isMock;
+    if (filterChipsRow) filterChipsRow.hidden = isMock;
+
+    if (isMock) {
+      renderMockPaperView(subj, container);
+      return;
+    }
 
     const filtered = getFilteredQuestions(subj);
     if (countLabel) {
@@ -1017,6 +1376,15 @@
               >
                 📚 Syllabus-Wise View
               </button>
+              <button
+                type="button"
+                role="tab"
+                class="mode-tab ${state.studyMode === "mock" ? "active" : ""}"
+                data-mode="mock"
+                aria-selected="${state.studyMode === "mock"}"
+              >
+                📝 Predicted Paper
+              </button>
             </div>
 
             <div class="search-sort-group">
@@ -1291,6 +1659,7 @@
 
   /* ==================== ROUTING & INIT ==================== */
   async function handleRoute() {
+    stopMockTimer();
     closeMobileDrawer();
     const route = parseHash();
     state.currentRoute = route;
