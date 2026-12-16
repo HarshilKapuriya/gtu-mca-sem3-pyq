@@ -9,9 +9,26 @@
     index: null,
     subjectCache: {},
     currentRoute: { view: "home", slug: null, query: {} },
-    studyMode: "ranked", // "ranked" | "syllabus" | "mock"
+    studyMode: "ranked", // "ranked" | "syllabus" | "mock" | "viva"
     allExpanded: false,
     mockPaper: null,
+    viva: {
+      slug: null,
+      filter: "must-do", // "must-do" | "unlearned" | "bookmarked" | "all"
+      queue: [],
+      index: 0,
+      recognition: null,
+      isListening: false,
+    },
+    podcast: {
+      open: false,
+      playing: false,
+      subjName: "",
+      queue: [],
+      index: 0,
+      rate: 1.0,
+      includeSummary: false,
+    },
     filters: {
       search: "",
       sortBy: "importance", // "importance" | "repeats" | "unit" | "marks"
@@ -694,6 +711,545 @@
     }
   }
 
+  /* ==================== VOICE & AUDIO REVISION ENGINE ==================== */
+  const VIVA_STOPWORDS = new Set([
+    "about", "above", "after", "again", "against", "almost", "alone", "along", "already", "also",
+    "always", "among", "another", "answer", "because", "before", "being", "below", "between",
+    "both", "cannot", "could", "define", "describe", "different", "during", "each", "either",
+    "enough", "every", "example", "examples", "explain", "following", "found", "further", "given",
+    "having", "hence", "however", "important", "includes", "including", "instead", "into", "just",
+    "known", "large", "later", "like", "made", "make", "makes", "many", "means", "might", "more",
+    "most", "much", "must", "need", "never", "note", "only", "other", "others", "otherwise", "over",
+    "part", "parts", "point", "points", "possible", "provides", "rather", "really", "same", "several",
+    "should", "shows", "since", "small", "some", "someone", "something", "sometimes", "still", "such",
+    "take", "takes", "than", "that", "their", "them", "then", "there", "these", "they", "thing",
+    "things", "think", "this", "those", "though", "through", "thus", "time", "times", "together",
+    "under", "until", "used", "using", "usually", "very", "want", "well", "what", "when", "where",
+    "which", "while", "with", "within", "without", "would", "your", "definition", "introduction",
+    "detailed", "explanation", "advantages", "disadvantages", "applications", "working", "steps",
+    "step", "exam", "memory", "hook", "summary", "overview", "concept", "system", "process", "data"
+  ]);
+
+  function stripMarkdownForSpeech(md) {
+    return String(md || "")
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/[#>*_~|]/g, " ")
+      .replace(/[-]{2,}/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function extractVivaKeywords(q) {
+    const combined = `${q.examTip || ""}\n${q.solution || ""}`;
+    const terms = [];
+    const seen = new Set();
+
+    const addTerm = (raw) => {
+      const clean = String(raw || "")
+        .replace(/[`*_#:\[\]()"']/g, "")
+        .trim();
+      if (clean.length < 3 || clean.length > 36) return;
+      const lower = clean.toLowerCase();
+      if (VIVA_STOPWORDS.has(lower)) return;
+      if (/^\d+$/.test(lower)) return;
+      if (seen.has(lower)) return;
+      seen.add(lower);
+      terms.push(clean);
+    };
+
+    // Prioritize bolded phrases from Exam Tip & Solution
+    const boldMatches = combined.matchAll(/\*\*([^*]{3,34})\*\*/g);
+    for (const m of boldMatches) {
+      addTerm(m[1]);
+      if (terms.length >= 8) break;
+    }
+
+    // Fill remaining slots with distinctive technical words
+    if (terms.length < 8) {
+      const words = stripMarkdownForSpeech(combined).split(/\s+/);
+      for (const w of words) {
+        const cleaned = w.replace(/[^a-zA-Z0-9-]/g, "");
+        if (cleaned.length >= 5) addTerm(cleaned);
+        if (terms.length >= 10) break;
+      }
+    }
+    return terms.slice(0, 10);
+  }
+
+  function evaluateVivaAnswer(answerText, keywords) {
+    const norm = String(answerText || "").toLowerCase();
+    const matched = [];
+    const missed = [];
+    for (const kw of keywords) {
+      const kLower = kw.toLowerCase();
+      const stem = kLower.length >= 6 ? kLower.slice(0, Math.max(4, kLower.length - 2)) : kLower;
+      if (norm.includes(kLower) || (stem.length >= 4 && norm.includes(stem))) {
+        matched.push(kw);
+      } else {
+        missed.push(kw);
+      }
+    }
+    const scorePct = keywords.length > 0 ? Math.round((matched.length / keywords.length) * 100) : 0;
+    return { scorePct, matched, missed };
+  }
+
+  function stopSpeech() {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function stopVivaRecognition() {
+    if (state.viva.recognition) {
+      try {
+        state.viva.recognition.stop();
+      } catch (_) {}
+      state.viva.recognition = null;
+    }
+    state.viva.isListening = false;
+  }
+
+  function speakText(text, rate, onEnd) {
+    if (!("speechSynthesis" in window)) {
+      showToast("Text-to-Speech is not supported in this browser.");
+      return false;
+    }
+    stopSpeech();
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.rate = rate || 1.0;
+    utt.lang = "en-US";
+    if (typeof onEnd === "function") {
+      utt.onend = onEnd;
+      utt.onerror = onEnd;
+    }
+    window.speechSynthesis.speak(utt);
+    return true;
+  }
+
+  function buildVivaQueue(subj, filterKey) {
+    let list = [...subj.questions];
+    if (filterKey === "must-do") {
+      const high = list.filter((q) => q.priorityTier === "High");
+      if (high.length > 0) list = high;
+    } else if (filterKey === "unlearned") {
+      list = list.filter((q) => !global.StudyStorage.isLearned(q.id));
+    } else if (filterKey === "bookmarked") {
+      list = list.filter((q) => global.StudyStorage.isBookmarked(q.id));
+    }
+    return list;
+  }
+
+  function renderVivaExaminerView(subj, container) {
+    if (state.viva.slug !== subj.slug) {
+      state.viva.slug = subj.slug;
+      state.viva.filter = "must-do";
+      state.viva.queue = buildVivaQueue(subj, "must-do");
+      state.viva.index = 0;
+    }
+    const queue = state.viva.queue;
+    const hasMic = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+    const currentQ = queue[state.viva.index] || null;
+
+    container.innerHTML = `
+      <div class="viva-wrap">
+        <div class="viva-top-bar">
+          <div class="viva-queue-pills" role="group" aria-label="Viva question queue">
+            <button type="button" class="filter-chip ${state.viva.filter === "must-do" ? "active" : ""}" data-viva-filter="must-do">🔥 Must Do</button>
+            <button type="button" class="filter-chip ${state.viva.filter === "unlearned" ? "active" : ""}" data-viva-filter="unlearned">○ Unlearned</button>
+            <button type="button" class="filter-chip ${state.viva.filter === "bookmarked" ? "active" : ""}" data-viva-filter="bookmarked">★ Bookmarked</button>
+            <button type="button" class="filter-chip ${state.viva.filter === "all" ? "active" : ""}" data-viva-filter="all">All (${subj.questions.length})</button>
+          </div>
+          <span class="viva-counter">${queue.length > 0 ? `Question ${state.viva.index + 1} of ${queue.length}` : "0 questions"}</span>
+        </div>
+
+        ${
+          currentQ
+            ? `
+          <article class="viva-stage-card" data-qid="${esc(currentQ.id)}">
+            <div class="viva-stage-meta">
+              <span class="tier-pill tier-${currentQ.priorityTier.toLowerCase()}">${esc(currentQ.priorityLabel)}</span>
+              <span class="marks-badge">${currentQ.marks} Marks</span>
+              <span class="unit-badge">Unit ${currentQ.unitNumber} · ${esc(currentQ.unitTitle)}</span>
+            </div>
+
+            <h2 class="viva-question-text">${esc(currentQ.primaryQuestion)}</h2>
+
+            <div class="viva-voice-controls">
+              <button type="button" class="btn-outline" id="vivaSpeakQBtn">
+                🔊 Read Question Aloud
+              </button>
+              <button
+                type="button"
+                class="btn-outline viva-mic-btn"
+                id="vivaMicBtn"
+                ${hasMic ? "" : 'disabled title="Speech recognition requires Chrome or Edge"'}
+              >
+                🎙️ ${hasMic ? "Speak Answer" : "Mic Unsupported (Type Below)"}
+              </button>
+              <span class="viva-listening-badge" id="vivaListeningBadge" hidden>● Listening…</span>
+            </div>
+
+            <div class="viva-answer-box-wrap">
+              <label for="vivaAnswerInput" class="viva-input-label">Your Viva Answer (speak or type key points):</label>
+              <textarea
+                id="vivaAnswerInput"
+                class="viva-textarea"
+                rows="4"
+                placeholder="Explain the concept in your own words — we'll check how many key exam concepts you hit…"
+              ></textarea>
+            </div>
+
+            <div class="viva-stage-actions">
+              <button type="button" class="btn-primary" id="vivaEvaluateBtn">✨ Evaluate My Answer</button>
+              <button type="button" class="btn-outline" id="vivaShowSolBtn">View Solution</button>
+              <button type="button" class="action-chip learned-btn ${
+                global.StudyStorage.isLearned(currentQ.id) ? "active" : ""
+              }" id="vivaMarkLearnedBtn">
+                <span class="check-box">${global.StudyStorage.isLearned(currentQ.id) ? "✓" : ""}</span>
+                <span>${global.StudyStorage.isLearned(currentQ.id) ? "Learned" : "Mark Learned"}</span>
+              </button>
+              <div class="viva-nav-btns">
+                <button type="button" class="btn-subtle-sm" id="vivaPrevBtn" ${state.viva.index === 0 ? "disabled" : ""}>← Prev</button>
+                <button type="button" class="btn-subtle-sm" id="vivaNextBtn" ${
+                  state.viva.index >= queue.length - 1 ? "disabled" : ""
+                }>Next →</button>
+              </div>
+            </div>
+
+            <div class="viva-eval-result" id="vivaEvalResult" hidden></div>
+            <div class="viva-solution-box" id="vivaSolutionBox" hidden>
+              <div class="solution-body" data-rendered="false"></div>
+            </div>
+          </article>
+        `
+            : `
+          <div class="empty-filter-state">
+            <p>No questions match this Viva queue filter.</p>
+            <button type="button" class="btn-outline" id="vivaResetQueueBtn">Switch to All Questions</button>
+          </div>
+        `
+        }
+      </div>
+    `;
+
+    bindVivaEvents(subj, container, currentQ);
+  }
+
+  function bindVivaEvents(subj, container, currentQ) {
+    container.querySelectorAll("[data-viva-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopSpeech();
+        stopVivaRecognition();
+        state.viva.filter = btn.dataset.vivaFilter;
+        state.viva.queue = buildVivaQueue(subj, state.viva.filter);
+        state.viva.index = 0;
+        renderVivaExaminerView(subj, container);
+      });
+    });
+
+    const resetBtn = document.getElementById("vivaResetQueueBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        state.viva.filter = "all";
+        state.viva.queue = buildVivaQueue(subj, "all");
+        state.viva.index = 0;
+        renderVivaExaminerView(subj, container);
+      });
+    }
+
+    if (!currentQ) return;
+
+    const speakBtn = document.getElementById("vivaSpeakQBtn");
+    const micBtn = document.getElementById("vivaMicBtn");
+    const listenBadge = document.getElementById("vivaListeningBadge");
+    const answerInput = document.getElementById("vivaAnswerInput");
+    const evalBtn = document.getElementById("vivaEvaluateBtn");
+    const evalResult = document.getElementById("vivaEvalResult");
+    const solBtn = document.getElementById("vivaShowSolBtn");
+    const solBox = document.getElementById("vivaSolutionBox");
+    const learnedBtn = document.getElementById("vivaMarkLearnedBtn");
+    const prevBtn = document.getElementById("vivaPrevBtn");
+    const nextBtn = document.getElementById("vivaNextBtn");
+
+    if (speakBtn) {
+      speakBtn.addEventListener("click", () => {
+        speakBtn.textContent = "🔊 Speaking…";
+        speakText(currentQ.primaryQuestion, 1.0, () => {
+          speakBtn.textContent = "🔊 Read Question Aloud";
+        });
+      });
+    }
+
+    if (micBtn && (window.SpeechRecognition || window.webkitSpeechRecognition)) {
+      micBtn.addEventListener("click", () => {
+        if (state.viva.isListening) {
+          stopVivaRecognition();
+          micBtn.classList.remove("is-recording");
+          micBtn.textContent = "🎙️ Speak Answer";
+          if (listenBadge) listenBadge.hidden = true;
+          return;
+        }
+        const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const rec = new Rec();
+        rec.lang = "en-US";
+        rec.interimResults = false;
+        rec.continuous = true;
+        state.viva.recognition = rec;
+        state.viva.isListening = true;
+        micBtn.classList.add("is-recording");
+        micBtn.textContent = "⏹ Stop Mic";
+        if (listenBadge) listenBadge.hidden = false;
+
+        rec.onresult = (event) => {
+          let chunk = "";
+          for (let i = event.resultIndex; i < event.results.length; i += 1) {
+            if (event.results[i].isFinal) {
+              chunk += event.results[i][0].transcript + " ";
+            }
+          }
+          if (chunk && answerInput) {
+            answerInput.value = `${answerInput.value}${answerInput.value ? " " : ""}${chunk.trim()}`;
+          }
+        };
+        rec.onerror = () => {
+          stopVivaRecognition();
+          micBtn.classList.remove("is-recording");
+          micBtn.textContent = "🎙️ Speak Answer";
+          if (listenBadge) listenBadge.hidden = true;
+        };
+        rec.onend = () => {
+          state.viva.isListening = false;
+          micBtn.classList.remove("is-recording");
+          micBtn.textContent = "🎙️ Speak Answer";
+          if (listenBadge) listenBadge.hidden = true;
+        };
+        rec.start();
+      });
+    }
+
+    if (evalBtn && answerInput && evalResult) {
+      evalBtn.addEventListener("click", () => {
+        const text = answerInput.value.trim();
+        if (!text) {
+          showToast("Speak or type a brief answer first!");
+          return;
+        }
+        const keywords = extractVivaKeywords(currentQ);
+        const { scorePct, matched, missed } = evaluateVivaAnswer(text, keywords);
+        const verdict =
+          scorePct >= 70
+            ? "Strong Viva Answer!"
+            : scorePct >= 40
+              ? "Good Start — Add Missed Concepts"
+              : "Needs More Key Terms";
+
+        evalResult.hidden = false;
+        evalResult.innerHTML = `
+          <div class="viva-eval-head">
+            <strong>Keyword Hit Score: ${scorePct}%</strong>
+            <span class="viva-verdict">${esc(verdict)}</span>
+          </div>
+          <div class="viva-kw-groups">
+            ${
+              matched.length
+                ? `<div class="viva-kw-row"><span class="viva-kw-lbl">✓ Hit:</span> ${matched
+                    .map((k) => `<span class="viva-kw-pill hit">${esc(k)}</span>`)
+                    .join("")}</div>`
+                : ""
+            }
+            ${
+              missed.length
+                ? `<div class="viva-kw-row"><span class="viva-kw-lbl">○ Missed:</span> ${missed
+                    .map((k) => `<span class="viva-kw-pill miss">${esc(k)}</span>`)
+                    .join("")}</div>`
+                : ""
+            }
+          </div>
+        `;
+      });
+    }
+
+    if (solBtn && solBox) {
+      solBtn.addEventListener("click", () => {
+        const willOpen = solBox.hidden;
+        solBox.hidden = !willOpen;
+        solBtn.textContent = willOpen ? "Hide Solution" : "View Solution";
+        if (willOpen) {
+          const bodyEl = solBox.querySelector(".solution-body");
+          if (bodyEl && bodyEl.dataset.rendered !== "true") {
+            global.SolutionRenderer.render(bodyEl, currentQ.solution);
+            bodyEl.dataset.rendered = "true";
+          }
+        }
+      });
+    }
+
+    if (learnedBtn) {
+      learnedBtn.addEventListener("click", () => {
+        const learned = global.StudyStorage.toggleLearned(currentQ.id);
+        learnedBtn.classList.toggle("active", learned);
+        learnedBtn.querySelector(".check-box").textContent = learned ? "✓" : "";
+        learnedBtn.querySelector("span:last-child").textContent = learned ? "Learned" : "Mark Learned";
+        refreshAllProgressCounters();
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        if (state.viva.index <= 0) return;
+        stopSpeech();
+        stopVivaRecognition();
+        state.viva.index -= 1;
+        renderVivaExaminerView(subj, container);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        if (state.viva.index >= state.viva.queue.length - 1) return;
+        stopSpeech();
+        stopVivaRecognition();
+        state.viva.index += 1;
+        renderVivaExaminerView(subj, container);
+      });
+    }
+  }
+
+  /* ==================== AUDIO REVISION PODCAST MINI-PLAYER ==================== */
+  function startPodcastForSubject(subj) {
+    const queue = subj.questions.filter((q) => q.priorityTier === "High");
+    state.podcast.queue = queue.length > 0 ? queue : [...subj.questions];
+    state.podcast.subjName = subj.shortName || subj.name;
+    state.podcast.index = 0;
+    state.podcast.open = true;
+    playCurrentPodcastTrack();
+  }
+
+  function buildPodcastUtteranceText(q) {
+    const tipText = stripMarkdownForSpeech(q.examTip || "");
+    const summaryText = state.podcast.includeSummary
+      ? stripMarkdownForSpeech(q.solution || "").slice(0, 480)
+      : "";
+    let full = `Question ${state.podcast.index + 1}. ${q.primaryQuestion}.`;
+    if (tipText) full += ` Key exam tip: ${tipText}.`;
+    if (summaryText) full += ` Summary: ${summaryText}.`;
+    return full;
+  }
+
+  function playCurrentPodcastTrack() {
+    const pod = state.podcast;
+    const q = pod.queue[pod.index];
+    if (!q) {
+      pod.playing = false;
+      renderPodcastBar();
+      return;
+    }
+    pod.playing = true;
+    renderPodcastBar();
+
+    const text = buildPodcastUtteranceText(q);
+    speakText(text, pod.rate, () => {
+      if (!state.podcast.playing || !state.podcast.open) return;
+      if (state.podcast.index < state.podcast.queue.length - 1) {
+        state.podcast.index += 1;
+        playCurrentPodcastTrack();
+      } else {
+        state.podcast.playing = false;
+        renderPodcastBar();
+        showToast("Audio Revision queue completed!");
+      }
+    });
+  }
+
+  function renderPodcastBar() {
+    const root = document.getElementById("audioPodRoot");
+    if (!root) return;
+    const pod = state.podcast;
+    if (!pod.open || pod.queue.length === 0) {
+      root.innerHTML = "";
+      return;
+    }
+    const q = pod.queue[pod.index];
+
+    root.innerHTML = `
+      <aside class="audio-pod-bar" aria-label="Audio Revision Podcast Player">
+        <div class="audio-pod-track">
+          <div class="audio-eq ${pod.playing ? "is-playing" : ""}" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="audio-pod-info">
+            <div class="audio-pod-meta">
+              <span>🎧 ${esc(pod.subjName)}</span>
+              <span>·</span>
+              <span>Track ${pod.index + 1}/${pod.queue.length}</span>
+              <span>·</span>
+              <span>Unit ${q.unitNumber}</span>
+            </div>
+            <div class="audio-pod-title" title="${esc(q.primaryQuestion)}">${esc(q.primaryQuestion)}</div>
+          </div>
+        </div>
+
+        <div class="audio-pod-controls">
+          <button type="button" class="pod-icon-btn" id="podPrevBtn" title="Previous" ${pod.index === 0 ? "disabled" : ""}>⏮</button>
+          <button type="button" class="pod-play-btn" id="podPlayPauseBtn" title="${pod.playing ? "Pause" : "Play"}">
+            ${pod.playing ? "⏸" : "▶"}
+          </button>
+          <button type="button" class="pod-icon-btn" id="podNextBtn" title="Next" ${
+            pod.index >= pod.queue.length - 1 ? "disabled" : ""
+          }>⏭</button>
+          <button type="button" class="pod-pill-btn" id="podSpeedBtn" title="Playback speed">${pod.rate}x</button>
+          <button type="button" class="pod-pill-btn ${pod.includeSummary ? "active" : ""}" id="podModeBtn" title="Toggle Q+Tip vs Full Summary">
+            ${pod.includeSummary ? "Full" : "Q+Tip"}
+          </button>
+          <button type="button" class="pod-icon-btn pod-close-btn" id="podCloseBtn" title="Close player" aria-label="Close audio player">✕</button>
+        </div>
+      </aside>
+    `;
+
+    document.getElementById("podPlayPauseBtn")?.addEventListener("click", () => {
+      if (pod.playing) {
+        pod.playing = false;
+        stopSpeech();
+        renderPodcastBar();
+      } else {
+        playCurrentPodcastTrack();
+      }
+    });
+    document.getElementById("podPrevBtn")?.addEventListener("click", () => {
+      if (pod.index > 0) {
+        pod.index -= 1;
+        playCurrentPodcastTrack();
+      }
+    });
+    document.getElementById("podNextBtn")?.addEventListener("click", () => {
+      if (pod.index < pod.queue.length - 1) {
+        pod.index += 1;
+        playCurrentPodcastTrack();
+      }
+    });
+    document.getElementById("podSpeedBtn")?.addEventListener("click", () => {
+      const speeds = [1.0, 1.25, 1.5, 2.0];
+      const nextIdx = (speeds.indexOf(pod.rate) + 1) % speeds.length;
+      pod.rate = speeds[nextIdx];
+      if (pod.playing) playCurrentPodcastTrack();
+      else renderPodcastBar();
+    });
+    document.getElementById("podModeBtn")?.addEventListener("click", () => {
+      pod.includeSummary = !pod.includeSummary;
+      if (pod.playing) playCurrentPodcastTrack();
+      else renderPodcastBar();
+    });
+    document.getElementById("podCloseBtn")?.addEventListener("click", () => {
+      pod.playing = false;
+      pod.open = false;
+      stopSpeech();
+      renderPodcastBar();
+    });
+  }
+
   function stopMockTimer() {
     if (state.mockPaper && state.mockPaper.timerId) {
       clearInterval(state.mockPaper.timerId);
@@ -1048,12 +1604,16 @@
 
     const searchSortGroup = document.querySelector(".search-sort-group");
     const filterChipsRow = document.querySelector(".filter-chips-row");
-    const isMock = state.studyMode === "mock";
-    if (searchSortGroup) searchSortGroup.hidden = isMock;
-    if (filterChipsRow) filterChipsRow.hidden = isMock;
+    const isMockOrViva = state.studyMode === "mock" || state.studyMode === "viva";
+    if (searchSortGroup) searchSortGroup.hidden = isMockOrViva;
+    if (filterChipsRow) filterChipsRow.hidden = isMockOrViva;
 
-    if (isMock) {
+    if (state.studyMode === "mock") {
       renderMockPaperView(subj, container);
+      return;
+    }
+    if (state.studyMode === "viva") {
+      renderVivaExaminerView(subj, container);
       return;
     }
 
@@ -1311,6 +1871,9 @@
             </div>
 
             <div class="hero-actions no-print">
+              <button type="button" class="btn-outline" id="startAudioRevisionBtn">
+                🎧 Audio Revision
+              </button>
               <button type="button" class="btn-outline" id="toggleAllSolutionsBtn">
                 Show All Solutions
               </button>
@@ -1384,6 +1947,15 @@
                 aria-selected="${state.studyMode === "mock"}"
               >
                 📝 Predicted Paper
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="mode-tab ${state.studyMode === "viva" ? "active" : ""}"
+                data-mode="viva"
+                aria-selected="${state.studyMode === "viva"}"
+              >
+                🎙️ Viva Examiner
               </button>
             </div>
 
@@ -1508,6 +2080,14 @@
       unlBtn.classList.toggle("active", state.filters.unlearnedOnly);
       renderQuestionsList(subj);
     });
+
+    // Audio Revision Podcast button
+    const audioRevBtn = document.getElementById("startAudioRevisionBtn");
+    if (audioRevBtn) {
+      audioRevBtn.addEventListener("click", () => {
+        startPodcastForSubject(subj);
+      });
+    }
 
     // Show / Hide All Solutions button
     const toggleAllBtn = document.getElementById("toggleAllSolutionsBtn");
@@ -1660,6 +2240,7 @@
   /* ==================== ROUTING & INIT ==================== */
   async function handleRoute() {
     stopMockTimer();
+    stopVivaRecognition();
     closeMobileDrawer();
     const route = parseHash();
     state.currentRoute = route;
