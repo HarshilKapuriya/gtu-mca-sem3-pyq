@@ -69,6 +69,68 @@
     }
   }
 
+  const AI_PROVIDER_KEY = "pyq_ai_provider";
+  const AI_PROVIDERS = {
+    chatgpt: {
+      label: "ChatGPT",
+      buildUrl: (prompt) => `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`,
+    },
+    claude: {
+      label: "Claude",
+      buildUrl: (prompt) => `https://claude.ai/new?q=${encodeURIComponent(prompt)}`,
+    },
+    perplexity: {
+      label: "Perplexity",
+      buildUrl: (prompt) => `https://www.perplexity.ai/search?q=${encodeURIComponent(prompt)}`,
+    },
+  };
+
+  function getPreferredAiProvider() {
+    try {
+      const saved = localStorage.getItem(AI_PROVIDER_KEY);
+      if (saved && AI_PROVIDERS[saved]) return saved;
+    } catch (_) {}
+    return "chatgpt";
+  }
+
+  function setPreferredAiProvider(key) {
+    if (!AI_PROVIDERS[key]) return;
+    try {
+      localStorage.setItem(AI_PROVIDER_KEY, key);
+    } catch (_) {}
+  }
+
+  function buildAiPrompt(q, subj) {
+    const subjName = subj.shortName || subj.name || "GTU MCA";
+    return `Explain this GTU MCA Sem 3 (${subjName}, Unit ${q.unitNumber}: ${q.unitTitle}, ${q.marks} Marks) exam question clearly with a structured, exam-ready answer, key points, and a concise example or diagram if helpful:\n\n"${q.primaryQuestion}"`;
+  }
+
+  function closeAllAiMenus(exceptWrap) {
+    document.querySelectorAll(".ai-split-wrap").forEach((wrap) => {
+      if (exceptWrap && wrap === exceptWrap) return;
+      const menu = wrap.querySelector(".ai-popover-menu");
+      const toggle = wrap.querySelector(".ai-menu-toggle");
+      if (menu) menu.hidden = true;
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function syncAiProviderButtons(providerKey) {
+    const label = (AI_PROVIDERS[providerKey] || AI_PROVIDERS.chatgpt).label;
+    document.querySelectorAll(".ai-split-wrap").forEach((wrap) => {
+      const launchBtn = wrap.querySelector(".ai-launch-btn");
+      if (launchBtn) {
+        launchBtn.title = `Ask ${label} with pre-filled exam prompt`;
+        launchBtn.setAttribute("aria-label", `Ask ${label}`);
+        const lbl = launchBtn.querySelector(".ai-btn-label");
+        if (lbl) lbl.textContent = `Ask ${label}`;
+      }
+      wrap.querySelectorAll(".ai-menu-item[data-provider]").forEach((item) => {
+        item.classList.toggle("is-selected", item.dataset.provider === providerKey);
+      });
+    });
+  }
+
   function esc(str) {
     return global.SolutionRenderer.escapeHtml(String(str ?? ""));
   }
@@ -446,6 +508,9 @@
     const isBookmarked = global.StudyStorage.isBookmarked(q.id);
     const isOpen = forceOpen || state.allExpanded;
 
+    const aiKey = getPreferredAiProvider();
+    const aiLabel = AI_PROVIDERS[aiKey].label;
+
     const tierClass = `tier-${q.priorityTier.toLowerCase()}`;
     const repeatBadge =
       q.repeatCount >= 2
@@ -533,6 +598,48 @@
                 </svg>
                 <span class="copy-label">Copy</span>
               </button>
+
+              <div class="ai-split-wrap">
+                <button
+                  type="button"
+                  class="action-chip ai-launch-btn"
+                  data-action="ask-ai"
+                  aria-label="Ask ${esc(aiLabel)}"
+                  title="Ask ${esc(aiLabel)} with pre-filled exam prompt"
+                >
+                  <svg class="ai-sparkle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+                  </svg>
+                  <span class="ai-btn-label">Ask ${esc(aiLabel)}</span>
+                </button>
+                <button
+                  type="button"
+                  class="action-chip ai-menu-toggle"
+                  data-action="toggle-ai-menu"
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                  aria-label="Choose AI provider"
+                  title="Switch AI provider or copy prompt"
+                >▾</button>
+                <div class="ai-popover-menu" role="menu" hidden>
+                  <button type="button" class="ai-menu-item ${aiKey === "chatgpt" ? "is-selected" : ""}" role="menuitem" data-action="ask-ai-provider" data-provider="chatgpt">
+                    <span>ChatGPT</span>
+                    <span class="ai-menu-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button type="button" class="ai-menu-item ${aiKey === "claude" ? "is-selected" : ""}" role="menuitem" data-action="ask-ai-provider" data-provider="claude">
+                    <span>Claude</span>
+                    <span class="ai-menu-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button type="button" class="ai-menu-item ${aiKey === "perplexity" ? "is-selected" : ""}" role="menuitem" data-action="ask-ai-provider" data-provider="perplexity">
+                    <span>Perplexity</span>
+                    <span class="ai-menu-check" aria-hidden="true">✓</span>
+                  </button>
+                  <div class="ai-menu-divider" role="separator"></div>
+                  <button type="button" class="ai-menu-item" role="menuitem" data-action="copy-ai-prompt">
+                    <span>Copy AI Prompt</span>
+                  </button>
+                </div>
+              </div>
 
               <button
                 type="button"
@@ -1117,6 +1224,38 @@
           .catch(() => {
             showToast("Could not copy question");
           });
+      } else if (action === "ask-ai") {
+        const qObj = subj.questions.find((item) => item.id === qid);
+        if (!qObj) return;
+        const providerKey = getPreferredAiProvider();
+        const url = AI_PROVIDERS[providerKey].buildUrl(buildAiPrompt(qObj, subj));
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else if (action === "toggle-ai-menu") {
+        const wrap = actionTarget.closest(".ai-split-wrap");
+        if (!wrap) return;
+        const menu = wrap.querySelector(".ai-popover-menu");
+        if (!menu) return;
+        const willOpen = menu.hidden;
+        closeAllAiMenus(wrap);
+        menu.hidden = !willOpen;
+        actionTarget.setAttribute("aria-expanded", String(willOpen));
+      } else if (action === "ask-ai-provider") {
+        const providerKey = actionTarget.dataset.provider;
+        if (!providerKey || !AI_PROVIDERS[providerKey]) return;
+        setPreferredAiProvider(providerKey);
+        syncAiProviderButtons(providerKey);
+        closeAllAiMenus();
+        const qObj = subj.questions.find((item) => item.id === qid);
+        if (!qObj) return;
+        const url = AI_PROVIDERS[providerKey].buildUrl(buildAiPrompt(qObj, subj));
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else if (action === "copy-ai-prompt") {
+        closeAllAiMenus();
+        const qObj = subj.questions.find((item) => item.id === qid);
+        if (!qObj) return;
+        copyToClipboard(buildAiPrompt(qObj, subj))
+          .then(() => showToast("Exam AI prompt copied to clipboard"))
+          .catch(() => showToast("Could not copy prompt"));
       }
     });
 
@@ -1173,6 +1312,16 @@
     els.mobileMenuBtn.addEventListener("click", openMobileDrawer);
     els.sidebarCloseBtn.addEventListener("click", closeMobileDrawer);
     els.sidebarBackdrop.addEventListener("click", closeMobileDrawer);
+
+    // Close AI provider popover menus when clicking outside or pressing Escape
+    document.addEventListener("click", (evt) => {
+      if (!evt.target.closest(".ai-split-wrap")) {
+        closeAllAiMenus();
+      }
+    });
+    document.addEventListener("keydown", (evt) => {
+      if (evt.key === "Escape") closeAllAiMenus();
+    });
 
     // Theme toggles (mobile + desktop)
     document.querySelectorAll(".theme-toggle-btn").forEach((btn) => {
