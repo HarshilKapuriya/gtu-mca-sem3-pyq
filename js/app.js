@@ -796,7 +796,73 @@
     return { scorePct, matched, missed };
   }
 
+  const TTS_VOICE_KEY = "pyq_tts_voice";
+  let speechSessionToken = 0;
+
+  function scoreVoice(v) {
+    const lang = (v.lang || "").toLowerCase();
+    const name = (v.name || "").toLowerCase();
+    let score = 0;
+    if (lang.startsWith("en-in") || lang.startsWith("en_in")) score += 120;
+    if (/india|neerja|prabhat|heera|ravi|rishi|veena|sangeeta/.test(name)) score += 90;
+    if (/natural|online|neural/.test(name)) score += 60;
+    if (name.includes("google") && lang.startsWith("en")) score += 45;
+    if (lang.startsWith("en")) score += 20;
+    else score -= 100;
+    return score;
+  }
+
+  function getSortedEnglishVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices
+      .filter((v) => (v.lang || "").toLowerCase().startsWith("en") || /india/i.test(v.name || ""))
+      .sort((a, b) => scoreVoice(b) - scoreVoice(a));
+  }
+
+  function pickBestIndianVoice() {
+    const list = getSortedEnglishVoices();
+    if (!list.length) return null;
+    try {
+      const savedName = localStorage.getItem(TTS_VOICE_KEY);
+      if (savedName) {
+        const match = list.find((v) => v.name === savedName);
+        if (match) return match;
+      }
+    } catch (_) {}
+    return list[0];
+  }
+
+  function setPreferredVoiceName(name) {
+    try {
+      localStorage.setItem(TTS_VOICE_KEY, name);
+    } catch (_) {}
+  }
+
+  function formatVoiceLabel(v) {
+    const short = (v.name || "Voice")
+      .replace(/Microsoft\s+/i, "")
+      .replace(/\s*Online\s*\(Natural\)\s*/i, " (Natural) ")
+      .replace(/\s*-\s*English\s*\(India\)/i, " · IN")
+      .replace(/\s*English\s*\(India\)/i, " · IN")
+      .trim();
+    return short.length > 26 ? `${short.slice(0, 24)}…` : short;
+  }
+
+  function cleanTextForNaturalSpeech(raw) {
+    return String(raw || "")
+      .replace(/\be\.g\.,?/gi, "for example,")
+      .replace(/\bi\.e\.,?/gi, "that is,")
+      .replace(/\betc\./gi, "and so on")
+      .replace(/\bvs\.?/gi, "versus")
+      .replace(/\s*&\s*/g, " and ")
+      .replace(/\s*\/\s*/g, " or ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   function stopSpeech() {
+    speechSessionToken += 1;
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -812,21 +878,56 @@
     state.viva.isListening = false;
   }
 
-  function speakText(text, rate, onEnd) {
+  function speakSegments(segments, rate, onEnd) {
     if (!("speechSynthesis" in window)) {
       showToast("Text-to-Speech is not supported in this browser.");
       return false;
     }
     stopSpeech();
-    const utt = new SpeechSynthesisUtterance(text);
-    utt.rate = rate || 1.0;
-    utt.lang = "en-US";
-    if (typeof onEnd === "function") {
-      utt.onend = onEnd;
-      utt.onerror = onEnd;
+    const token = speechSessionToken;
+    const voice = pickBestIndianVoice();
+    const list = segments.filter((s) => s && s.text && s.text.trim());
+    if (list.length === 0) {
+      if (typeof onEnd === "function") onEnd();
+      return true;
     }
-    window.speechSynthesis.speak(utt);
+
+    let idx = 0;
+    function speakNext() {
+      if (token !== speechSessionToken) return;
+      if (idx >= list.length) {
+        if (typeof onEnd === "function") onEnd();
+        return;
+      }
+      const seg = list[idx];
+      idx += 1;
+      const utt = new SpeechSynthesisUtterance(cleanTextForNaturalSpeech(seg.text));
+      if (voice) {
+        utt.voice = voice;
+        utt.lang = voice.lang || "en-IN";
+      } else {
+        utt.lang = "en-IN";
+      }
+      // Slightly relaxed natural cadence unless user sped it up
+      utt.rate = rate ? Math.max(0.75, Math.min(2.0, rate * 0.96)) : 0.96;
+      utt.pitch = 1.02;
+
+      const advance = () => {
+        if (token !== speechSessionToken) return;
+        const pause = seg.pauseMs || 260;
+        setTimeout(speakNext, pause);
+      };
+      utt.onend = advance;
+      utt.onerror = advance;
+      window.speechSynthesis.speak(utt);
+    }
+
+    speakNext();
     return true;
+  }
+
+  function speakText(text, rate, onEnd) {
+    return speakSegments([{ text, pauseMs: 120 }], rate, onEnd);
   }
 
   function buildVivaQueue(subj, filterKey) {
@@ -977,9 +1078,13 @@
     if (speakBtn) {
       speakBtn.addEventListener("click", () => {
         speakBtn.textContent = "🔊 Speaking…";
-        speakText(currentQ.primaryQuestion, 1.0, () => {
-          speakBtn.textContent = "🔊 Read Question Aloud";
-        });
+        speakText(
+          `Alright, here is your viva question. ${currentQ.primaryQuestion}`,
+          1.0,
+          () => {
+            speakBtn.textContent = "🔊 Read Question Aloud";
+          }
+        );
       });
     }
 
@@ -1128,15 +1233,31 @@
     playCurrentPodcastTrack();
   }
 
-  function buildPodcastUtteranceText(q) {
+  function buildPodcastSegments(q) {
     const tipText = stripMarkdownForSpeech(q.examTip || "");
     const summaryText = state.podcast.includeSummary
       ? stripMarkdownForSpeech(q.solution || "").slice(0, 480)
       : "";
-    let full = `Question ${state.podcast.index + 1}. ${q.primaryQuestion}.`;
-    if (tipText) full += ` Key exam tip: ${tipText}.`;
-    if (summaryText) full += ` Summary: ${summaryText}.`;
-    return full;
+
+    const segments = [
+      {
+        text: `Next up, from Unit ${q.unitNumber}. ${q.primaryQuestion}`,
+        pauseMs: 420,
+      },
+    ];
+    if (tipText) {
+      segments.push({
+        text: `Here is the key point to remember for your exam. ${tipText}`,
+        pauseMs: 380,
+      });
+    }
+    if (summaryText) {
+      segments.push({
+        text: `To summarize briefly. ${summaryText}`,
+        pauseMs: 480,
+      });
+    }
+    return segments;
   }
 
   function playCurrentPodcastTrack() {
@@ -1150,8 +1271,8 @@
     pod.playing = true;
     renderPodcastBar();
 
-    const text = buildPodcastUtteranceText(q);
-    speakText(text, pod.rate, () => {
+    const segments = buildPodcastSegments(q);
+    speakSegments(segments, pod.rate, () => {
       if (!state.podcast.playing || !state.podcast.open) return;
       if (state.podcast.index < state.podcast.queue.length - 1) {
         state.podcast.index += 1;
@@ -1173,6 +1294,19 @@
       return;
     }
     const q = pod.queue[pod.index];
+    const voices = getSortedEnglishVoices();
+    const activeVoice = pickBestIndianVoice();
+    const voiceOptionsHtml = voices.length
+      ? voices
+          .slice(0, 10)
+          .map(
+            (v) =>
+              `<option value="${esc(v.name)}" ${
+                activeVoice && v.name === activeVoice.name ? "selected" : ""
+              }>${esc(formatVoiceLabel(v))}</option>`
+          )
+          .join("")
+      : `<option value="">Default (en-IN)</option>`;
 
     root.innerHTML = `
       <aside class="audio-pod-bar" aria-label="Audio Revision Podcast Player">
@@ -1193,6 +1327,9 @@
         </div>
 
         <div class="audio-pod-controls">
+          <select class="pod-voice-select" id="podVoiceSelect" title="Choose Indian English / Natural Voice" aria-label="Choose voice">
+            ${voiceOptionsHtml}
+          </select>
           <button type="button" class="pod-icon-btn" id="podPrevBtn" title="Previous" ${pod.index === 0 ? "disabled" : ""}>⏮</button>
           <button type="button" class="pod-play-btn" id="podPlayPauseBtn" title="${pod.playing ? "Pause" : "Play"}">
             ${pod.playing ? "⏸" : "▶"}
@@ -1209,6 +1346,10 @@
       </aside>
     `;
 
+    document.getElementById("podVoiceSelect")?.addEventListener("change", (evt) => {
+      setPreferredVoiceName(evt.target.value);
+      if (pod.playing) playCurrentPodcastTrack();
+    });
     document.getElementById("podPlayPauseBtn")?.addEventListener("click", () => {
       if (pod.playing) {
         pod.playing = false;
@@ -2257,6 +2398,13 @@
 
   async function init() {
     cacheElements();
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.addEventListener("voiceschanged", () => {
+        if (state.podcast.open) renderPodcastBar();
+      });
+    }
 
     // Mobile drawer events
     els.mobileMenuBtn.addEventListener("click", openMobileDrawer);

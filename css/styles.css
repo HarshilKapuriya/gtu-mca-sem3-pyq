@@ -2246,7 +2246,7 @@ select {
   left: 50%;
   bottom: 18px;
   transform: translateX(-50%);
-  width: min(720px, calc(100vw - 24px));
+  width: min(820px, calc(100vw - 24px));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2372,6 +2372,24 @@ select {
   background: rgba(96, 165, 250, 0.25);
   border-color: #60a5fa;
   color: #93c5fd;
+}
+
+.pod-voice-select {
+  max-width: 145px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pod-voice-select option {
+  background: #0f172a;
+  color: #f8fafc;
 }
 
 .pod-icon-btn:hover,
